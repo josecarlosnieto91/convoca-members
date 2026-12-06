@@ -1,3 +1,15 @@
+## [2.16.41] — 2026-12-06
+
+### Corregido
+
+- **Un monitor ya no ve datos de socios (#184).** `gestionar_miembros` y
+  `gestionar_documentos_voluntariado` dejan de repartirse a `monitor_actividad` y `shop_manager`: esa
+  capacidad desbloquea el DNI descifrado, la búsqueda de socios y el alta de fichas. El monitor tampoco
+  recibe ya `publish_posts` ni `read_private_posts`, que le dejaban publicar en el blog y leer entradas
+  privadas. La migración 2.16.41 quita esas capacidades en las instalaciones que ya las tenían.
+- **El editor de horas solo actualiza registros de horas (#183).** Con un `id` de otro tipo de contenido,
+  el guardado convertía ese post en `registro_hora` y perdía su contenido.
+
 ## [2.16.40] — 2026-11-27
 
 ### Corregido

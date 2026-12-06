@@ -50,7 +50,7 @@ class UpgradeManagerTest extends TestCase
     {
         $callbacks = $this->privado('get_upgrade_callbacks')->invoke($this->gestor());
 
-        $this->assertSame(['1.0.2', '1.0.3', '2.8.47', '2.8.81'], array_keys($callbacks), 'el orden es lo que garantiza que se apliquen en secuencia');
+        $this->assertSame(['1.0.2', '1.0.3', '2.8.47', '2.8.81', '2.16.41'], array_keys($callbacks), 'el orden es lo que garantiza que se apliquen en secuencia');
         foreach ($callbacks as $version => $callback) {
             // El callback es [objeto, método] y el método es protegido: no es «callable» desde
             // fuera, pero tiene que existir y recibir la migración correcta.

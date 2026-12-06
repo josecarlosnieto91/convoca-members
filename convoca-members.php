@@ -3,7 +3,7 @@
  * Plugin Name:       Convoca Members
  * Plugin URI:        https://getconvoca.app
  * Description:       Members, volunteers and communications management.
- * Version: 2.16.40
+ * Version: 2.16.41
  * Requires at least: 6.4
  * Requires PHP:      8.2
  * Tested up to:      7.1.3
@@ -149,11 +149,14 @@ register_activation_hook(
 		// sólo se le añaden las capacidades de las pantallas propias (más abajo).
 
 		// Add caps to other relevant roles if they exist.
+		//
+		// `gestionar_miembros` NO se reparte: es la capacidad que desbloquea el DNI descifrado,
+		// la búsqueda de socios y el alta de fichas. Un monitor de actividad es un voluntario y
+		// un shop_manager es de la tienda; ninguno debe ver datos de socios (auditoría 2026-12,
+		// members#184).
 		foreach ( array( 'shop_manager', 'monitor_actividad' ) as $role_name ) {
 			$r = get_role( $role_name );
 			if ( $r ) {
-				$r->add_cap( 'gestionar_miembros' );
-				$r->add_cap( 'gestionar_documentos_voluntariado' );
 				$r->add_cap( 'view_reports' );
 				$r->add_cap( 'manage_inscripciones' );
 
@@ -171,16 +174,18 @@ register_activation_hook(
 		}
 
 		// Centro turno editing capabilities for monitors.
+		//
+		// Sin `publish_posts` ni `read_private_posts`: son las que dejaban publicar entradas del
+		// blog y leer las privadas (members#184 y core#104). Las de edición siguen porque las
+		// actividades y los turnos comparten las primitivas de `post`.
 		$monitor_role = get_role( 'monitor_actividad' );
 		if ( $monitor_role ) {
 			$monitor_role->add_cap( 'edit_posts' );
 			$monitor_role->add_cap( 'edit_others_posts' );
 			$monitor_role->add_cap( 'edit_published_posts' );
-			$monitor_role->add_cap( 'publish_posts' );
 			$monitor_role->add_cap( 'delete_posts' );
 			$monitor_role->add_cap( 'delete_others_posts' );
 			$monitor_role->add_cap( 'delete_published_posts' );
-			$monitor_role->add_cap( 'read_private_posts' );
 		}
 
 		// El rol `voluntario_aprobado` y su capacidad `gestionar_mis_turnos` los crea y los mantiene Convoca

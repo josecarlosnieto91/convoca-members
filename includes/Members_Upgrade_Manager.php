@@ -65,7 +65,43 @@ class Members_Upgrade_Manager extends Upgrade_Manager {
 			'1.0.3' => array( $this, 'upgrade_to_1_0_3' ),
 			'2.8.47' => array( $this, 'upgrade_to_2_8_47' ),
 			'2.8.81' => array( $this, 'upgrade_to_2_8_81' ),
+			'2.16.41' => array( $this, 'upgrade_to_2_16_41' ),
 		);
+	}
+
+	/**
+	 * Paso 2.16.41: quitar a monitores y shop_manager las capacidades de socios.
+	 *
+	 * Estaban puestas en instalaciones anteriores y `add_cap` es persistente: cambiar el código
+	 * no las revoca. Un monitor podía descifrar el DNI de cualquier socio (members#184).
+	 *
+	 * @return bool
+	 */
+	protected function upgrade_to_2_16_41(): bool {
+		$quitar = array( 'gestionar_miembros', 'gestionar_documentos_voluntariado' );
+
+		foreach ( array( 'shop_manager', 'monitor_actividad' ) as $nombre_rol ) {
+			$rol = get_role( $nombre_rol );
+
+			if ( ! $rol ) {
+				continue;
+			}
+
+			foreach ( $quitar as $cap ) {
+				$rol->remove_cap( $cap );
+			}
+		}
+
+		$monitor = get_role( 'monitor_actividad' );
+
+		if ( $monitor ) {
+			$monitor->remove_cap( 'publish_posts' );
+			$monitor->remove_cap( 'read_private_posts' );
+		}
+
+		\Convoca\Core\Logger::info( 'Quitadas a monitores y shop_manager las capacidades de socios y de publicación.', 'Members/Upgrade' );
+
+		return true;
 	}
 
 	/**
