@@ -41,6 +41,30 @@ final class PaymentListenerLockTest extends TestCase {
 	}
 
 	/**
+	 * Si la activación falla, el pago no se da por aplicado y queda incidencia.
+	 *
+	 * La persona ha pagado: si `approve_member()` devuelve false y se sigue, se le mandan
+	 * credenciales de una ficha que no es socia y el cobro no se reintenta nunca
+	 * (members#186).
+	 *
+	 * Prueba de contrato: `approve_member()` es estático y el arnés no lo puede hacer fallar, así
+	 * que lo que se vigila es que la comprobación existe y va ANTES de marcar el pago.
+	 */
+	public function test_si_la_activacion_falla_el_pago_no_se_marca(): void {
+		$src = (string) file_get_contents( dirname( __DIR__, 2 ) . '/includes/Payment_Listener.php' );
+
+		$activar = strpos( $src, '$activada = CPT_Miembro::approve_member(' );
+		$chequeo = strpos( $src, 'if ( ! $activada )' );
+		$marca   = strpos( $src, "update_post_meta( \$origin_id, '_convoca_pago_aplicado_id', \$pago_id )" );
+
+		$this->assertNotFalse( $activar, 'se comprueba el retorno de approve_member' );
+		$this->assertNotFalse( $chequeo, 'y se corta si falla' );
+		$this->assertNotFalse( $marca );
+		$this->assertLessThan( $marca, $chequeo, 'el corte va antes de marcar el pago' );
+		$this->assertStringContainsString( "'_convoca_incidencia_pago'", $src, 'y queda constancia para revisarlo' );
+	}
+
+	/**
 	 * El cerrojo se libera incluso si el procesamiento termina por una salida temprana.
 	 */
 	public function test_el_cerrojo_se_libera_en_finally(): void {

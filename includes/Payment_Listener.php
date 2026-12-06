@@ -159,7 +159,28 @@ class Payment_Listener {
 			// Activation / Renewal logic.
 			if ( $current_member_state === 'pendiente_pago' || $current_member_state === 'pendiente_documentacion' ) {
 				// First activation via approve_member (assigns number, sets dates, etc.).
-				CPT_Miembro::approve_member( $origin_id );
+				$activada = CPT_Miembro::approve_member( $origin_id );
+
+				if ( ! $activada ) {
+					// La persona ha pagado pero la ficha no se ha podido activar (transición
+					// rechazada, rollback): se deja constancia y NO se marca el pago como aplicado
+					// ni se mandan credenciales, para que el cobro se pueda reintentar
+					// (auditoría 2026-12, members#186).
+					update_post_meta(
+						$origin_id,
+						'_convoca_incidencia_pago',
+						sprintf(
+							/* translators: %d: payment id */
+							__( 'Pago %d cobrado pero la ficha NO se ha podido activar. Revisar y activar a mano o devolver el cobro.', 'convoca-members' ),
+							(int) $pago_id
+						)
+					);
+
+					\Convoca\Core\Logger::error( "Pago $pago_id cobrado: la activación del miembro #$origin_id falló; el pago NO se marca como aplicado.", 'Members/Payment', $origin_id );
+
+					return;
+				}
+
 				// Generate WP user + send credentials.
 				Process_Member::handle_approved( $origin_id );
 				\Convoca\Core\Logger::info( "Membresía activada tras pago completado (ID: $pago_id) para el miembro #$origin_id.", 'Members/Payment', $origin_id );
