@@ -161,7 +161,9 @@ class Hours_Manager {
 
 		// Horas apuntadas por el socio: la junta tiene que enterarse para aprobarlas. Sin este aviso, la
 		// solicitud espera a que alguien se acuerde de mirar la pantalla (petición de JC, 16/10/2026).
-		if ( ! $is_admin && 'pendiente' === $estado && '' === (string) $old_status ) {
+		// Sin permiso de gestión el estado es siempre `pendiente` (arriba), así que solo queda
+		// comprobar que el registro es nuevo.
+		if ( ! $is_admin && '' === (string) $old_status ) {
 			self::avisar_horas_pendientes( $miembro_id, $horas, $fecha, $post_id );
 		}
 
