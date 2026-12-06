@@ -139,6 +139,14 @@ class Hours_Manager {
 		}
 
 		update_post_meta( $post_id, '_convoca_member_id', $miembro_id );
+
+		// El vínculo canónico ficha → cuenta, copiado al registro: sin él, cada aprobación tenía
+		// que adivinar al voluntario por el correo y una ficha con otro correo se saltaba la regla
+		// de no autoaprobar (members#188).
+		$usuario_id = (int) get_post_meta( $miembro_id, '_convoca_user_id', true );
+		if ( $usuario_id > 0 ) {
+			update_post_meta( $post_id, '_convoca_usuario_id', $usuario_id );
+		}
 		update_post_meta( $post_id, '_convoca_fecha', $fecha );
 		update_post_meta( $post_id, '_convoca_horas', $horas );
 		update_post_meta( $post_id, '_convoca_proyecto_id', $proyecto_id );

@@ -479,9 +479,28 @@ class Admin_Metaboxes {
 			wp_send_json_error( array( 'message' => __( 'Plan no válido o no asignado.', 'convoca-members' ) ) );
 		}
 
-		$amount = $plan['price'];
+		// El importe de la renovación, no el del plan: es el que se cobra de verdad, y redondeado
+		// (un `(int) ( 19.99 * 100 )` daba 1998, un céntimo de menos). members#194.
+		$amount = CPT_Miembro::precio_renovacion( $post_id );
 		if ( $amount <= 0 ) {
 			wp_send_json_error( array( 'message' => __( 'Este plan no tiene coste económico.', 'convoca-members' ) ) );
+		}
+
+		// Si ya hay un pago pendiente, se reutiliza su enlace en vez de apilar otro.
+		$pendiente = CPT_Miembro::pago_pendiente( $post_id );
+		if ( $pendiente > 0 ) {
+			$url = (string) get_post_meta( $pendiente, '_convoca_members_payment_url', true );
+			if ( '' !== $url ) {
+				$email_manager = new Email_Manager();
+				$email_manager->send_recordatorio_pago( $post_id, array( '{link_pago}' => $url ) );
+
+				wp_send_json_success(
+					array(
+						'message' => __( 'Ya había un enlace pendiente: se ha reenviado el mismo.', 'convoca-members' ),
+						'reload'  => true,
+					)
+				);
+			}
 		}
 
 		// Create Payment in Gateway.
@@ -491,7 +510,7 @@ class Admin_Metaboxes {
 
 		$result = \Convoca\Gateway\convoca_gateway_create_payment(
 			array(
-				'amount_cents' => (int) ( $amount * 100 ),
+				'amount_cents' => (int) round( $amount * 100 ),
 				'origin'       => 'members',
 				'origin_id'    => $post_id,
 				'product_desc' => 'Cuota Socio: ' . $plan['label'],
@@ -505,6 +524,7 @@ class Admin_Metaboxes {
 
 		// Save Payment ID to Member.
 		update_post_meta( $post_id, '_convoca_pago_id', $result['pago_id'] );
+		update_post_meta( $result['pago_id'], '_convoca_members_payment_url', (string) $result['payment_url'] );
 		update_post_meta( $post_id, '_convoca_estado_cuota', 'pendiente' );
 
 		// Send Email.
@@ -595,22 +615,33 @@ class Admin_Metaboxes {
 		$old_state = get_post_meta( $post_id, '_convoca_estado_miembro', true );
 
 		if ( $new_state && $new_state !== $old_state ) {
-			Estados::change( $post_id, $new_state, __( 'Cambio manual desde edición de miembro.', 'convoca-members' ) );
-
-			// If activating, ensure they have a number and cuota is active.
-			if ( $new_state === 'activo' ) {
-				$num = get_post_meta( $post_id, '_convoca_numero_socio', true );
-				if ( ! $num ) {
-					$num = CPT_Miembro::get_next_member_number( $post_id );
+			// El número va ANTES del cambio: la bienvenida sale con él (#120). Y el cambio puede
+			// rechazarse: si se rechaza, no se toca ni número ni cuota (members#195).
+			if ( $new_state === 'activo' && '' === (string) get_post_meta( $post_id, '_convoca_numero_socio', true ) ) {
+				$num = CPT_Miembro::get_next_member_number( $post_id );
+				if ( $num ) {
 					update_post_meta( $post_id, '_convoca_numero_socio', $num );
 					\Convoca\Core\Logger::info( "Número de socio #$num asignado automáticamente al activar.", 'Members/Admin', $post_id );
 				}
+			}
 
-				$estado_cuota = get_post_meta( $post_id, '_convoca_estado_cuota', true );
-				if ( $estado_cuota !== 'activa' ) {
-					update_post_meta( $post_id, '_convoca_estado_cuota', 'activa' );
-					\Convoca\Core\Logger::info( "Estado de cuota marcado como 'Activa' al activar miembro manualmente.", 'Members/Admin', $post_id );
-				}
+			$cambio = Estados::change( $post_id, $new_state, __( 'Cambio manual desde edición de miembro.', 'convoca-members' ) );
+
+			if ( is_wp_error( $cambio ) ) {
+				// Transición prohibida: la ficha se queda como estaba. El aviso lo da el editor.
+				\Convoca\Core\Logger::warning(
+					sprintf( 'Cambio de estado rechazado en la ficha #%d (%s → %s): %s', $post_id, $old_state, $new_state, $cambio->get_error_message() ),
+					'Members/Admin',
+					$post_id
+				);
+
+				return;
+			}
+
+			// Activada de verdad: la cuota se marca después, no antes.
+			if ( $new_state === 'activo' && 'activa' !== get_post_meta( $post_id, '_convoca_estado_cuota', true ) ) {
+				update_post_meta( $post_id, '_convoca_estado_cuota', 'activa' );
+				\Convoca\Core\Logger::info( "Estado de cuota marcado como 'Activa' al activar miembro manualmente.", 'Members/Admin', $post_id );
 			}
 		}
 

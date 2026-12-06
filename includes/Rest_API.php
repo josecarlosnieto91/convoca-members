@@ -1075,10 +1075,13 @@ class Rest_API {
 		$type  = sanitize_text_field( $req->get_param( 'type' ) ?? '' ); // Valores admitidos: members, activities, o vacio (ambos).
 		$limit = min( absint( $req->get_param( 'limit' ) ?: 20 ), 50 );
 
-		// Seguridad: la búsqueda de miembros (datos personales) exige sesión de socio/admin.
-		$is_member_auth = Member_Auth::is_authenticated();
-		if ( ! $is_member_auth ) {
-			$type = 'activities'; // Los anónimos solo consultan actividades públicas.
+		// Seguridad: buscar socios es de quien los gestiona. Un socio cualquiera podía averiguar por
+		// teléfono, correo o DNI a quién pertenece cada ficha, y listarlos con dos letras
+		// (members#191). Los demás solo ven actividades públicas.
+		$puede_socios = current_user_can( 'gestionar_miembros' ) || current_user_can( 'manage_options' );
+
+		if ( ! $puede_socios ) {
+			$type = 'activities';
 		}
 
 		if ( strlen( $q ) < 2 ) {
@@ -1094,7 +1097,7 @@ class Rest_API {
 		$results = array();
 
 		// ── Search members (requires member/admin session) ─────────────
-		if ( ( ! $type || $type === 'members' ) && $is_member_auth ) {
+		if ( ( ! $type || $type === 'members' ) && $puede_socios ) {
 			$meta_query = self::meta_query_de_socio( $q );
 
 			$member_args = array(
@@ -1417,22 +1420,7 @@ class Rest_API {
 	 * @return int
 	 */
 	private function pago_pendiente_renovacion( int $member_id ): int {
-		global $wpdb;
-
-		return (int) $wpdb->get_var(
-			$wpdb->prepare(
-				"SELECT pm.post_id FROM {$wpdb->postmeta} pm
-                 JOIN {$wpdb->posts} p ON p.ID = pm.post_id
-                 WHERE p.post_type = 'pago'
-                   AND p.post_status = 'publish'
-                   AND pm.meta_key = '_convoca_origin_id' AND pm.meta_value = %d
-                   AND pm.post_id IN (
-                       SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_convoca_status' AND meta_value = 'pending'
-                   )
-                 ORDER BY p.ID DESC LIMIT 1",
-				$member_id
-			)
-		);
+		return CPT_Miembro::pago_pendiente( $member_id );
 	}
 
 	/**
@@ -1540,7 +1528,8 @@ class Rest_API {
 		// ── Dirección ──
 		$direccion = sanitize_text_field( $request->get_param( 'direccion' ) ?? '' );
 		if ( $request->get_param( 'direccion' ) !== null ) {
-			update_post_meta( $member_id, '_convoca_direccion', $direccion );
+			// Es un campo cifrado: la única puerta es `guardar_meta()`, que cifra (members#189).
+			Datos_Socio::guardar_meta( (int) $member_id, 'direccion', $direccion );
 			$changes[] = 'direccion';
 		}
 
@@ -1658,7 +1647,8 @@ class Rest_API {
 		$exp       = (int) get_post_meta( $member_id, '_convoca_email_token_exp', true );
 		$pendiente = get_post_meta( $member_id, '_convoca_email_pendiente', true );
 
-		if ( empty( $token ) || empty( $stored ) || ! hash_equals( $stored, $token ) ) {
+		if ( empty( $token ) || empty( $stored ) || empty( $pendiente ) || ! hash_equals( $stored, $token ) ) {
+			// Sin pendiente, aplicar el cambio dejaba la ficha sin correo (members#190).
 			return new \WP_REST_Response( array( 'error' => __( 'Token de confirmación no válido.', 'convoca-members' ) ), 400 );
 		}
 		if ( time() > $exp ) {

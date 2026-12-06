@@ -1,3 +1,27 @@
+## [2.16.42] — 2026-12-06
+
+### Corregido
+
+- **El voluntario se identifica por el vínculo canónico de la ficha (#188).** `save_hours_record()`
+  escribe `_convoca_usuario_id` desde `_convoca_user_id`, y la aprobación deja de adivinar por el
+  correo o por el autor del post: sin vínculo no se aprueba (un admin sí puede).
+- **La dirección del perfil REST se guarda cifrada (#189).** Pasa por `Datos_Socio::guardar_meta()`,
+  que es la única puerta de los campos cifrados.
+- **`confirm_email` exige correo pendiente (#190).** Sin él, aplicar el cambio dejaba la ficha sin
+  correo.
+- **Buscar socios exige gestión (#191).** Un socio cualquiera ya no puede averiguar por teléfono,
+  correo o DNI a quién pertenece una ficha, ni listarlas con dos letras.
+- **El alta no enlaza cuentas con permisos ni ya vinculadas (#192).** Esas fichas quedan sin cuenta
+  con una incidencia anotada, en vez de sobrescribir el vínculo de un editor.
+- **El pago tiene que cuadrar con la cuota (#193).** Un importe distinto no renueva: se anota la
+  incidencia para revisar.
+- **El enlace de pago del metabox redondea y reutiliza el pendiente (#194).** `(int) ( 19.99 * 100 )`
+  daba 1998; ahora es `round()` sobre `precio_renovacion()` y no se apilan pagos.
+- **El metabox valida la transición antes de tocar número y cuota (#195).** Un cambio rechazado deja
+  la ficha como estaba.
+- **`approve_member` avisa después del COMMIT (#196).** El correo de bienvenida ya no sale dentro de
+  una transacción que puede revertirse, y el ROLLBACK limpia la caché de la ficha.
+
 ## [2.16.41] — 2026-12-06
 
 ### Corregido

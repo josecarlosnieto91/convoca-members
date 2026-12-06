@@ -132,7 +132,7 @@ final class AutoridadDeHorasTest extends TestCase {
 	 * @param int    $id    ID.
 	 * @return int
 	 */
-	private function ficha( string $email, int $id = 500 ): int {
+	private function ficha( string $email, int $id = 500, int $user_id = 0 ): int {
 		$GLOBALS['_wp_stores']['posts'][ $id ] = (object) array(
 			'ID'          => $id,
 			'post_type'   => 'miembro',
@@ -140,6 +140,10 @@ final class AutoridadDeHorasTest extends TestCase {
 			'post_title'  => 'Ficha ' . $id,
 		);
 		$GLOBALS['_wp_stores']['post_meta'][ $id ] = array( '_convoca_email' => $email );
+
+		if ( $user_id > 0 ) {
+			$GLOBALS['_wp_stores']['post_meta'][ $id ]['_convoca_user_id'] = $user_id;
+		}
 
 		return $id;
 	}
@@ -239,12 +243,26 @@ final class AutoridadDeHorasTest extends TestCase {
 	 * formulario se saltaría la regla.
 	 */
 	public function test_tampoco_en_un_registro_nuevo(): void {
-		$ficha = $this->ficha( 'voluntaria@example.test' );
+		$ficha = $this->ficha( 'voluntaria@example.test', 500, 30 );
 		$GLOBALS['_test_user_id'] = 30;
 		$this->peticion( $ficha, 'aprobada' );
 
 		$this->expectException( \RuntimeException::class );
 		$this->expectExceptionMessageMatches( '/tus propias horas/i' );
+
+		$this->pantalla->handle_save_admin();
+	}
+
+	/**
+	 * Sin vínculo ficha → cuenta no se aprueba a ciegas (members#188).
+	 */
+	public function test_sin_vinculo_no_se_aprueba(): void {
+		$ficha = $this->ficha( 'voluntaria@example.test' );
+		$GLOBALS['_test_user_id'] = 30;
+		$this->peticion( $ficha, 'aprobada' );
+
+		$this->expectException( \RuntimeException::class );
+		$this->expectExceptionMessageMatches( '/no se puede identificar/i' );
 
 		$this->pantalla->handle_save_admin();
 	}

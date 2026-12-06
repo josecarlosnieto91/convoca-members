@@ -145,7 +145,12 @@ namespace {
     }
 
     if (!\function_exists('current_user_can')) {
-        function current_user_can($cap, ...$a) { return true; }
+        function current_user_can($cap, ...$a) {
+            // Por defecto concede; una prueba puede limitar con `_test_caps`.
+            $caps = $GLOBALS['_test_caps'] ?? null;
+            if (is_array($caps)) { return (bool) ($caps[$cap] ?? false); }
+            return true;
+        }
     }
 
     if (!\function_exists('get_current_user_id')) {

@@ -124,6 +124,26 @@ class Payment_Listener {
 			}
 
 			// Update fee information.
+			// El importe tiene que ser el de la cuota: un enlace viejo con otro importe renovaba un
+			// año entero igual, y un segundo enlace pendiente sumaba otro (members#193).
+			$esperado = (int) round( CPT_Miembro::precio_renovacion( (int) $origin_id ) * 100 );
+			$pagado   = (int) ( $meta['amount_cents'] ?? $meta['_convoca_amount_cents'] ?? 0 );
+
+			if ( $esperado > 0 && $pagado > 0 && $pagado !== $esperado ) {
+				self::anotar_incidencia_cuota(
+					(int) $origin_id,
+					sprintf(
+						/* translators: 1: payment id, 2: amount paid, 3: expected fee */
+						__( 'Pago %1$d de %2$s € que no coincide con la cuota (%3$s €). No se ha renovado: revisar y devolver o aplicar a mano.', 'convoca-members' ),
+						(int) $pago_id,
+						number_format( $pagado / 100, 2, ',', '.' ),
+						number_format( $esperado / 100, 2, ',', '.' )
+					)
+				);
+
+				return;
+			}
+
 			update_post_meta( $origin_id, '_convoca_estado_cuota', 'activa' );
 			update_post_meta( $origin_id, '_convoca_metodo_pago', $meta['method'] ?? '' );
 			update_post_meta( $origin_id, '_convoca_pago_id', $pago_id );

@@ -39,13 +39,20 @@ final class RestApiBusquedaTest extends TestCase {
 	 */
 	protected function setUp(): void {
 		$this->limpiar();
-		$this->api = new Rest_API();
+		// Buscar socios exige gestión: sin esto, el arnés concedía todo y la prueba del anónimo
+		// veía socios (members#191).
+		$GLOBALS['_test_caps'] = array(
+			'gestionar_miembros' => true,
+			'manage_options'     => false,
+		);
+		$this->api             = new Rest_API();
 	}
 
 	/**
 	 * Limpia el caso.
 	 */
 	protected function tearDown(): void {
+		unset( $GLOBALS['_test_caps'] );
 		$this->limpiar();
 	}
 
@@ -131,6 +138,7 @@ final class RestApiBusquedaTest extends TestCase {
 	 * Un anónimo que pide socios **no** los recibe: se le contesta con actividades y nada más.
 	 */
 	public function test_un_anonimo_no_ve_socios(): void {
+		$GLOBALS['_test_caps']['gestionar_miembros'] = false;
 		$this->ficha( 55, 'miembro', 'Ada Lovelace', array( '_convoca_email' => 'ada@example.test' ) );
 		$this->ficha( 301, 'actividad', 'Taller de Ada', array() );
 
@@ -144,6 +152,26 @@ final class RestApiBusquedaTest extends TestCase {
 		$tipos = array_column( $datos['results'], 'type' );
 		$this->assertSame( array( 'activity' ), $tipos, 'pedir socios sin sesión devuelve sólo actividades' );
 		$this->assertSame( 1, $datos['total'] );
+	}
+
+	/**
+	 * Un socio con sesión pero sin gestión tampoco lista socios (members#191): antes podía
+	 * averiguar por teléfono, correo o DNI a quién pertenece cada ficha.
+	 */
+	public function test_un_socio_sin_gestion_no_ve_socios(): void {
+		$GLOBALS['_test_caps']['gestionar_miembros'] = false;
+		$this->ficha( 55, 'miembro', 'Ada Lovelace', array( '_convoca_email' => 'ada@example.test' ) );
+		$this->ficha( 301, 'actividad', 'Taller de Ada', array() );
+
+		$datos = $this->buscar(
+			array(
+				'q'    => 'Ada',
+				'type' => 'members',
+			)
+		);
+
+		$tipos = array_column( $datos['results'], 'type' );
+		$this->assertSame( array( 'activity' ), $tipos, 'sin gestión solo se ven actividades' );
 	}
 
 	/**

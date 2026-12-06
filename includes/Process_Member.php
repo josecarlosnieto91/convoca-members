@@ -43,9 +43,11 @@ class Process_Member {
 	 * @param int    $linked_user_id Usuario ya enlazado en el meta del miembro (0 si no hay).
 	 * @param bool   $linked_exists  Si ese usuario existe de verdad.
 	 * @param int    $email_user_id  Usuario que YA usa ese correo (0 si ninguno).
-	 * @return string 'reuse_linked' | 'link_by_email' | 'create'
+	 * @param bool   $email_user_gestiona Si ese usuario tiene capacidades de gestión.
+	 * @param int    $email_user_miembro  Ficha a la que ya está enlazado (0 si ninguna).
+	 * @return string 'reuse_linked' | 'link_by_email' | 'create' | 'conflict'
 	 */
-	public static function plan_user_account( string $email, int $linked_user_id, bool $linked_exists, int $email_user_id ): string {
+	public static function plan_user_account( string $email, int $linked_user_id, bool $linked_exists, int $email_user_id, bool $email_user_gestiona = false, int $email_user_miembro = 0 ): string {
 		if ( $linked_user_id > 0 && $linked_exists ) {
 			return 'reuse_linked';
 		}
@@ -54,7 +56,15 @@ class Process_Member {
 		// crear igual, `wp_create_user` devolvía «Sorry, that email address is already used!»,
 		// el reintento usaba el MISMO correo y volvía a fallar: el socio quedaba de alta pero
 		// sin cuenta y el log se llenaba de dos ERROR por intento.
+		//
+		// Pero no a cualquiera: enlazar por correo una cuenta con capacidad de gestión (o ya
+		// enlazada a otra ficha) permitía que un alta anónima con ese correo sobrescribiera su
+		// `_convoca_member_id` y le mostrara la ficha ajena (members#192).
 		if ( $email_user_id > 0 ) {
+			if ( $email_user_gestiona || ( $email_user_miembro > 0 && $email_user_miembro !== $linked_user_id ) ) {
+				return 'conflict';
+			}
+
 			return 'link_by_email';
 		}
 
@@ -96,8 +106,27 @@ class Process_Member {
 			(string) $email,
 			$existing_user_id,
 			$existing_user_id > 0 && (bool) get_userdata( $existing_user_id ),
-			$email_user_id
+			$email_user_id,
+			$email_user_id > 0 && user_can( $email_user_id, 'manage_options' ),
+			$email_user_id > 0 ? (int) get_user_meta( $email_user_id, '_convoca_member_id', true ) : 0
 		);
+
+		if ( 'conflict' === $plan ) {
+			// El correo es de una cuenta con permisos o ya vinculada: NO se toca. Se avisa y la
+			// ficha queda sin cuenta hasta que alguien la enlace a mano (members#192).
+			Logger::warning(
+				"Alta de la ficha #{$member_id}: el correo ya pertenece a una cuenta con permisos o ya vinculada. No se enlaza.",
+				'Members'
+			);
+			update_post_meta( $member_id, '_convoca_incidencia_cuenta', __( 'El correo pertenece a una cuenta de gestión o ya vinculada a otra ficha. Enlazar a mano tras comprobar la identidad.', 'convoca-members' ) );
+
+			return array(
+				'user_id'  => 0,
+				'username' => '',
+				'password' => '',
+				'is_new'   => false,
+			);
+		}
 
 		if ( 'link_by_email' === $plan ) {
 			// El correo ya es de un usuario del sitio: se enlaza ese, no se crea otro.

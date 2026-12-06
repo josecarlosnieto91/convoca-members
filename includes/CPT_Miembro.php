@@ -402,6 +402,40 @@ class CPT_Miembro {
 	}
 
 	/**
+	 * Pago pendiente de un miembro, si lo hay.
+	 *
+	 * Es la puerta única: el metabox y la renovación del área del socio reutilizan el mismo enlace
+	 * en vez de apilar pagos (members#128, members#194).
+	 *
+	 * @param int $member_id Ficha.
+	 * @return int Pago pendiente, o 0 si no hay.
+	 */
+	public static function pago_pendiente( int $member_id ): int {
+		global $wpdb;
+
+		if ( $member_id <= 0 ) {
+			return 0;
+		}
+
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- tablas del núcleo, valores preparados.
+		return (int) $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT pm.post_id FROM {$wpdb->postmeta} pm
+				 JOIN {$wpdb->posts} p ON p.ID = pm.post_id
+				 WHERE p.post_type = 'pago'
+				   AND p.post_status = 'publish'
+				   AND pm.meta_key = '_convoca_origin_id' AND pm.meta_value = %d
+				   AND pm.post_id IN (
+					   SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_convoca_status' AND meta_value = 'pending'
+				   )
+				 ORDER BY p.ID DESC LIMIT 1",
+				$member_id
+			)
+		);
+		// phpcs:enable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+	}
+
+	/**
 	 * Get plan data by key.
 	 *
 	 * Acepta también la ETIQUETA del plan y la clave con otra caja: los socios se han guardado en
@@ -670,8 +704,10 @@ class CPT_Miembro {
 			// Reactivation clears any baja date.
 			delete_post_meta( $post_id, '_convoca_fecha_baja' );
 
-			// Activate via state machine (triggers audit log + hooks).
-			$cambio = Estados::change( $post_id, 'activo', "Aprobado manualmente. Socio #$num" );
+			// Activate via state machine, SIN avisar todavía: el aviso (bienvenida incluida) sale
+			// después del COMMIT. Antes el correo salía dentro de la transacción y un fallo
+			// posterior lo dejaba enviado con la base de datos revertida (members#196).
+			$cambio = Estados::change( $post_id, 'activo', "Aprobado manualmente. Socio #$num", false );
 			if ( is_wp_error( $cambio ) ) {
 				throw new \RuntimeException( $cambio->get_error_message() );
 			}
@@ -682,9 +718,14 @@ class CPT_Miembro {
 			// Clear cache to ensure subsequent get_option calls see the new value.
 			wp_cache_delete( 'convoca_last_member_number', 'options' );
 
+			// Ya está confirmado: ahora sí, el aviso y los hooks de terceros.
+			\Convoca\Core\Utils::do_action( 'convoca_members_estado_changed', 'convoca_estado_changed', $post_id, 'activo', $status );
+
 			return true;
 		} catch ( \Throwable $e ) {
 			$wpdb->query( 'ROLLBACK' );
+			// La caché de objetos puede conservar metas que la base ya revirtió.
+			clean_post_cache( $post_id );
 			\Convoca\Core\Logger::error( "Error al aprobar miembro #$post_id: " . $e->getMessage(), 'Members' );
 			return false;
 		}

@@ -162,14 +162,14 @@ class Admin_Horas extends \WP_List_Table {
 				$record_user_id = (int) get_post_meta( $record_id, '_convoca_usuario_id', true );
 			}
 			if ( ! $record_user_id ) {
-				// Nuevo registro — buscar el user_id a partir del miembro_id.
-				$member_email = get_post_meta( $data['miembro_id'], '_convoca_email', true );
-				if ( $member_email ) {
-					$user = get_user_by( 'email', $member_email );
-					if ( $user ) {
-						$record_user_id = $user->ID;
-					}
-				}
+				// El vínculo canónico de la ficha, no el correo: una ficha con otro correo que el
+				// de su cuenta dejaba la identidad a 0 y se saltaba la regla de no autoaprobar
+				// (members#188).
+				$record_user_id = (int) get_post_meta( (int) $data['miembro_id'], '_convoca_user_id', true );
+			}
+
+			if ( ! $record_user_id && ! $is_admin ) {
+				wp_die( esc_html__( 'No se puede identificar al voluntario de este registro: no se aprueba a ciegas.', 'convoca-members' ) );
 			}
 
 			$record_user       = $record_user_id ? get_userdata( $record_user_id ) : null;
@@ -755,23 +755,11 @@ class Admin_Horas extends \WP_List_Table {
 			// Robust identification of the volunteer user ID.
 			$volunteer_user_id = (int) get_post_meta( $record_id, '_convoca_usuario_id', true );
 
-			// Fallback: Check linked member profile for an email/user.
+			// Vínculo canónico ficha → cuenta. Ni el correo ni el autor del post: con una ficha de
+			// otro correo, esos atajos identificaban a la persona equivocada y la regla de no
+			// autoaprobar se quedaba en nada (members#188).
 			if ( ! $volunteer_user_id && $miembro_id ) {
-				$member_email = get_post_meta( $miembro_id, '_convoca_email', true );
-				if ( $member_email ) {
-					$user = get_user_by( 'email', $member_email );
-					if ( $user ) {
-						$volunteer_user_id = $user->ID;
-					}
-				}
-			}
-
-			// Final fallback: check post author (legacy or secondary check).
-			if ( ! $volunteer_user_id && $miembro_id ) {
-				$member_post = get_post( $miembro_id );
-				if ( $member_post && $member_post->post_author ) {
-					$volunteer_user_id = (int) $member_post->post_author;
-				}
+				$volunteer_user_id = (int) get_post_meta( $miembro_id, '_convoca_user_id', true );
 			}
 
 			// --- Approval authority check ---
@@ -788,6 +776,10 @@ class Admin_Horas extends \WP_List_Table {
 			if ( $is_admin ) {
 				// Admin puede aprobar cualquier hora (propias inclusive).
 				// no-op.
+			} elseif ( 0 === $volunteer_user_id ) {
+				// Sin vínculo ficha → cuenta no hay forma de saber si son sus horas: no se aprueba
+				// a ciegas. Un admin sí puede, y queda con su nombre en el registro (members#188).
+				wp_die( esc_html__( 'No se puede identificar al voluntario de este registro: enlaza la ficha con su cuenta antes de aprobar.', 'convoca-members' ) );
 			} elseif ( $is_monitor ) {
 				// Monitor no puede aprobar sus propias horas.
 				if ( $volunteer_user_id > 0 && $volunteer_user_id === $current_user_id ) {
