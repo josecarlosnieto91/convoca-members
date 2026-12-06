@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Convoca Members 2.16.43\n"
+"Project-Id-Version: Convoca Members 2.16.44\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/convoca-members\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -5342,4 +5342,12 @@ msgstr ""
 
 #: admin/class-admin-list.php:527
 msgid "¿Reactivar esta ficha como socio activo?"
+msgstr ""
+
+#: includes/Rest_API.php:449
+msgid "La petición no indica de dónde viene."
+msgstr ""
+
+#: includes/Rest_API.php:460
+msgid "La petición viene de otro sitio."
 msgstr ""

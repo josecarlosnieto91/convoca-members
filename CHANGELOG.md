@@ -1,3 +1,22 @@
+## [2.16.44] — 2026-12-06
+
+### Seguridad
+
+- **Los POST del panel del socio ya no se pueden forzar desde otro sitio (#197).** La sesión del socio es
+  una cookie **propia** (`convoca_member_session`), así que la comprobación de nonce de WordPress no la ve:
+  `rest_cookie_check_errors` solo mira la cookie de sesión de WP. Con `SameSite=Lax`, un POST desde otro
+  sitio no lleva la cookie — pero desde un **subdominio** del mismo dominio registrable sí, porque cuenta
+  como same-site. Eso permitía forzar `/me/unsubscribe`, `/me/renovar` o el cambio de perfil con un
+  formulario desde `cualquier.cosa.tudominio.com`.
+  Ahora, en los métodos que no son GET, se exige que `Origin` (o, si no viene, `Referer`) sea
+  **exactamente** el host del sitio. Un subdominio tiene otro origen y no pasa. Sin ninguna de las dos
+  cabeceras tampoco se pasa: no saber de dónde viene no es permiso.
+
+### Pruebas
+
+1230 pruebas, 4214 aserciones. Seis casos sobre el origen: otro host, un subdominio, el mismo host, el
+`Referer` del mismo sitio, sin origen y un GET. Comprobados al revés: desactivando la comprobación, fallan.
+
 ## [2.16.43] — 2026-12-06
 
 ### Corregido

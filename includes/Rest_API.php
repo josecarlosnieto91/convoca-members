@@ -405,10 +405,76 @@ class Rest_API {
 	/**
 	 * Check if a member is logged in AND is active.
 	 */
+	/**
+	 * En métodos que no son GET, la petición tiene que venir de este sitio.
+	 *
+	 * La sesión del socio es una cookie **propia** (`convoca_member_session`), así que la comprobación
+	 * de nonce de WordPress no la ve: `rest_cookie_check_errors` solo mira la cookie de sesión de WP.
+	 * Con `SameSite=Lax`, una petición POST desde **otro sitio** no lleva la cookie — pero desde un
+	 * subdominio del mismo dominio registrable sí, porque cuenta como same-site. Eso permitía forzar
+	 * `/me/unsubscribe`, `/me/renovar` o el cambio de perfil con un formulario desde `cualquier.cosa.tudominio.com`
+	 * (members#197).
+	 *
+	 * Se exige que `Origin` (o, si no viene, `Referer`) sea **exactamente** el host del sitio: un
+	 * subdominio distinto tiene otro origen y no pasa. No sustituye a un token CSRF, pero cierra el
+	 * vector que describe el informe sin tocar el JavaScript del panel. Lo que no puede parar es código
+	 * ejecutándose **en este mismo host**: contra eso no hay defensa CSRF posible.
+	 *
+	 * @return bool|\WP_Error
+	 */
+	private static function comprobar_origen(): bool|\WP_Error {
+		$metodo = isset( $_SERVER['REQUEST_METHOD'] ) ? strtoupper( (string) $_SERVER['REQUEST_METHOD'] ) : '';
+
+		if ( 'GET' === $metodo || 'HEAD' === $metodo ) {
+			return true;
+		}
+
+		// Sin método no hay petición HTTP. Se deja pasar solo fuera de una petición real
+		// (`wp-cli`, cron): la alternativa sería fallar cerrado y romper comandos legítimos.
+		if ( '' === $metodo ) {
+			return defined( 'WP_CLI' ) && WP_CLI;
+		}
+
+		$origen = '';
+
+		if ( ! empty( $_SERVER['HTTP_ORIGIN'] ) ) {
+			$origen = (string) $_SERVER['HTTP_ORIGIN'];
+		} elseif ( ! empty( $_SERVER['HTTP_REFERER'] ) ) {
+			$origen = (string) $_SERVER['HTTP_REFERER'];
+		}
+
+		if ( '' === $origen ) {
+			return new \WP_Error(
+				'origen_ausente',
+				__( 'La petición no indica de dónde viene.', 'convoca-members' ),
+				array( 'status' => 403 )
+			);
+		}
+
+		$host_origen = strtolower( (string) wp_parse_url( $origen, PHP_URL_HOST ) );
+		$host_sitio  = strtolower( (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
+
+		if ( '' === $host_origen || $host_origen !== $host_sitio ) {
+			return new \WP_Error(
+				'origen_ajeno',
+				__( 'La petición viene de otro sitio.', 'convoca-members' ),
+				array( 'status' => 403 )
+			);
+		}
+
+		return true;
+	}
+
 	public static function check_active_member(): bool|\WP_Error {
 		if ( function_exists( 'nocache_headers' ) ) {
 			nocache_headers();
 		}
+
+		$origen = self::comprobar_origen();
+		if ( true !== $origen ) {
+			return $origen;
+		}
+
 		if ( ! Member_Auth::is_authenticated() ) {
 			return false;
 		}
@@ -430,6 +496,11 @@ class Rest_API {
 	 * Members with 'baja' cannot renew here; they must re-register.
 	 */
 	public static function check_renewable_member(): bool|\WP_Error {
+		$origen = self::comprobar_origen();
+		if ( true !== $origen ) {
+			return $origen;
+		}
+
 		if ( function_exists( 'nocache_headers' ) ) {
 			nocache_headers();
 		}

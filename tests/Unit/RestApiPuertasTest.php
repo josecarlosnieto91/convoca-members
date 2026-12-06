@@ -35,7 +35,13 @@ final class RestApiPuertasTest extends TestCase {
 	 * Prepara el caso.
 	 */
 	protected function setUp(): void {
+		// Una petición POST legítima: viene de este sitio. La puerta exige origen propio en los
+		// métodos que no son GET (members#197), así que sin esto se mide la puerta de origen en vez de
+		// la de sesión.
 		$this->limpiar();
+
+		$_SERVER['REQUEST_METHOD'] = 'POST';
+		$_SERVER['HTTP_ORIGIN']    = home_url();
 	}
 
 	/**
@@ -49,6 +55,7 @@ final class RestApiPuertasTest extends TestCase {
 	 * Deja el arnés como estaba.
 	 */
 	private function limpiar(): void {
+		unset( $_SERVER['HTTP_ORIGIN'] );
 		unset( $GLOBALS['_wp_routes'], $GLOBALS['_wp_stores'], $GLOBALS['_test_posts'] );
 
 		$GLOBALS['_wp_stores'] = array(
