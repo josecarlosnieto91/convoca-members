@@ -1,3 +1,21 @@
+## [2.16.43] — 2026-12-06
+
+### Corregido
+
+- **El acceso vuelve a cerrarse por cuenta, y solo ahí (core#111, members#46).** El núcleo pasó a no cerrar
+  la puerta por identidad para que un tercero no pudiera dejar fuera a una socia mandando intentos con su
+  correo. Era lo correcto en los formularios públicos y **no** en el acceso: ahí el atacante prueba
+  contraseñas contra una cuenta concreta y, sin bloqueo por cuenta, puede seguir desde otra dirección.
+  `Member_Auth` pide el bloqueo por identidad; el alta de socio y el voluntariado, no.
+- **Y la sede deja de quedarse fuera.** Cuando alguien agotaba su cupo, el tope de conexión bajaba a `$max`
+  y tumbaba a todas las personas de la misma línea. Ahora el refuerzo baja a la mitad del normal.
+
+### Pruebas
+
+1224 pruebas, 4205 aserciones. Actualizados los casos que describían el comportamiento anterior y los que
+pasaban por el defecto del arnés (`user_can()` con un id devolvía siempre `false`, así que las pruebas de
+permisos no comprobaban nada).
+
 ## [2.16.42] — 2026-12-06
 
 ### Corregido

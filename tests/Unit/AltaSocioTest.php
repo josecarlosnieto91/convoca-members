@@ -110,7 +110,7 @@ class AltaSocioTest extends TestCase {
 	/**
 	 * El cupo es POR PERSONA y solo lo gastan los envíos que pasan la validación (#99).
 	 */
-	public function test_el_limite_de_intentos_bloquea_por_persona(): void {
+	public function test_el_cupo_por_persona_no_corta_el_alta(): void {
 		$GLOBALS['_wp_stores']['nonces_validos'] = array( 'el-bueno' );
 
 		// El limitador del núcleo guarda caducidad en los bits altos e intentos en los bajos: se
@@ -127,9 +127,11 @@ class AltaSocioTest extends TestCase {
 
 		$respuesta = Form_Handler::handle_submit_rest( $peticion );
 
-		$this->assertSame( 429, $respuesta->get_status(), 'agotado el cupo, se corta' );
-		$this->assertFalse( $respuesta->get_data()['success'] );
-		$this->assertSame( array(), $GLOBALS['convoca_test_posts'], 'y no se crea a nadie' );
+		// Decisión del 06/12/2026 (core#111 + members#46): en un formulario público el correo lo
+		// escribe cualquiera, así que agotar el cupo de una identidad **no** cierra la puerta — si no,
+		// un tercero deja fuera a una socia mandando intentos con su correo. El freno de verdad es el
+		// tope por conexión, que es mucho más alto y se mide en `LimitadorPorContextoTest` del núcleo.
+		$this->assertNotSame( 429, $respuesta->get_status(), 'el cupo de una persona no corta el alta' );
 	}
 
 	/**

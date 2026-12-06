@@ -226,6 +226,11 @@ final class ProcessMemberCuentasTest extends TestCase {
 			'user_email' => 'ada@example.test',
 		);
 
+		// Se declara: la cuenta 9 **no** tiene permisos de administración, que es el caso normal de una
+		// socia. El arnés es permisivo por defecto y sin esto `user_can( 9, 'manage_options' )` diría
+		// que sí y el alta no enlazaría (core#136 hizo visible este silencio).
+		$GLOBALS['_test_user_caps'][9]['manage_options'] = false;
+
 		$resultado = Process_Member::ensure_wp_user( 55 );
 
 		$this->assertSame( 9, $resultado['user_id'] );

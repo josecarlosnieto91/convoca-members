@@ -59,3 +59,7 @@ cliff.toml
 .pre-commit-config.yaml
 .specify/
 phpstan-bootstrap.php
+
+# Herramientas de desarrollo: no van al paquete que se instala.
+.quality/
+specs/

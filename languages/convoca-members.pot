@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Convoca Members 2.16.42\n"
+"Project-Id-Version: Convoca Members 2.16.43\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/convoca-members\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -5316,4 +5316,30 @@ msgstr ""
 
 #: templates/form-voluntariado.php:331
 msgid "¿Tienes dudas? Escríbenos a"
+msgstr ""
+
+#: includes/Rest_API.php:1659
+msgid "Ese correo ya pertenece a otra cuenta."
+msgstr ""
+
+#: includes/Hours_Manager.php:125
+msgid "Ese registro de horas no existe."
+msgstr ""
+
+#. translators: %1$s: current state, %2$s: target state
+#: admin/class-admin-member-editor.php:359
+#, php-format
+msgid "No se ha guardado: la transición de %1$s a %2$s no está permitida."
+msgstr ""
+
+#: includes/Rest_API.php:1305
+msgid "No se pudo registrar la solicitud de baja. Inténtalo de nuevo."
+msgstr ""
+
+#: admin/class-admin-metaboxes.php:499
+msgid "Ya había un enlace pendiente: se ha reenviado el mismo."
+msgstr ""
+
+#: admin/class-admin-list.php:527
+msgid "¿Reactivar esta ficha como socio activo?"
 msgstr ""

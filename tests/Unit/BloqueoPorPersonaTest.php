@@ -60,7 +60,7 @@ class BloqueoPorPersonaTest extends TestCase {
 
 		$this->assertStringContainsString( '$identidad_intento = $username', $auth );
 		$this->assertStringContainsString( "REMOTE_ADDR", $auth );
-		$this->assertStringContainsString( "check_rate_limit( 'login', self::MAX_LOGIN_ATTEMPTS, self::LOGIN_LOCKOUT_SECONDS, \$identidad_intento )", $auth );
+		$this->assertStringContainsString( "check_rate_limit( 'login', self::MAX_LOGIN_ATTEMPTS, self::LOGIN_LOCKOUT_SECONDS, \$identidad_intento, true )", $auth, 'en el acceso el cupo por persona sí cierra la puerta' );
 	}
 
 	/** El aviso dice qué hacer y a quién escribir; no deja a la persona sin salida. */
@@ -80,7 +80,17 @@ class BloqueoPorPersonaTest extends TestCase {
 		$this->assertStringContainsString( 'string $identity = ', $nucleo, 'El limitador acepta quién lo intenta' );
 		$this->assertStringContainsString( "'convoca_rl_' . \$action . '_id_' . md5( \$quien )", $nucleo, 'Contador por persona' );
 		$this->assertStringContainsString( "'convoca_rl_' . \$action . '_ip_' . md5( \$ip )", $nucleo, 'Y por conexión' );
-		$this->assertStringContainsString( '$tope_conexion = max( $max * 5, $max + 20 );', $nucleo, 'El tope de conexión es más alto a propósito' );
+		$this->assertStringContainsString( 'max( $max * 5, $max + 20 )', $nucleo, 'El tope de conexión es más alto a propósito' );
+		$this->assertStringContainsString(
+			'max( $max * 2, $max + 10 )',
+			$nucleo,
+			'Y el reforzado baja a la mitad del normal, nunca al cupo por persona: eso dejaría a la sede entera fuera'
+		);
+		$this->assertStringNotContainsString(
+			'$tope_conexion = $reforzado ? $max',
+			$nucleo,
+			'El refuerzo no puede ser `$max`: es el defecto que este archivo mide'
+		);
 	}
 
 	/**

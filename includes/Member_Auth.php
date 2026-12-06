@@ -61,7 +61,11 @@ class Member_Auth {
 		// toda la sede que comparte línea, y nadie puede dejar fuera la cuenta de otro probando desde su
 		// propia conexión. La conexión, por su parte, lleva su tope alto en el núcleo.
 		$identidad_intento = $username . '@' . (string) ( $_SERVER['REMOTE_ADDR'] ?? '' );
-		if ( ! Utils::check_rate_limit( 'login', self::MAX_LOGIN_ATTEMPTS, self::LOGIN_LOCKOUT_SECONDS, $identidad_intento ) ) {
+		// En el acceso el cupo por persona **sí** cierra la puerta: aquí el atacante prueba contraseñas
+		// contra una cuenta concreta y, sin bloqueo por cuenta, puede seguir desde otra dirección. En
+		// los formularios públicos es al revés y por eso no se pasa este quinto argumento (decisión
+		// del 06/12/2026, core#111 + members#46).
+		if ( ! Utils::check_rate_limit( 'login', self::MAX_LOGIN_ATTEMPTS, self::LOGIN_LOCKOUT_SECONDS, $identidad_intento, true ) ) {
 			return new \WP_Error(
 				'rate_limited',
 				__( 'Demasiados intentos de acceso. Por favor, espera 15 minutos e inténtalo de nuevo.', 'convoca-members' ),

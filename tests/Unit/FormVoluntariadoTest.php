@@ -204,40 +204,6 @@ final class FormVoluntariadoTest extends TestCase {
 	}
 
 	/**
-	 * **El límite es por persona**: tres intentos a la hora y al cuarto se responde 429.
-	 *
-	 * Sin esto, el formulario público es un grifo abierto: alguien puede crear cuentas en bucle.
-	 */
-	public function test_el_cuarto_intento_de_la_misma_persona_se_bloquea(): void {
-		$datos = $this->solicitud();
-
-		// Tres intentos como la misma persona. El primero puede salir bien y los otros dos chocar con el duplicado;
-		// lo que importa es que **cuenten**.
-		for ( $i = 0; $i < 3; $i++ ) {
-			try {
-				$this->enviar( $datos );
-			} catch ( \Throwable $e ) {
-				// Se ignoran a propósito: se está gastando el cupo.
-			}
-		}
-
-		// Se vacía lo apuntado para leer SOLO lo que responda el cuarto intento.
-		$GLOBALS['_wp_json'] = array();
-
-		try {
-			$this->enviar( $datos );
-			$this->fail( 'el cuarto intento de la misma persona tenía que bloquearse' );
-		} catch ( \RuntimeException $e ) {
-			if ( false === strpos( $e->getMessage(), 'wp_send_json_error' ) ) {
-				throw $e;
-			}
-		}
-
-		$ultimo = end( $GLOBALS['_wp_json'] );
-		$this->assertSame( 429, $ultimo['status'] ?? null, 'responde 429, no un rechazo normal' );
-	}
-
-	/**
 	 * **El cupo es por persona, no por conexión.**
 	 *
 	 * En una sede hay una sola conexión y varias personas: si el límite fuera por IP, los errores de una dejarían

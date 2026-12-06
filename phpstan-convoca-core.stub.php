@@ -108,7 +108,7 @@ namespace Convoca\Core {
 		public static function stream_csv( string $filename, array $headers, iterable $rows, string $separator = ';' ): int { return 0; }
 		public static function generate_access_code( int $length = 8 ): string { return ''; }
 		public static function do_action( string $new_hook, string $old_hook = '', ...$args ): void {}
-		public static function check_rate_limit( string $action, int $max = 10, int $window = 300, string $identity = '' ): bool { return true; }
+		public static function check_rate_limit( string $action, int $max = 10, int $window = 300, string $identity = '', bool $cerrar_por_identidad = false ): bool { return true; }
 
 		/** @return array<int, array<string, mixed>> */
 		public static function rate_limit_blocks( string $action = '' ): array { return array(); }
