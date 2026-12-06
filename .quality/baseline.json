@@ -1,10 +1,19 @@
 {
-  "repo": "convoca-members",
-  "fecha": "2026-10-26",
-  "phpstan_errors": 0,
-  "phpmd_total": 234,
-  "semgrep_errors": 0,
-  "composer_advisories": 0,
-  "secretos": 0,
-  "nota": "Ratchet: estos numeros solo pueden bajar. Subirlos exige justificarlo en el PR."
+ "repo": "convoca-members",
+ "fecha": "2026-10-26",
+ "phpstan_errors": 0,
+ "phpmd_total": 236,
+ "semgrep_errors": 0,
+ "composer_advisories": 0,
+ "secretos": 0,
+ "nota": "Ratchet: estos numeros solo pueden bajar. Subirlos exige justificarlo en el PR.",
+ "justificacion": {
+  "phpmd_total": {
+   "de": 234,
+   "a": 236,
+   "motivo": "members#197: comprobar_origen() y la rama que lo llama en check_active_member y check_renewable_member. Cierra un CSRF real; el codigo no se puede achicar sin perder la comprobacion.",
+   "medido": "236 local y 236 CI: aqui coinciden.",
+   "fecha": "2026-12-06"
+  }
+ }
 }
