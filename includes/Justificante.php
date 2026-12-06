@@ -263,6 +263,27 @@ class Justificante {
 	public const TAMANO_MAX = 5242880;
 
 	/**
+	 * Nombre del justificante en disco: identificable y no adivinable.
+	 *
+	 * `justificante-<ficha>-<32 hex>.<ext>`. El tramo aleatorio impide recorrer la carpeta por ficha
+	 * y segundos del día, que es lo que permitía el nombre anterior (ficha + `Ymd-His`).
+	 *
+	 * @param int    $member_id Ficha.
+	 * @param string $original  Nombre original (solo se usa la extensión).
+	 * @return string
+	 */
+	public static function nombre_justificante( int $member_id, string $original ): string {
+		$permitidas = array( 'pdf', 'jpg', 'jpeg', 'png', 'webp' );
+		$extension  = strtolower( (string) pathinfo( $original, PATHINFO_EXTENSION ) );
+
+		if ( ! in_array( $extension, $permitidas, true ) ) {
+			$extension = 'bin';
+		}
+
+		return 'justificante-' . $member_id . '-' . bin2hex( random_bytes( 16 ) ) . '.' . $extension;
+	}
+
+	/**
 	 * Comprueba tipo y tamaño antes de dejar el fichero en la biblioteca (#108).
 	 *
 	 * @param array<string, mixed> $fichero Entrada de `$_FILES`.
@@ -371,9 +392,10 @@ class Justificante {
 		require_once ABSPATH . 'wp-admin/includes/image.php';
 
 		// Nombre propio y saneado: no se mezcla con las imágenes del sitio y se sabe de quién es.
+		// Lleva un tramo aleatorio: con ID + fecha y hora, la URL de un extracto bancario se podía
+		// adivinar por fuerza bruta (members#187).
 		$renombrar = static function ( array $file ) use ( $member_id ): array {
-			$extension    = strtolower( (string) pathinfo( (string) $file['name'], PATHINFO_EXTENSION ) );
-			$file['name'] = 'justificante-' . $member_id . '-' . gmdate( 'Ymd-His' ) . '.' . $extension;
+			$file['name'] = self::nombre_justificante( $member_id, (string) $file['name'] );
 			return $file;
 		};
 		add_filter( 'wp_handle_upload_prefilter', $renombrar );
