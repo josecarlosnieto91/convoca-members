@@ -85,9 +85,21 @@ final class DatosSocioDniTest extends TestCase {
 	 */
 	public function test_sin_capability_no_devuelve_dni(): void {
 		$GLOBALS['_wp_stores']['post_meta'][80] = array( '_convoca_dni' => '12345678Z' );
-		$GLOBALS['_test_caps']['gestionar_miembros'] = false;
+		$GLOBALS['_test_caps']['gestionar_miembros']     = false;
+		$GLOBALS['_test_caps']['convoca_export_members'] = false;
 
 		$this->assertSame( '', Datos_Socio::dni( 80, 'seguro' ) );
+	}
+
+	/**
+	 * El permiso de exportación del censo basta para la exportación (members#185).
+	 */
+	public function test_el_permiso_de_exportacion_basta_para_exportar(): void {
+		$GLOBALS['_wp_stores']['post_meta'][82] = array( '_convoca_dni' => '12345678Z' );
+		$GLOBALS['_test_caps']['gestionar_miembros']     = false;
+		$GLOBALS['_test_caps']['convoca_export_members'] = true;
+
+		$this->assertSame( '12345678Z', Datos_Socio::dni( 82, 'export' ) );
 	}
 
 	/**

@@ -235,7 +235,7 @@ class Admin_Page extends \Convoca\Core\Admin\Pantalla_Admin {
 					class="convoca-btn convoca-btn-outline">📥
 					<?php esc_html_e( 'Exportar CSV', 'convoca-members' ); ?>
 				</button>
-				<?php if ( \Convoca\Core\License_Manager::has_pro( 'pdf_memories' ) ) : ?>
+				<?php if ( \Convoca\Core\License_Manager::has_pro( 'pdf_memories' ) && current_user_can( 'convoca_export_members' ) ) : ?>
 				<a href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=convoca_export_members_pdf' ), 'convoca_export_members_pdf' ) ); ?>"
 					class="convoca-btn convoca-btn-outline" style="margin-left:5px;">📄
 					<?php esc_html_e( 'Exportar PDF', 'convoca-members' ); ?>
@@ -679,7 +679,9 @@ class Admin_Page extends \Convoca\Core\Admin\Pantalla_Admin {
 		if ( ! wp_verify_nonce( wp_unslash( $_GET['_wpnonce'] ?? '' ), 'convoca_export_members_pdf' ) ) {
 			wp_die( esc_html__( 'Nonce inválido.', 'convoca-members' ) );
 		}
-		if ( ! current_user_can( 'gestionar_miembros' ) ) {
+		// El mismo permiso que el CSV: el PDF lleva el censo completo (DNI, correo y teléfono), así
+		// que no puede valer menos que la exportación a CSV (auditoría 2026-12, members#185).
+		if ( ! current_user_can( 'convoca_export_members' ) ) {
 			wp_die( esc_html__( 'No tienes permisos.', 'convoca-members' ) );
 		}
 
@@ -699,7 +701,9 @@ class Admin_Page extends \Convoca\Core\Admin\Pantalla_Admin {
 			$rows[] = array(
 				$post->post_title,
 				get_post_meta( $post->ID, '_convoca_email', true ),
-				Datos_Socio::leer_meta( $post->ID, 'dni' ),
+				// Por `dni()` y no por `leer_meta()`: descifrar un DNI deja rastro de auditoría
+				// («DNI descifrado»), y saltárselo dejaba la exportación invisible en los registros.
+				Datos_Socio::dni( (int) $post->ID, 'export' ),
 				get_post_meta( $post->ID, '_convoca_plan', true ),
 				get_post_meta( $post->ID, '_convoca_estado_miembro', true ) ?: '—',
 				get_post_meta( $post->ID, '_convoca_telefono', true ),

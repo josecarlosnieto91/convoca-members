@@ -387,7 +387,9 @@ class Datos_Socio {
 			return '';
 		}
 
-		$autorizado = current_user_can( 'gestionar_miembros' ) || ( defined( 'WP_CLI' ) && WP_CLI );
+		// `convoca_export_members` es el permiso de la exportación del censo (CSV y PDF): si no
+		// vale aquí, el PDF saldría con la columna de DNI vacía (members#185).
+		$autorizado = current_user_can( 'gestionar_miembros' ) || current_user_can( 'convoca_export_members' ) || ( defined( 'WP_CLI' ) && WP_CLI );
 
 		if ( ! $autorizado ) {
 			return '';
