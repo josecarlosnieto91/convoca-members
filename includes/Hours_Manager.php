@@ -114,6 +114,18 @@ class Hours_Manager {
 		);
 
 		if ( $record_id ) {
+			// Solo se actualiza un registro de horas: con un ID cualquiera, un monitor convertía
+			// una página, una ficha o un pago en `registro_hora` y se perdía lo que hubiera
+			// (auditoría 2026-12, members#183).
+			$existente = get_post( $record_id );
+
+			if ( ! $existente || 'registro_hora' !== $existente->post_type ) {
+				return new \WP_Error(
+					'convoca_horas_registro_invalido',
+					__( 'Ese registro de horas no existe.', 'convoca-members' )
+				);
+			}
+
 			$post_data['ID'] = $record_id;
 			$old_status      = get_post_meta( $record_id, '_convoca_estado', true );
 			$post_id         = wp_update_post( $post_data, true );

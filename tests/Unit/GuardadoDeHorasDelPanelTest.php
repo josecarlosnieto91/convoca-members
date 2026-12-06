@@ -201,6 +201,9 @@ final class GuardadoDeHorasDelPanelTest extends TestCase {
 	 */
 	public function test_guardar_en_pendiente_no_exige_autoridad(): void {
 		$this->usuario( 77, array( 'socio' ) );
+		// El registro que se edita tiene que existir y ser de horas (members#183): sin esto, el
+		// guardado corta por «ese registro no existe» y no por la guarda que la prueba mide.
+		$GLOBALS['_wp_stores']['posts'][900]     = (object) array( 'ID' => 900, 'post_type' => 'registro_hora', 'post_title' => 'Registro' );
 		$GLOBALS['_wp_stores']['post_meta'][900] = array( '_convoca_usuario_id' => '77' );
 		$this->formulario( array( 'id' => 900, 'estado' => 'pendiente' ) );
 
