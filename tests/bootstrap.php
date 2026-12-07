@@ -411,6 +411,7 @@ namespace {
             public $options = 'wp_options';
             public $usermeta = 'wp_usermeta';
             public $insert_id = 42;
+            public $rows_affected = 2; // un UPDATE: es la rama que el respaldo distingue
 
             public function get_var($q = null, $x = 0, $y = 0) {
                 $qs = (string)$q;

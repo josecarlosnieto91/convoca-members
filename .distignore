@@ -1,6 +1,8 @@
 # Archivos de desarrollo que NO deben viajar al paquete de WordPress.org
-# Nota: vendor/ se excluye del repo dev; el script pack-plugin.py regenera
-# vendor --no-dev de PRODUCCIÓN y lo incluye en el zip (wp.org no ejecuta composer).
+# Nota: vendor/ se excluye del repo dev; el empaquetado de release (workflow
+# release-plugin.yml, en convoca-health-check) regenera vendor --no-dev de
+# PRODUCCIÓN antes de aplicar este fichero y lo incluye en el ZIP (wp.org no
+# ejecuta composer).
 .git/
 .gitignore
 .gitattributes
