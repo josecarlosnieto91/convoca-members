@@ -1,3 +1,17 @@
+## [2.16.47] — 2026-12-07
+
+### Corregido
+
+- **El número de socio de respaldo devolvía el identificador de otra tabla.** El arreglo de #209 en 2.16.46
+  leía `LAST_INSERT_ID()` después de un `INSERT` que **no** pasaba por un `AUTO_INCREMENT`: en ese caso
+  MySQL no toca el último identificador de la sesión y la llamada devolvía el de un `INSERT` anterior de la
+  misma conexión. Verificado en la demo con la secuencia real: la primera llamada devolvía `65000`.
+  Ahora la expresión va en el propio `VALUES` (`LAST_INSERT_ID(1)`), así que las dos ramas —fila nueva y
+  fila existente— dejan el valor bueno.
+
+  Salió en 2.16.46 y se vio al comprobarlo en la demo, no en las pruebas: el arnés no tiene MySQL. Por eso
+  la secuencia se prueba también contra la base real.
+
 ## [2.16.46] — 2026-12-07
 
 ### Permisos

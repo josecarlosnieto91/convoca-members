@@ -146,6 +146,7 @@ final class PermisosYLimitesTest extends TestCase {
 		$fuente = $this->fuente( 'includes/CPT_Miembro.php' );
 
 		$this->assertStringContainsString( 'ON DUPLICATE KEY UPDATE option_value = LAST_INSERT_ID(', $fuente );
+		$this->assertStringContainsString( "LAST_INSERT_ID(1), 'no')", $fuente, 'el INSERT también deja el valor de sesión: si no, LAST_INSERT_ID() trae el de otra tabla' );
 		$this->assertStringContainsString( "SELECT LAST_INSERT_ID()", $fuente );
 		$this->assertStringNotContainsString( 'FOR UPDATE', $fuente, 'sin leer-y-luego-escribir' );
 	}

@@ -538,14 +538,18 @@ class CPT_Miembro {
 				// nadie lo viera — dos fichas con el mismo número.
 				// `LAST_INSERT_ID(expr)` deja el valor en la sesión y `INSERT … ON DUPLICATE KEY UPDATE`
 				// resuelve los dos casos (fila nueva, fila existente) sin ventana entre leer y escribir.
+				// `LAST_INSERT_ID(expr)` **en el VALUES**, no un `'1'` a secas: si la fila se crea, MySQL no
+				// toca el último identificador de la sesión y `LAST_INSERT_ID()` devolvería el de un INSERT
+				// anterior de la misma conexión — comprobado en la demo de 2.16.46: devolvía 65000 en la
+				// primera llamada. Poniendo la expresión en el propio INSERT, las dos ramas dejan el valor
+				// bueno: 1 si acaba de nacer, n+1 si ya existía.
 				$wpdb->query(
 					"INSERT INTO {$wpdb->options} (option_name, option_value, autoload)
-                     VALUES ('{$option_name}', '1', 'no')
+                     VALUES ('{$option_name}', LAST_INSERT_ID(1), 'no')
                      ON DUPLICATE KEY UPDATE option_value = LAST_INSERT_ID(CAST(option_value AS UNSIGNED) + 1)"
 				);
 				$next = (int) $wpdb->get_var( 'SELECT LAST_INSERT_ID()' );
 				if ( $next <= 0 ) {
-					// El INSERT creó la fila: no hubo AUTO_INCREMENT, así que vale 1.
 					$next = 1;
 				}
 				// phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,PluginCheck.Security.DirectDB.UnescapedDBParameter
