@@ -1,3 +1,63 @@
+## [2.16.46] — 2026-12-07
+
+### Permisos
+
+- **Reconciliar la ficha exige `gestionar_miembros` (#207).** Pedía `edit_posts`, que la tiene cualquier
+  autor, y la acción cambia la condición de socio. Ahora la capacidad del propio plugin, la misma que abre
+  el listado.
+- **El editor comprueba que el post es una ficha (#208).** `edit_post` solo mira el post concreto: con el
+  nonce de una entrada cualquiera se escribían las metas de socio y el título en un post que no es un
+  socio. Se comprueba el tipo y se exige además `gestionar_miembros`.
+
+### Datos
+
+- **Cambiar el teléfono borra su verificación (#198).** Un número nuevo heredaba
+  `_convoca_telefono_verificado = 1` del anterior y quedaba como comprobado sin comprobarlo.
+- **El número de socio de respaldo ya no puede salir duplicado (#209).** El camino de emergencia hacía
+  leer-con-cerrojo, actualizar y, si la fila no existía, insertar: dos aprobaciones simultáneas sin fila
+  previa leían ambas «no hay» y una chocaba con la clave única sin que nadie lo viera. Ahora una sola
+  sentencia, `INSERT … ON DUPLICATE KEY UPDATE option_value = LAST_INSERT_ID(option_value + 1)`.
+
+### Cobros
+
+- **El origen del pago se mira antes del cerrojo (#201).** El cerrojo de deduplicación se toma por
+  `$pago_id`, y los identificadores no son únicos entre productos: si members lo tomaba para un pago de
+  otro plugin, el suyo —con el mismo número— se descartaba como «ya procesado» y la renovación no se
+  registraba.
+- **La desinstalación borra todas las ocurrencias del cron (#202).** `wp_clear_scheduled_hook()` sin
+  argumentos solo borra las entradas **sin** argumentos; el reintento de pago se programa con cuatro, así
+  que seguía disparándose tras desinstalar, llamando a un método que ya no existía. Ahora
+  `wp_unschedule_hook()`, que borra el hook entero.
+
+### Certificados y avisos
+
+- **Sin objetivo de horas no hay certificado «completado» (#204).** Un plan sin horas deja el objetivo en
+  0, y `0 >= 0` daba por completado a quien no había hecho ninguna.
+- **El límite de avisos tiene tope: 100 (#203).** `?limit=999999` volcaba la ficha entera en una
+  respuesta.
+
+### Rendimiento
+
+- **La exportación de socios va por lotes de 200 (#211).** Traía todos los `WP_Post` a memoria y cada fila
+  resolvía sus metas una a una; ahora se pagina y se priman las metas del lote con una consulta.
+- **El desplegable del editor de horas está acotado a 500 (#211).** Cargaba todas las fichas con sus metas
+  en cada visita, para pintar títulos.
+
+### Mensajes
+
+- **El aviso de la modalidad Juvenil dice la condición que se aplica (#205).** Decía «menores de 30» y el
+  código rechaza a partir de 31: quien tenía 30 leía una condición que no era la suya. Se corrige el
+  mensaje, no la condición — cambiarla habría dejado fuera a quien hoy se admite.
+
+### Traducciones
+
+Catálogo al día: se incorporan siete cadenas que faltaban de tandas anteriores.
+
+### Pruebas
+
+1250 pruebas, 4285 aserciones. Doce casos nuevos, comprobados al revés: reponiendo cada defecto, los doce
+fallan.
+
 ## [2.16.45] — 2026-12-06
 
 ### Seguridad

@@ -35,6 +35,9 @@ class Admin_Horas extends \WP_List_Table {
 
 	use \Convoca\Core\Admin\Andamiaje_Admin;
 
+	/** Cuántos socios caben en el desplegable del editor antes de pasar a la busqueda. */
+	private const MAX_SOCIOS_DESPLEGABLE = 500;
+
 	/**
 	 * Ganchos de la pantalla, en una lista en vez del constructor copiado.
 	 *
@@ -212,13 +215,19 @@ class Admin_Horas extends \WP_List_Table {
 		$nota_admin   = $record ? get_post_meta( $record_id, '_convoca_nota_admin', true ) : '';
 
 		// Fetch options.
+		// El desplegable traía **todas** las fichas en cada visita, con sus metas (members#211). Se acota
+		// el lote y se apagan las cachés que no se usan: el desplegable solo necesita título e ID. Por
+		// encima de este tope, el formulario usa la búsqueda de socios en vez del desplegable.
 		$members  = get_posts(
 			array(
-				'post_type'      => 'miembro',
-				'posts_per_page' => -1,
-				'post_status'    => 'publish',
-				'orderby'        => 'title',
-				'order'          => 'ASC',
+				'post_type'              => 'miembro',
+				'posts_per_page'         => self::MAX_SOCIOS_DESPLEGABLE,
+				'post_status'            => 'publish',
+				'orderby'                => 'title',
+				'order'                  => 'ASC',
+				'no_found_rows'          => true,
+				'update_post_meta_cache' => false,
+				'update_post_term_cache' => false,
 			)
 		);
 		$projects = get_posts(

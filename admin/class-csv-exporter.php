@@ -29,6 +29,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class CSV_Exporter {
 
+	/** Filas por lote en la exportacion: memoria acotada, metas primadas por lote. */
+	private const LOTE_EXPORTACION = 200;
+
 
 	/**
 	 * All available export columns.
@@ -154,12 +157,17 @@ class CSV_Exporter {
 			$columns = $all_keys;
 		}
 
+		// Por lotes, no la ficha entera de golpe (members#211). Con `-1` la consulta traía todos los
+		// `WP_Post` a memoria y cada fila resolvía sus metas una a una: la exportación crecía con la
+		// asociación. Se pagina de 200 en 200 y se priman las metas del lote antes de recorrerlo.
 		$args = array(
 			'post_type'      => 'miembro',
-			'posts_per_page' => -1,
+			'posts_per_page' => self::LOTE_EXPORTACION,
 			'post_status'    => 'publish',
 			'orderby'        => 'date',
 			'order'          => 'DESC',
+			'no_found_rows'  => true,
+			'fields'         => 'ids',
 		);
 
 		// Optional estado filter.
@@ -173,8 +181,6 @@ class CSV_Exporter {
 			);
 		}
 
-		$query = new \WP_Query( $args );
-
 		$filename = 'convoca-miembros-' . wp_date( 'Y-m-d' ) . '.csv';
 
 		// La ceremonia del CSV vive en el núcleo (cabeceras, BOM, separador y escapado por celda en
@@ -187,13 +193,29 @@ class CSV_Exporter {
 		\Convoca\Core\Utils::stream_csv(
 			$filename,
 			$header_labels,
-			( function () use ( $query, $columns ) {
-				foreach ( (array) $query->posts as $post ) {
-					if ( ! $post instanceof \WP_Post ) {
-						continue;
+			( function () use ( $args, $columns ) {
+				$pagina = 1;
+
+				do {
+					$lote = get_posts( array_merge( $args, array( 'paged' => $pagina ) ) );
+
+					if ( array() === $lote ) {
+						break;
 					}
-					yield $this->build_row( $post, $columns );
-				}
+
+					// Una consulta para todas las metas del lote, en vez de una por meta y fila.
+					update_meta_cache( 'post', $lote );
+
+					foreach ( $lote as $id ) {
+						$post = get_post( $id );
+						if ( ! $post instanceof \WP_Post ) {
+							continue;
+						}
+						yield $this->build_row( $post, $columns );
+					}
+
+					++$pagina;
+				} while ( count( $lote ) === self::LOTE_EXPORTACION );
 			} )()
 		);
 

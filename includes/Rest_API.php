@@ -1607,7 +1607,16 @@ class Rest_API {
 		// ── Teléfono ──
 		$telefono = sanitize_text_field( $request->get_param( 'telefono' ) ?? '' );
 		if ( $request->get_param( 'telefono' ) !== null ) {
+			$anterior = (string) get_post_meta( $member_id, '_convoca_telefono', true );
+
 			update_post_meta( $member_id, '_convoca_telefono', $telefono );
+
+			// Verificar un número no verifica el siguiente (members#198). Antes, un número nuevo heredaba
+			// `_convoca_telefono_verificado = 1` del anterior y quedaba como comprobado sin comprobarlo.
+			if ( $telefono !== $anterior ) {
+				delete_post_meta( $member_id, '_convoca_telefono_verificado' );
+			}
+
 			$changes[] = 'telefono';
 		}
 

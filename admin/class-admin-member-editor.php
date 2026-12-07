@@ -336,7 +336,13 @@ class Admin_Member_Editor {
 			if ( ! wp_verify_nonce( $data['_convoca_nonce'], 'convoca_save_member_' . $post_id ) ) {
 				wp_die( esc_html__( 'Nonce inválido.', 'convoca-members' ) );
 			}
-			if ( ! current_user_can( 'edit_post', $post_id ) ) {
+			// `edit_post` solo mira el post concreto: con el nonce de cualquier entrada se escribían las
+			// metas de socio y el título en un post que no es una ficha (members#208). Se comprueba el
+			// tipo y, además, la capacidad del plugin, que es la que exige el alta.
+			if ( CPT_Miembro::SLUG !== get_post_type( $post_id ) ) {
+				wp_die( esc_html__( 'Ese contenido no es una ficha de socio.', 'convoca-members' ) );
+			}
+			if ( ! current_user_can( 'gestionar_miembros' ) || ! current_user_can( 'edit_post', $post_id ) ) {
 				wp_die( esc_html__( 'No tienes permisos.', 'convoca-members' ) );
 			}
 		} else {

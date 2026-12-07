@@ -32,9 +32,14 @@ class Notificaciones {
 	 *
 	 * @param \WP_REST_Request $request Petición.
 	 */
+	/** Cuántos avisos se devuelven como mucho en una petición. */
+	private const MAXIMO = 100;
+
 	public function get( \WP_REST_Request $request ): \WP_REST_Response {
 		$member_id = Member_Auth::get_current_member_id();
-		$limit     = (int) $request->get_param( 'limit' ) ?: 10;
+		// `?limit=999999` volcaba la ficha entera de meta en una respuesta (members#203). Se acota.
+		$limit = (int) $request->get_param( 'limit' );
+		$limit = $limit > 0 ? min( $limit, self::MAXIMO ) : 10;
 
 		$notifications = Notifications::get_member( $member_id, $limit );
 		$unread_count  = Notifications::count_member_unread( $member_id );

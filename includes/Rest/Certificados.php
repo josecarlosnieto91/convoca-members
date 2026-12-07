@@ -58,7 +58,10 @@ class Certificados {
 
 		$horas_aprobadas = Voluntariado_Manager::get_horas_aprobadas( $member_id );
 		$objetivo        = Voluntariado_Manager::get_horas_objetivo( $member_id );
-		$completado      = $horas_aprobadas >= $objetivo;
+		// Un plan sin horas obligatorias deja el objetivo en 0, y `0 >= 0` daba el certificado por
+		// completado a quien no había hecho ninguna hora (members#204). Sin objetivo no hay nada que
+		// completar: el certificado se emite por las horas que haya, no por haber llegado a cero.
+		$completado = $objetivo > 0 && $horas_aprobadas >= $objetivo;
 
 		if ( ! $completado ) {
 			return new \WP_REST_Response(

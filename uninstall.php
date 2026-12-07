@@ -84,9 +84,14 @@ global $wpdb;
 $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}convoca_member_sequence" );
 
 // Clear cron.
-wp_clear_scheduled_hook( 'convoca_members_reminder_week' );
-wp_clear_scheduled_hook( 'convoca_members_reminder_month' );
-wp_clear_scheduled_hook( 'convoca_members_reintentar_pago' );
+// `wp_clear_scheduled_hook()` solo borra las entradas programadas **con esos argumentos**: con
+// `$args = array()` deja intactas las que llevan alguno, y el reintento de pago se programa con cuatro
+// (`wp_schedule_single_event( …, array( $pago_id, $origin, $origin_id, $meta ) )`). Ese evento seguía
+// disparándose después de desinstalar, llamando a un método que ya no existía (members#202).
+// `wp_unschedule_hook()` borra todas las entradas del hook, con argumentos o sin ellos.
+wp_unschedule_hook( 'convoca_members_reminder_week' );
+wp_unschedule_hook( 'convoca_members_reminder_month' );
+wp_unschedule_hook( 'convoca_members_reintentar_pago' );
 // Faltaban los dos diarios de verdad (convoca-members.php): seguían disparándose.
-wp_clear_scheduled_hook( 'convoca_daily_event' );
-wp_clear_scheduled_hook( 'convoca_weekly_event' );
+wp_unschedule_hook( 'convoca_daily_event' );
+wp_unschedule_hook( 'convoca_weekly_event' );

@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Convoca Members 2.16.45\n"
+"Project-Id-Version: Convoca Members 2.16.46\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/convoca-members\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -5360,4 +5360,45 @@ msgstr ""
 msgid ""
 "Has hecho muchas comprobaciones seguidas. Espera un rato y vuelve a "
 "intentarlo."
+msgstr ""
+
+#: admin/class-admin-member-editor.php:343
+msgid "Ese contenido no es una ficha de socio."
+msgstr ""
+
+#: admin/class-admin-horas.php:175
+msgid ""
+"No se puede identificar al voluntario de este registro: no se aprueba a "
+"ciegas."
+msgstr ""
+
+#: admin/class-admin-horas.php:791
+msgid ""
+"No se puede identificar al voluntario de este registro: enlaza la ficha con "
+"su cuenta antes de aprobar."
+msgstr ""
+
+#: includes/Process_Member.php:121
+msgid ""
+"El correo pertenece a una cuenta de gestión o ya vinculada a otra ficha. "
+"Enlazar a mano tras comprobar la identidad."
+msgstr ""
+
+#: includes/Process_Member.php:403
+msgid ""
+"Hay otra alta en curso para estos datos. Inténtalo de nuevo en unos segundos."
+msgstr ""
+
+#: includes/Payment_Listener.php:139
+#, php-format
+msgid ""
+"Pago %1$d de %2$s € que no coincide con la cuota (%3$s €). No se ha "
+"renovado: revisar y devolver o aplicar a mano."
+msgstr ""
+
+#: includes/Payment_Listener.php:196
+#, php-format
+msgid ""
+"Pago %d cobrado pero la ficha NO se ha podido activar. Revisar y activar a "
+"mano o devolver el cobro."
 msgstr ""

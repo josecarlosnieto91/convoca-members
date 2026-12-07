@@ -51,17 +51,19 @@ class Payment_Listener {
 	 * @param array<string, mixed> $meta
 	 */
 	public function on_payment_completed( $pago_id, $origin, $origin_id, $meta ): void {
-		// Deduplication: use atomic lock.
-		$transient_key = self::TRANSIENT_KEY . $pago_id;
-
-		// Use atomic lock instead of transient.
-		if ( ! \Convoca\Core\Utils::acquire_lock( $transient_key, 60 ) ) {
-			\Convoca\Core\Logger::info( "Member payment $pago_id already processed, skipping (deduplicated)", 'Members/Payment' );
+		// Primero, de quién es el pago. El cerrojo se toma **por `$pago_id`**, y los identificadores
+		// de pago no son únicos entre productos: si members tomaba el cerrojo de un pago de otro plugin,
+		// el suyo —con el mismo número— se descartaba como «ya procesado» y la renovación no se
+		// registraba nunca (members#201).
+		if ( $origin !== 'members' ) {
 			return;
 		}
 
-		// Only handle members payments.
-		if ( $origin !== 'members' ) {
+		// Después, la deduplicación: cerrojo atómico, no un transient.
+		$transient_key = self::TRANSIENT_KEY . $pago_id;
+
+		if ( ! \Convoca\Core\Utils::acquire_lock( $transient_key, 60 ) ) {
+			\Convoca\Core\Logger::info( "Member payment $pago_id already processed, skipping (deduplicated)", 'Members/Payment' );
 			return;
 		}
 

@@ -532,20 +532,20 @@ class CPT_Miembro {
 
 			// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,PluginCheck.Security.DirectDB.UnescapedDBParameter -- Fallback atomic sequence using wp_options table. $option_name is a hardcoded constant, not user input.
 			try {
-				// Atomic increment with row-level lock to prevent duplicates.
-				$wpdb->query( "SELECT option_value FROM {$wpdb->options} WHERE option_name = '{$option_name}' FOR UPDATE" );
+				// Una sola sentencia, atómica (members#209). Antes se leía con cerrojo, se actualizaba y,
+				// si la fila no existía, INSERT: sin fila previa, dos aprobaciones simultáneas leían
+				// ambas «no hay», las dos intentaban insertar y una chocaba con la clave única sin que
+				// nadie lo viera — dos fichas con el mismo número.
+				// `LAST_INSERT_ID(expr)` deja el valor en la sesión y `INSERT … ON DUPLICATE KEY UPDATE`
+				// resuelve los dos casos (fila nueva, fila existente) sin ventana entre leer y escribir.
 				$wpdb->query(
-					"UPDATE {$wpdb->options} SET option_value = CAST(option_value AS UNSIGNED) + 1
-                     WHERE option_name = '{$option_name}'"
+					"INSERT INTO {$wpdb->options} (option_name, option_value, autoload)
+                     VALUES ('{$option_name}', '1', 'no')
+                     ON DUPLICATE KEY UPDATE option_value = LAST_INSERT_ID(CAST(option_value AS UNSIGNED) + 1)"
 				);
-				$next = (int) $wpdb->get_var(
-					"SELECT CAST(option_value AS UNSIGNED) FROM {$wpdb->options} WHERE option_name = '{$option_name}'"
-				);
-				if ( ! $next ) {
-					$wpdb->query(
-						"INSERT INTO {$wpdb->options} (option_name, option_value, autoload)
-                         VALUES ('{$option_name}', '1', 'no')"
-					);
+				$next = (int) $wpdb->get_var( 'SELECT LAST_INSERT_ID()' );
+				if ( $next <= 0 ) {
+					// El INSERT creó la fila: no hubo AUTO_INCREMENT, así que vale 1.
 					$next = 1;
 				}
 				// phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,PluginCheck.Security.DirectDB.UnescapedDBParameter

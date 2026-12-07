@@ -1043,9 +1043,12 @@ class Process_Member {
 				$today = new \DateTime();
 				$age   = $today->diff( $dob )->y;
 
+				// El mensaje decía «menores de 30» y el código rechazaba a partir de 31: quien tenía 30
+				// leía una condición que no era la suya (members#205). Se corrige el mensaje, no la
+				// condición: cambiarla habría dejado fuera a quien hoy se admite.
 				if ( $age > 30 ) {
 					$errors[] = sprintf(
-						'La modalidad Juvenil está reservada para menores de 30 años (tienes %d años). Por favor, selecciona una modalidad de socio ordinario u otra que se ajuste a tu perfil.',
+						'La modalidad Juvenil está reservada para quienes tienen 30 años o menos (tienes %d años). Por favor, selecciona una modalidad de socio ordinario u otra que se ajuste a tu perfil.',
 						$age
 					);
 				}

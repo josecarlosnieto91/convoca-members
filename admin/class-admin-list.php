@@ -68,7 +68,9 @@ class Admin_List extends \WP_List_Table {
 		if ( ! $id || ! wp_verify_nonce( wp_unslash( $_GET['_wpnonce'] ?? '' ), 'convoca_reconciliar_' . $id ) ) {
 			wp_die( esc_html__( 'Nonce inválido.', 'convoca-members' ) );
 		}
-		if ( ! current_user_can( 'edit_posts' ) ) {
+		// `edit_posts` la tiene cualquier autor, y esto cambia la condición de socio (members#207). La
+		// capacidad es la del propio plugin, la misma que abre el listado.
+		if ( ! current_user_can( 'gestionar_miembros' ) ) {
 			wp_die( esc_html__( 'No tienes permisos.', 'convoca-members' ) );
 		}
 
