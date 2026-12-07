@@ -633,11 +633,11 @@ class Mi_Area {
 						<p><span class="badge state-%s">%s</span> — %s</p>
 						<a href="%s" class="link-arrow">%s</a>
 					</div>',
-					get_the_title( $actividad_id ),
+					esc_html( (string) get_the_title( $actividad_id ) ),
 					esc_attr( $estado ),
 					esc_html( ucfirst( $estado ) ),
-					$fecha,
-					get_permalink( $actividad_id ),
+					esc_html( (string) $fecha ),
+					esc_url( (string) get_permalink( $actividad_id ) ),
 					__( 'Ver actividad', 'convoca-members' )
 				);
 			}

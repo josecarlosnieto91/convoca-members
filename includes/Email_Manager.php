@@ -535,9 +535,18 @@ class Email_Manager {
 			try {
 				$pdf_binary = \Convoca\Members\PDF_Card::generate_pdf( $post_id );
 				if ( strlen( $pdf_binary ) > 500 ) {
-					$pdf_path = sys_get_temp_dir() . '/convoca-card-' . wp_generate_password( 12, false, false ) . '.pdf';
-					file_put_contents( $pdf_path, $pdf_binary ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
-					if ( file_exists( $pdf_path ) ) {
+					// El carnet llevaba nombre y número de socio a un fichero del directorio temporal con el
+					// umask de siempre (0644): legible por cualquier usuario del servidor mientras duraba el
+					// envío (members#210). Se abre en exclusiva (`xb`: falla si ya existe, así no se puede
+					// plantar un enlace simbólico), se baja a 0600 **antes** de escribir y solo entonces se
+					// vuelca. `get_temp_dir()` es del core y está siempre; `wp_tempnam()` no lo está fuera
+					// del escritorio.
+					$pdf_path  = rtrim( get_temp_dir(), '/\\' ) . '/convoca-card-' . wp_generate_password( 20, false, false ) . '.pdf';
+					$manejador = fopen( $pdf_path, 'xb' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
+					if ( false !== $manejador ) {
+						chmod( $pdf_path, 0600 ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_chmod
+						fwrite( $manejador, $pdf_binary ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite
+						fclose( $manejador ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
 						$attachments[] = $pdf_path;
 					}
 				}

@@ -1,3 +1,32 @@
+## [2.16.45] — 2026-12-06
+
+### Seguridad
+
+- **La actividad de «Mi área» se pinta escapada (#206).** El título iba crudo a `sprintf`: uno con HTML,
+  de quien tenga `unfiltered_html`, salía tal cual, y el `href` sin `esc_url`. Ahora `esc_html( … )` y
+  `esc_url( … )`, y la fecha también.
+- **El carnet temporal ya no queda legible por otros usuarios del servidor (#210).** Se escribía en
+  `sys_get_temp_dir()` con el umask de siempre (0644), y lleva nombre y número de socio. Ahora se abre en
+  exclusiva (`xb`: falla si ya existe, así no se puede plantar un enlace simbólico), se baja a `0600`
+  **antes** de escribir y solo entonces se vuelca.
+- **El identificador del certificado pasa de 5 a 10 caracteres (#200).** Eran 60 millones por año: un
+  barrido con paciencia descubría nombre y horas de los voluntarios. Con 10 son 3,6 · 10^15. Los
+  certificados ya emitidos siguen valiendo. Y la página de verificación tiene tope de 20 intentos por IP y
+  hora.
+- **El enlace del justificante sirve una sola vez (#199).** Quien lo tuviera —un reenvío, el historial del
+  navegador— podía sustituir el justificante tantas veces como quisiera hasta que caducara. Se anota el
+  enlace gastado en la ficha, y se anota **después** de guardar: si la subida falla, el socio reintenta
+  con el mismo enlace.
+
+### Traducciones
+
+Catálogo al día.
+
+### Pruebas
+
+1238 pruebas, 4255 aserciones. Ocho casos nuevos, los cuatro comprobados al revés: reponiendo el defecto,
+cinco de ellos fallan.
+
 ## [2.16.44] — 2026-12-06
 
 ### Seguridad

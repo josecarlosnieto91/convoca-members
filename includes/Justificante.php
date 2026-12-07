@@ -36,6 +36,9 @@ class Justificante {
 	 */
 	public const VIDA = 259200;
 
+	/** Dónde se anotan los enlaces ya gastados, para que cada uno sirva una sola vez. */
+	private const META_TOKEN_USADO = '_convoca_justificante_tokens_usados';
+
 	/**
 	 * Opción con la página que aloja el shortcode.
 	 */
@@ -93,7 +96,49 @@ class Justificante {
 			return false;
 		}
 
-		return hash_equals( hash_hmac( 'sha256', $member_id . '|' . $expira, wp_salt( 'auth' ) ), (string) $partes[1] );
+		if ( ! hash_equals( hash_hmac( 'sha256', $member_id . '|' . $expira, wp_salt( 'auth' ) ), (string) $partes[1] ) ) {
+			return false;
+		}
+
+		// Un enlace, una subida (members#199). Quien tenga el enlace —un reenvío, el historial del
+		// navegador— podía sustituir el justificante tantas veces como quisiera hasta que caducara.
+		return ! self::token_ya_usado( $member_id, $expira );
+	}
+
+	/**
+	 * ¿Ese enlace ya se gastó?
+	 *
+	 * @param int $member_id Socio.
+	 * @param int $expira    Marca de tiempo del token.
+	 * @return bool
+	 */
+	private static function token_ya_usado( int $member_id, int $expira ): bool {
+		$usados = get_post_meta( $member_id, self::META_TOKEN_USADO, true );
+
+		return is_array( $usados ) && in_array( $expira, array_map( 'intval', $usados ), true );
+	}
+
+	/**
+	 * Gasta un enlace. Se llama **después** de guardar el justificante: si la subida falla, el socio
+	 * puede reintentar con el mismo enlace, que es lo que espera.
+	 *
+	 * @param int    $member_id Socio.
+	 * @param string $token     Token usado.
+	 * @return void
+	 */
+	public static function marcar_usado( int $member_id, string $token ): void {
+		$partes = explode( '.', $token );
+
+		if ( 2 !== count( $partes ) || $member_id <= 0 ) {
+			return;
+		}
+
+		$usados   = get_post_meta( $member_id, self::META_TOKEN_USADO, true );
+		$usados   = is_array( $usados ) ? array_map( 'intval', $usados ) : array();
+		$usados[] = (int) $partes[0];
+		$usados   = array_slice( array_unique( $usados ), -20 );
+
+		update_post_meta( $member_id, self::META_TOKEN_USADO, $usados );
 	}
 
 	/**
@@ -427,6 +472,9 @@ class Justificante {
 		update_post_meta( $adjunto, '_convoca_privado', '1' );
 
 		self::avisar_revision( $member_id, (int) $adjunto );
+
+		// El enlace queda gastado: ya cumplió. Un segundo uso sería otra sustitución (members#199).
+		self::marcar_usado( $member_id, $token );
 
 		$destino = remove_query_arg( array( self::PARAM, 'id' ) );
 		$destino = add_query_arg( 'subido', '1', $destino );

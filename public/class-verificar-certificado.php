@@ -34,20 +34,69 @@ class Verificar_Certificado {
 		add_shortcode( 'convoca_verificar_certificado', array( $this, 'render' ) );
 	}
 
+	/** Intentos de verificación por visitante y hora. */
+	private const INTENTOS_POR_HORA = 20;
+
+	/**
+	 * Comprueba y consume un intento de verificación para esta IP.
+	 *
+	 * Los identificadores son cortos y no llevan sesión: sin tope, un script comprueba miles por minuto y
+	 * con paciencia acaba dando con uno, revelando nombre y horas del voluntario (members#200).
+	 *
+	 * El tope es el mismo para todos, también para quien administra: una excepción por capacidad deja el
+	 * agujero abierto para cualquiera que consiga esa capacidad, y se salta con `delete_transient` si
+	 * alguna vez estorba.
+	 *
+	 * @return bool
+	 */
+	private static function dentro_del_limite(): bool {
+		$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+
+		if ( '' === $ip ) {
+			return true;
+		}
+
+		$clave    = 'convoca_cert_intentos_' . md5( $ip );
+		$intentos = (int) get_transient( $clave );
+
+		if ( $intentos >= self::INTENTOS_POR_HORA ) {
+			return false;
+		}
+
+		set_transient( $clave, $intentos + 1, HOUR_IN_SECONDS );
+
+		return true;
+	}
+
 	public function render(): string {
 		// La hoja del formulario público, no el área privada: esta página la visita
 		// cualquiera con el código del certificado y hasta ahora se llevaba 13 KB de
 		// CSS + 61 KB de JS de la zona de socios, que no usa.
 		wp_enqueue_style( 'conv-members-public' );
 
-		$cert_id = isset( $_GET['id'] ) ? sanitize_text_field( $_GET['id'] ) : '';
-		$search  = isset( $_POST['certificado_id'] ) ? sanitize_text_field( $_POST['certificado_id'] ) : $cert_id;
+		$cert_id = isset( $_GET['id'] ) ? sanitize_text_field( wp_unslash( $_GET['id'] ) ) : '';
+		$search  = isset( $_POST['certificado_id'] ) ? sanitize_text_field( wp_unslash( $_POST['certificado_id'] ) ) : $cert_id;
 
 		ob_start();
 
 		echo '<div class="conv-verify-container">';
 
-		if ( $search ) {
+		$bloqueado = false;
+
+		if ( $search && ! self::dentro_del_limite() ) {
+			$bloqueado = true;
+			?>
+			<div class="convoca-alert convoca-alert--danger convoca-card">
+				<div class="conv-cert-header">
+					<span class="conv-cert-icon">⏳</span>
+					<h2><?php esc_html_e( 'Demasiados intentos', 'convoca-members' ); ?></h2>
+				</div>
+				<p><?php esc_html_e( 'Has hecho muchas comprobaciones seguidas. Espera un rato y vuelve a intentarlo.', 'convoca-members' ); ?></p>
+			</div>
+			<?php
+		}
+
+		if ( $search && ! $bloqueado ) {
 			$result = Certificate_Generator::verify( $search );
 
 			if ( $result ) {
@@ -107,7 +156,7 @@ class Verificar_Certificado {
 				<div class="form-group">
 					<label for="certificado_id"><?php esc_html_e( 'ID del Certificado', 'convoca-members' ); ?></label>
 					<input type="text" id="certificado_id" name="certificado_id"
-							placeholder="<?php esc_attr_e( 'Ej: VOL-2025-XXXXX', 'convoca-members' ); ?>"
+							placeholder="<?php esc_attr_e( 'Ej: VOL-2026-XXXXXXXXXX', 'convoca-members' ); ?>"
 							value="<?php echo esc_attr( $search ); ?>" required>
 				</div>
 				<div class="form-actions">

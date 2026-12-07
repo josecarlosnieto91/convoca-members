@@ -106,7 +106,10 @@ class Certificate_Generator {
 		// acuña uno nuevo la primera vez.
 		$cert_id = (string) get_post_meta( $miembro_id, '_convoca_certificado_id', true );
 		if ( '' === $cert_id ) {
-			$cert_id = 'VOL-' . wp_date( 'Y' ) . '-' . strtoupper( wp_generate_password( 5, false, false ) );
+			// 36^5 eran 60 millones por año: un barrido con paciencia descubre nombre y horas de los
+			// voluntarios (members#200). Con 10 el espacio pasa a 3,6 · 10^15 por año. Los emitidos con
+			// cinco caracteres siguen valiendo: `verify()` no mira la longitud.
+			$cert_id = 'VOL-' . wp_date( 'Y' ) . '-' . strtoupper( wp_generate_password( 10, false, false ) );
 		}
 
 		$verify_url = add_query_arg( 'id', $cert_id, Paginas::url( 'verificar-certificado', 'convoca_verificar_certificado' ) );
