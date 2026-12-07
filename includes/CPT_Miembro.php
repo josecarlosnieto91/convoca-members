@@ -536,19 +536,22 @@ class CPT_Miembro {
 				// si la fila no existía, INSERT: sin fila previa, dos aprobaciones simultáneas leían
 				// ambas «no hay», las dos intentaban insertar y una chocaba con la clave única sin que
 				// nadie lo viera — dos fichas con el mismo número.
-				// `LAST_INSERT_ID(expr)` deja el valor en la sesión y `INSERT … ON DUPLICATE KEY UPDATE`
-				// resuelve los dos casos (fila nueva, fila existente) sin ventana entre leer y escribir.
-				// `LAST_INSERT_ID(expr)` **en el VALUES**, no un `'1'` a secas: si la fila se crea, MySQL no
-				// toca el último identificador de la sesión y `LAST_INSERT_ID()` devolvería el de un INSERT
-				// anterior de la misma conexión — comprobado en la demo de 2.16.46: devolvía 65000 en la
-				// primera llamada. Poniendo la expresión en el propio INSERT, las dos ramas dejan el valor
-				// bueno: 1 si acaba de nacer, n+1 si ya existía.
+				// La rama se distingue por lo que devuelve la sentencia:
+				// `ON DUPLICATE KEY UPDATE` da 1 si insertó y 2 si actualizó (MySQL, sin
+				// `CLIENT_FOUND_ROWS`). Si insertó, el número es 1 y no hay nada que preguntar. Si
+				// actualizó, `LAST_INSERT_ID(expr)` deja el valor nuevo en la sesión y se lee de ahí.
+				//
+				// Probado en la demo: poner `LAST_INSERT_ID(1)` en el `VALUES` NO sirve — cuando la fila
+				// se crea, MySQL restaura el último identificador de la sesión y la lectura devuelve el de
+				// un INSERT anterior de la misma conexión (salía 65000).
 				$wpdb->query(
 					"INSERT INTO {$wpdb->options} (option_name, option_value, autoload)
-                     VALUES ('{$option_name}', LAST_INSERT_ID(1), 'no')
+                     VALUES ('{$option_name}', '1', 'no')
                      ON DUPLICATE KEY UPDATE option_value = LAST_INSERT_ID(CAST(option_value AS UNSIGNED) + 1)"
 				);
-				$next = (int) $wpdb->get_var( 'SELECT LAST_INSERT_ID()' );
+				$next = 2 === (int) $wpdb->rows_affected
+					? (int) $wpdb->get_var( 'SELECT LAST_INSERT_ID()' )
+					: 1;
 				if ( $next <= 0 ) {
 					$next = 1;
 				}
