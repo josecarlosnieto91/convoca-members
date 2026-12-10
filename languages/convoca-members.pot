@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-10T17:41:10+00:00\n"
-"Project-Id-Version: Convoca Members 2.16.52\n"
+"POT-Creation-Date: 2026-12-10T17:55:06+00:00\n"
+"Project-Id-Version: Convoca Members 2.16.53\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/convoca-members\n"
 "X-Domain: convoca-members\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -193,7 +193,7 @@ msgid "Estado"
 msgstr ""
 
 #: admin/class-admin-horas.php:386
-#: includes/Admin_Voluntariado.php:234
+#: includes/Admin_Voluntariado.php:239
 msgid "Pendiente"
 msgstr ""
 
@@ -304,9 +304,9 @@ msgid "<input type=\"checkbox\" />"
 msgstr ""
 
 #: admin/class-admin-horas.php:563
-#: includes/Admin_Voluntariado.php:145
-#: includes/Admin_Voluntariado.php:177
-#: includes/Admin_Voluntariado.php:234
+#: includes/Admin_Voluntariado.php:146
+#: includes/Admin_Voluntariado.php:180
+#: includes/Admin_Voluntariado.php:239
 msgid "Acciones"
 msgstr ""
 
@@ -527,9 +527,9 @@ msgstr ""
 #: admin/class-admin-page.php:714
 #: admin/class-admin-settings.php:1300
 #: admin/class-csv-exporter.php:46
-#: includes/Admin_Voluntariado.php:145
-#: includes/Admin_Voluntariado.php:177
-#: includes/Admin_Voluntariado.php:234
+#: includes/Admin_Voluntariado.php:146
+#: includes/Admin_Voluntariado.php:180
+#: includes/Admin_Voluntariado.php:239
 #: includes/GDPR_Tools.php:123
 msgid "Nombre"
 msgstr ""
@@ -540,9 +540,9 @@ msgstr ""
 #: admin/class-admin-page.php:377
 #: admin/class-admin-page.php:714
 #: admin/class-csv-exporter.php:47
-#: includes/Admin_Voluntariado.php:145
-#: includes/Admin_Voluntariado.php:177
-#: includes/Admin_Voluntariado.php:234
+#: includes/Admin_Voluntariado.php:146
+#: includes/Admin_Voluntariado.php:180
+#: includes/Admin_Voluntariado.php:239
 #: includes/GDPR_Tools.php:125
 #: templates/form-alta.php:294
 #: templates/form-alta.php:494
@@ -556,8 +556,8 @@ msgstr ""
 #: admin/class-admin-page.php:389
 #: admin/class-admin-page.php:714
 #: admin/class-csv-exporter.php:49
-#: includes/Admin_Voluntariado.php:145
-#: includes/Admin_Voluntariado.php:177
+#: includes/Admin_Voluntariado.php:146
+#: includes/Admin_Voluntariado.php:180
 #: includes/GDPR_Tools.php:126
 #: templates/form-alta.php:295
 #: templates/form-alta.php:498
@@ -715,7 +715,7 @@ msgid "Ver ficha de %s"
 msgstr ""
 
 #: admin/class-admin-list.php:517
-#: includes/Admin_Voluntariado.php:191
+#: includes/Admin_Voluntariado.php:194
 msgid "Ver ficha"
 msgstr ""
 
@@ -1062,7 +1062,7 @@ msgstr ""
 
 #: admin/class-admin-member-editor.php:270
 #: admin/class-admin-metaboxes.php:462
-#: includes/Admin_Voluntariado.php:145
+#: includes/Admin_Voluntariado.php:146
 msgid "Motivación"
 msgstr ""
 
@@ -2613,89 +2613,89 @@ msgstr ""
 msgid "Solicitudes Pendientes"
 msgstr ""
 
-#: includes/Admin_Voluntariado.php:159
+#: includes/Admin_Voluntariado.php:160
 msgid "Aprobar Voluntario"
 msgstr ""
 
-#: includes/Admin_Voluntariado.php:164
+#: includes/Admin_Voluntariado.php:166
 msgid "No hay solicitudes pendientes."
 msgstr ""
 
-#: includes/Admin_Voluntariado.php:174
+#: includes/Admin_Voluntariado.php:176
 msgid "Voluntarios Activos"
 msgstr ""
 
-#: includes/Admin_Voluntariado.php:177
+#: includes/Admin_Voluntariado.php:180
 msgid "Ficha"
 msgstr ""
 
-#: includes/Admin_Voluntariado.php:192
+#: includes/Admin_Voluntariado.php:195
 msgid "¿Revocar los permisos de voluntario? Sus turnos futuros quedarán liberados."
 msgstr ""
 
-#: includes/Admin_Voluntariado.php:192
+#: includes/Admin_Voluntariado.php:195
 msgid "Revocar Permisos"
 msgstr ""
 
-#: includes/Admin_Voluntariado.php:197
+#: includes/Admin_Voluntariado.php:201
 msgid "No hay voluntarios activos registrados."
 msgstr ""
 
-#: includes/Admin_Voluntariado.php:217
+#: includes/Admin_Voluntariado.php:221
 msgid "El circuito del voluntariado"
 msgstr ""
 
-#: includes/Admin_Voluntariado.php:218
+#: includes/Admin_Voluntariado.php:222
 msgid "En qué punto está cada persona: solicitud, entrevista inicial, voluntariado en activo y desvinculación. Lo que queda pendiente sale marcado con ⚠."
 msgstr ""
 
-#: includes/Admin_Voluntariado.php:229
+#: includes/Admin_Voluntariado.php:233
 msgid "Nadie en este paso."
 msgstr ""
 
-#: includes/Admin_Voluntariado.php:238
+#: includes/Admin_Voluntariado.php:243
 msgid "monitor"
 msgstr ""
 
 #. translators: 1: date, 2: reason
-#: includes/Admin_Voluntariado.php:264
+#: includes/Admin_Voluntariado.php:270
 #, php-format
 msgid "%1$s · %2$s"
 msgstr ""
 
-#: includes/Admin_Voluntariado.php:285
+#: includes/Admin_Voluntariado.php:291
 msgid "Citar entrevista"
 msgstr ""
 
-#: includes/Admin_Voluntariado.php:287
+#: includes/Admin_Voluntariado.php:293
 msgid "Entrevista hecha"
 msgstr ""
 
-#: includes/Admin_Voluntariado.php:288
+#: includes/Admin_Voluntariado.php:294
 msgid "Entrevista hecha + monitor"
 msgstr ""
 
-#: includes/Admin_Voluntariado.php:293
+#: includes/Admin_Voluntariado.php:299
 msgid "⚠ Confirmar la baja que pide"
 msgstr ""
 
-#: includes/Admin_Voluntariado.php:304
+#: includes/Admin_Voluntariado.php:310
 msgid "Motivo (opcional)"
 msgstr ""
 
-#: includes/Admin_Voluntariado.php:305
+#: includes/Admin_Voluntariado.php:311
 msgid "Desvincular"
 msgstr ""
 
-#: includes/Admin_Voluntariado.php:455
+#: includes/Admin_Voluntariado.php:461
 msgid "¡Solicitud de voluntariado aprobada!"
 msgstr ""
 
-#: includes/Admin_Voluntariado.php:456
+#: includes/Admin_Voluntariado.php:462
 msgid "Hola, ya puedes acceder y gestionar turnos en el centro social. Adjunto a este correo encontrarás tu Acuerdo de Incorporación si procede."
 msgstr ""
 
-#: includes/Admin_Voluntariado.php:474
+#: includes/Admin_Voluntariado.php:480
 msgid "No puedes revocarte tus propios permisos."
 msgstr ""
 

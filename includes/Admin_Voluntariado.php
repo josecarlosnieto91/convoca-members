@@ -141,6 +141,7 @@ class Admin_Voluntariado {
 		// ── PENDING ──.
 		echo '<h2 class="title">' . esc_html__( 'Solicitudes Pendientes', 'convoca-members' ) . '</h2>';
 		if ( ! empty( $pending_users ) ) {
+			echo '<div class="convoca-tabla-scroll">';
 			echo '<table class="wp-list-table widefat fixed striped table-view-list users">';
 			echo '<thead><tr><th>' . esc_html__( 'Nombre', 'convoca-members' ) . '</th><th>' . esc_html__( 'Email', 'convoca-members' ) . '</th><th>' . esc_html__( 'Teléfono', 'convoca-members' ) . '</th><th>' . esc_html__( 'Motivación', 'convoca-members' ) . '</th><th>' . esc_html__( 'Acciones', 'convoca-members' ) . '</th></tr></thead><tbody>';
 			foreach ( $pending_users as $user ) {
@@ -160,6 +161,7 @@ class Admin_Voluntariado {
 				echo '</tr>';
 			}
 			echo '</tbody></table>';
+			echo '</div>';
 		} else {
 			echo '<p>' . esc_html__( 'No hay solicitudes pendientes.', 'convoca-members' ) . '</p>';
 		}
@@ -173,6 +175,7 @@ class Admin_Voluntariado {
 		// ── ACTIVE ──.
 		echo '<h2 class="title">' . esc_html__( 'Voluntarios Activos', 'convoca-members' ) . '</h2>';
 		if ( ! empty( $active_users ) ) {
+			echo '<div class="convoca-tabla-scroll">';
 			echo '<table class="wp-list-table widefat fixed striped table-view-list users">';
 			echo '<thead><tr><th>' . esc_html__( 'Nombre', 'convoca-members' ) . '</th><th>' . esc_html__( 'Email', 'convoca-members' ) . '</th><th>' . esc_html__( 'Teléfono', 'convoca-members' ) . '</th><th>' . esc_html__( 'Ficha', 'convoca-members' ) . '</th><th>' . esc_html__( 'Acciones', 'convoca-members' ) . '</th></tr></thead><tbody>';
 			foreach ( $active_users as $user ) {
@@ -193,6 +196,7 @@ class Admin_Voluntariado {
 				echo '</tr>';
 			}
 			echo '</tbody></table>';
+			echo '</div>';
 		} else {
 			echo '<p>' . esc_html__( 'No hay voluntarios activos registrados.', 'convoca-members' ) . '</p>';
 		}
@@ -230,6 +234,7 @@ class Admin_Voluntariado {
 				continue;
 			}
 
+			echo '<div class="convoca-tabla-scroll">';
 			echo '<table class="wp-list-table widefat fixed striped">';
 			echo '<thead><tr><th>' . esc_html__( 'Nombre', 'convoca-members' ) . '</th><th>' . esc_html__( 'Email', 'convoca-members' ) . '</th><th>' . esc_html__( 'Pendiente', 'convoca-members' ) . '</th><th>' . esc_html__( 'Acciones', 'convoca-members' ) . '</th></tr></thead><tbody>';
 
@@ -243,6 +248,7 @@ class Admin_Voluntariado {
 			}
 
 			echo '</tbody></table>';
+			echo '</div>';
 		}
 	}
 

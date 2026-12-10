@@ -1,3 +1,17 @@
+## [2.16.53] — 2026-12-11
+
+### Corregido
+
+- **Las tablas del voluntariado no desbordan la pantalla** (members#217): a 1440 la página ganaba 55 px
+  de scroll horizontal y el campo de fecha, el menú «⋯» y «Cerrar entrevista» quedaban cortados. Las
+  tres tablas del circuito van en `.convoca-tabla-scroll` (scroll propio) y las celdas envuelven en
+  vez de `nowrap`; el campo de fecha acota su ancho.
+
+### Pruebas
+
+- `VoluntariosSinDesbordeTest`: las tres tablas con su contenedor y el CSS con `overflow-x: auto` y
+  `white-space: normal` en las celdas.
+
 ## [2.16.52] — 2026-12-11
 
 ### Corregido

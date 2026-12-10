@@ -291,3 +291,38 @@ body.conv-modal-open {
     text-overflow: ellipsis;
     white-space: nowrap;
 }
+
+/* Tablas del circuito de voluntariado: a 1440 la página ganaba scroll horizontal (55 px) y los
+   botones de la derecha quedaban cortados. El scroll se queda DENTRO del contenedor de la tabla y
+   las celdas de acciones envuelven en varias líneas (members#217). */
+.convoca-tabla-scroll {
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+	max-width: 100%;
+}
+
+.convoca-tabla-scroll > table {
+	margin-bottom: 0;
+}
+
+.convoca-tabla-scroll th,
+.convoca-tabla-scroll td {
+	white-space: normal;
+	overflow-wrap: anywhere;
+	vertical-align: top;
+}
+
+.convoca-tabla-scroll td:last-child,
+.convoca-tabla-scroll th:last-child {
+	white-space: normal;
+}
+
+.convoca-tabla-scroll td:last-child form,
+.convoca-tabla-scroll td:last-child a {
+	display: inline-block;
+	margin: 2px 4px 2px 0;
+}
+
+.convoca-tabla-scroll td:last-child input[type="date"] {
+	max-width: 150px;
+}
