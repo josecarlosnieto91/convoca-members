@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-10T17:55:06+00:00\n"
-"Project-Id-Version: Convoca Members 2.16.53\n"
+"POT-Creation-Date: 2026-12-10T18:07:21+00:00\n"
+"Project-Id-Version: Convoca Members 2.16.54\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/convoca-members\n"
 "X-Domain: convoca-members\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -177,7 +177,6 @@ msgstr ""
 #: admin/class-admin-list.php:100
 #: admin/class-admin-member-editor.php:145
 #: admin/class-admin-metaboxes.php:337
-#: admin/class-admin-page.php:144
 #: admin/class-admin-page.php:714
 #: admin/class-admin-settings.php:495
 #: admin/class-admin-webhooks.php:318
@@ -1366,16 +1365,6 @@ msgstr ""
 msgid "Ajustes"
 msgstr ""
 
-#: admin/class-admin-page.php:134
-#: admin/class-admin-page.php:135
-msgid "Registros"
-msgstr ""
-
-#: admin/class-admin-page.php:143
-#: admin/class-admin-settings.php:1380
-msgid "Estado del Sistema"
-msgstr ""
-
 #: admin/class-admin-page.php:202
 msgid "Miembro aprobado correctamente."
 msgstr ""
@@ -2304,6 +2293,10 @@ msgstr ""
 
 #: admin/class-admin-settings.php:1305
 msgid "Vista previa"
+msgstr ""
+
+#: admin/class-admin-settings.php:1380
+msgid "Estado del Sistema"
 msgstr ""
 
 #. translators: %s: plugin name

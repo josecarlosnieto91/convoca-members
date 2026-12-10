@@ -1,3 +1,18 @@
+## [2.16.54] — 2026-12-11
+
+### Cambiado
+
+- **Los registros y el estado del sistema se consultan en un solo sitio** (core#144). Este plugin tenía
+  su pantalla de logs —un **subconjunto** de la consolidada, con otro formato de fecha y su propio
+  botón de purga— y un «Estado del Sistema» que repetía comprobaciones. Las dos salen del menú; sus
+  URL (`conv-members-logs`, `conv-members-status`) **redirigen**: a la pantalla única de registros con
+  el origen `Members` y al diagnóstico consolidado de Core. Así deja de haber dos entradas llamadas
+  «Registros» y una sola forma de borrar.
+
+### Pruebas
+
+- `RegistrosYEstadoUnicosTest`: las dos redirigen con el filtro puesto y ninguna ocupa menú.
+
 ## [2.16.53] — 2026-12-11
 
 ### Corregido

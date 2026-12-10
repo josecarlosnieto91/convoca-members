@@ -129,26 +129,26 @@ class Admin_Page extends \Convoca\Core\Admin\Pantalla_Admin {
 			array( $this, 'render_settings_page' )
 		);
 
-		$this->registrar_subpagina(
-			'conv-members',
-			__( 'Registros', 'convoca-members' ),
-			__( 'Registros', 'convoca-members' ),
-			'common_view_logs',
-			'conv-members-logs',
-			array( $this, 'render_logs_page' )
-		);
+		// Una sola pantalla de registros y un solo diagnóstico en todo el ecosistema (core#144): las de
+		// este plugin eran **subconjuntos** de la consolidada de Core, con su propio botón de purga y
+		// otra fecha. El menú ya no las ofrece; las URL viejas redirigen con el filtro puesto, así que
+		// un marcador sigue llevando a algo útil.
+		add_action(
+			'admin_init',
+			static function (): void {
+				$pagina = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
 
-		$this->registrar_subpagina(
-			'conv-members',
-			__( 'Estado del Sistema', 'convoca-members' ),
-			__( 'Estado', 'convoca-members' ),
-			'manage_options',
-			'conv-members-status',
-			function () {
-				if ( ! class_exists( '\\Convoca\\Members\\Admin_Status' ) ) {
-					require_once CONVOCA_MEMBERS_DIR . 'includes/class-admin-status.php';
+				// `admin_init` corre antes de que WordPress compruebe si la página existe, así que la
+				// URL vieja redirige sin registrar una pantalla oculta.
+				if ( 'conv-members-logs' === $pagina ) {
+					wp_safe_redirect( admin_url( 'admin.php?page=conv-logs-central&filter_context=Members' ) );
+					exit;
 				}
-				\Convoca\Members\Admin_Status::render_page();
+
+				if ( 'conv-members-status' === $pagina ) {
+					wp_safe_redirect( admin_url( 'admin.php?page=convoca-core' ) );
+					exit;
+				}
 			}
 		);
 	}
