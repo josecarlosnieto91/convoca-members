@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-10T17:10:00+00:00\n"
-"Project-Id-Version: Convoca Members 2.16.50\n"
+"POT-Creation-Date: 2026-12-10T17:31:15+00:00\n"
+"Project-Id-Version: Convoca Members 2.16.51\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/convoca-members\n"
 "X-Domain: convoca-members\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -123,8 +123,8 @@ msgstr ""
 #: admin/class-admin-horas.php:515
 #: admin/class-admin-horas.php:555
 #: admin/class-admin-logs.php:153
-#: admin/class-admin-page.php:460
-#: admin/class-admin-page.php:505
+#: admin/class-admin-page.php:476
+#: admin/class-admin-page.php:521
 #: includes/GDPR_Tools.php:209
 #: includes/GDPR_Tools.php:286
 msgid "Fecha"
@@ -175,10 +175,10 @@ msgstr ""
 #: admin/class-admin-horas.php:522
 #: admin/class-admin-horas.php:562
 #: admin/class-admin-list.php:100
-#: admin/class-admin-member-editor.php:134
+#: admin/class-admin-member-editor.php:145
 #: admin/class-admin-metaboxes.php:337
-#: admin/class-admin-page.php:128
-#: admin/class-admin-page.php:698
+#: admin/class-admin-page.php:144
+#: admin/class-admin-page.php:714
 #: admin/class-admin-settings.php:495
 #: admin/class-admin-webhooks.php:318
 #: admin/class-csv-exporter.php:56
@@ -227,7 +227,7 @@ msgid "Añadir Registro"
 msgstr ""
 
 #: admin/class-admin-horas.php:426
-#: admin/class-admin-page.php:236
+#: admin/class-admin-page.php:252
 #: admin/class-admin-proyectos.php:137
 msgid "Exportar CSV"
 msgstr ""
@@ -251,10 +251,10 @@ msgstr ""
 
 #: admin/class-admin-horas.php:478
 #: admin/class-admin-list.php:69
-#: admin/class-admin-member-editor.php:337
-#: admin/class-admin-member-editor.php:350
+#: admin/class-admin-member-editor.php:348
+#: admin/class-admin-member-editor.php:361
 #: admin/class-admin-metaboxes.php:568
-#: admin/class-admin-page.php:680
+#: admin/class-admin-page.php:696
 #: admin/class-admin-proyectos.php:160
 msgid "Nonce inválido."
 msgstr ""
@@ -267,12 +267,12 @@ msgstr ""
 #: admin/class-admin-import-csv.php:393
 #: admin/class-admin-import-csv.php:536
 #: admin/class-admin-list.php:74
-#: admin/class-admin-member-editor.php:346
-#: admin/class-admin-member-editor.php:353
-#: admin/class-admin-member-editor.php:536
-#: admin/class-admin-member-editor.php:563
-#: admin/class-admin-page.php:623
-#: admin/class-admin-page.php:685
+#: admin/class-admin-member-editor.php:357
+#: admin/class-admin-member-editor.php:364
+#: admin/class-admin-member-editor.php:547
+#: admin/class-admin-member-editor.php:574
+#: admin/class-admin-page.php:639
+#: admin/class-admin-page.php:701
 #: admin/class-admin-proyectos.php:163
 #: admin/class-admin-settings.php:52
 #: convoca-members.php:344
@@ -524,7 +524,7 @@ msgid "Nº"
 msgstr ""
 
 #: admin/class-admin-list.php:95
-#: admin/class-admin-page.php:698
+#: admin/class-admin-page.php:714
 #: admin/class-admin-settings.php:1300
 #: admin/class-csv-exporter.php:46
 #: includes/Admin_Voluntariado.php:145
@@ -535,10 +535,10 @@ msgid "Nombre"
 msgstr ""
 
 #: admin/class-admin-list.php:96
-#: admin/class-admin-member-editor.php:198
+#: admin/class-admin-member-editor.php:209
 #: admin/class-admin-metaboxes.php:384
-#: admin/class-admin-page.php:361
-#: admin/class-admin-page.php:698
+#: admin/class-admin-page.php:377
+#: admin/class-admin-page.php:714
 #: admin/class-csv-exporter.php:47
 #: includes/Admin_Voluntariado.php:145
 #: includes/Admin_Voluntariado.php:177
@@ -551,10 +551,10 @@ msgid "Email"
 msgstr ""
 
 #: admin/class-admin-list.php:97
-#: admin/class-admin-member-editor.php:208
+#: admin/class-admin-member-editor.php:219
 #: admin/class-admin-metaboxes.php:394
-#: admin/class-admin-page.php:373
-#: admin/class-admin-page.php:698
+#: admin/class-admin-page.php:389
+#: admin/class-admin-page.php:714
 #: admin/class-csv-exporter.php:49
 #: includes/Admin_Voluntariado.php:145
 #: includes/Admin_Voluntariado.php:177
@@ -566,7 +566,7 @@ msgid "Teléfono"
 msgstr ""
 
 #: admin/class-admin-list.php:98
-#: admin/class-admin-page.php:379
+#: admin/class-admin-page.php:395
 #: admin/class-csv-exporter.php:50
 #: templates/form-alta.php:293
 #: templates/form-alta.php:502
@@ -575,7 +575,7 @@ msgid "WhatsApp"
 msgstr ""
 
 #: admin/class-admin-list.php:99
-#: admin/class-admin-page.php:397
+#: admin/class-admin-page.php:413
 #: admin/class-csv-exporter.php:55
 msgid "Tipo"
 msgstr ""
@@ -589,10 +589,10 @@ msgid "Renueva por horas"
 msgstr ""
 
 #: admin/class-admin-list.php:103
-#: admin/class-admin-member-editor.php:145
+#: admin/class-admin-member-editor.php:156
 #: admin/class-admin-metaboxes.php:348
-#: admin/class-admin-page.php:403
-#: admin/class-admin-page.php:698
+#: admin/class-admin-page.php:419
+#: admin/class-admin-page.php:714
 #: admin/class-csv-exporter.php:57
 #: includes/Email_Manager.php:194
 #: includes/Email_Manager.php:225
@@ -892,17 +892,17 @@ msgid "Mostrando %1$d–%2$d de %3$d registros"
 msgstr ""
 
 #: admin/class-admin-logs.php:154
-#: admin/class-admin-page.php:506
+#: admin/class-admin-page.php:522
 msgid "Nivel"
 msgstr ""
 
 #: admin/class-admin-logs.php:155
-#: admin/class-admin-page.php:507
+#: admin/class-admin-page.php:523
 msgid "Mensaje"
 msgstr ""
 
 #: admin/class-admin-logs.php:156
-#: admin/class-admin-page.php:508
+#: admin/class-admin-page.php:524
 msgid "Contexto"
 msgstr ""
 
@@ -918,224 +918,229 @@ msgstr ""
 msgid "No tienes permisos para editar este miembro."
 msgstr ""
 
-#: admin/class-admin-member-editor.php:86
+#: admin/class-admin-member-editor.php:90
 msgid "Editar Miembro"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:86
+#: admin/class-admin-member-editor.php:92
+#: admin/class-admin-page.php:104
+msgid "Añadir voluntario"
+msgstr ""
+
+#: admin/class-admin-member-editor.php:94
 #: includes/CPT_Miembro.php:298
 msgid "Añadir nuevo miembro"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:109
+#: admin/class-admin-member-editor.php:120
 #: templates/form-alta.php:238
 #: templates/form-voluntariado.php:97
 msgid "Nombre completo *"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:120
+#: admin/class-admin-member-editor.php:131
 msgid "Foto para el carnet"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:125
+#: admin/class-admin-member-editor.php:136
 msgid "Elegir foto"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:126
+#: admin/class-admin-member-editor.php:137
 msgid "Quitar"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:128
+#: admin/class-admin-member-editor.php:139
 msgid "Se imprime en el carnet digital recortada a un cuadrado de 300 px. Cuadrada queda mejor (por ejemplo 600×600) y con la cara de frente."
 msgstr ""
 
-#: admin/class-admin-member-editor.php:131
+#: admin/class-admin-member-editor.php:142
 #: admin/class-admin-metaboxes.php:334
 msgid "Estado y Plan"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:147
+#: admin/class-admin-member-editor.php:158
 msgid "Seleccionar"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:157
+#: admin/class-admin-member-editor.php:168
 msgid "Sub-plan"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:172
+#: admin/class-admin-member-editor.php:183
 msgid "Monitor de actividad"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:175
+#: admin/class-admin-member-editor.php:186
 msgid "Puede aprobar horas, impartir actividades y sumar horas sin estar inscrito. Se suma a las demás condiciones."
 msgstr ""
 
-#: admin/class-admin-member-editor.php:181
+#: admin/class-admin-member-editor.php:192
 #: admin/class-admin-metaboxes.php:366
-#: admin/class-admin-page.php:409
+#: admin/class-admin-page.php:425
 #: templates/form-alta.php:526
 msgid "Forma de pago"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:183
+#: admin/class-admin-member-editor.php:194
 #: admin/class-admin-metaboxes.php:368
 msgid "Cuota económica"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:184
-#: admin/class-admin-member-editor.php:229
+#: admin/class-admin-member-editor.php:195
+#: admin/class-admin-member-editor.php:240
 #: admin/class-admin-metaboxes.php:369
 #: admin/class-admin-metaboxes.php:425
 #: public/class-mi-area.php:483
 msgid "Voluntariado"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:191
+#: admin/class-admin-member-editor.php:202
 #: admin/class-admin-metaboxes.php:376
 msgid "Renovación automática anual"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:195
+#: admin/class-admin-member-editor.php:206
 #: admin/class-admin-metaboxes.php:381
 msgid "Datos Personales"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:203
+#: admin/class-admin-member-editor.php:214
 #: admin/class-admin-metaboxes.php:389
 #: templates/form-alta.php:478
 msgid "DNI / NIE"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:213
+#: admin/class-admin-member-editor.php:224
 #: admin/class-admin-metaboxes.php:399
 #: includes/GDPR_Tools.php:129
 #: templates/form-alta.php:482
 msgid "Fecha de nacimiento"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:217
-#: admin/class-admin-member-editor.php:220
+#: admin/class-admin-member-editor.php:228
+#: admin/class-admin-member-editor.php:231
 #: admin/class-admin-metaboxes.php:404
 #: admin/class-admin-metaboxes.php:407
-#: admin/class-admin-page.php:385
+#: admin/class-admin-page.php:401
 #: admin/class-csv-exporter.php:51
 #: includes/GDPR_Tools.php:128
 #: templates/form-alta.php:506
 msgid "Dirección"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:225
+#: admin/class-admin-member-editor.php:236
 #: admin/class-admin-metaboxes.php:412
 #: admin/class-csv-exporter.php:52
 #: templates/form-alta.php:510
 msgid "Municipio"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:234
+#: admin/class-admin-member-editor.php:245
 msgid "Es voluntario"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:239
+#: admin/class-admin-member-editor.php:250
 #: admin/class-admin-metaboxes.php:452
 msgid "Tipo de voluntariado"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:244
+#: admin/class-admin-member-editor.php:255
 #: admin/class-csv-exporter.php:72
 msgid "Intereses"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:249
+#: admin/class-admin-member-editor.php:260
 #: admin/class-admin-metaboxes.php:447
 #: admin/class-csv-exporter.php:73
 msgid "Disponibilidad"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:254
+#: admin/class-admin-member-editor.php:265
 msgid "Experiencia"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:259
+#: admin/class-admin-member-editor.php:270
 #: admin/class-admin-metaboxes.php:462
 #: includes/Admin_Voluntariado.php:145
 msgid "Motivación"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:263
+#: admin/class-admin-member-editor.php:274
 #: admin/class-admin-metaboxes.php:417
 msgid "Notas Internas"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:266
+#: admin/class-admin-member-editor.php:277
 #: admin/class-admin-metaboxes.php:420
 msgid "Observaciones"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:271
+#: admin/class-admin-member-editor.php:282
 msgid "Incidencias"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:279
+#: admin/class-admin-member-editor.php:290
 msgid "Volver al listado"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:282
+#: admin/class-admin-member-editor.php:293
 #: admin/class-admin-settings.php:1360
 msgid "Guardar cambios"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:282
+#: admin/class-admin-member-editor.php:293
 msgid "Crear miembro"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:295
+#: admin/class-admin-member-editor.php:306
 #: includes/PDF_Card.php:430
 msgid "Foto del socio"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:298
+#: admin/class-admin-member-editor.php:309
 msgid "Usar esta foto"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:329
-#: admin/class-admin-member-editor.php:533
-#: admin/class-admin-member-editor.php:560
+#: admin/class-admin-member-editor.php:340
+#: admin/class-admin-member-editor.php:544
+#: admin/class-admin-member-editor.php:571
 msgid "Acceso denegado."
 msgstr ""
 
-#: admin/class-admin-member-editor.php:343
+#: admin/class-admin-member-editor.php:354
 msgid "Ese contenido no es una ficha de socio."
 msgstr ""
 
 #. translators: %1$s: current state, %2$s: target state
-#: admin/class-admin-member-editor.php:365
+#: admin/class-admin-member-editor.php:376
 #, php-format
 msgid "No se ha guardado: la transición de %1$s a %2$s no está permitida."
 msgstr ""
 
-#: admin/class-admin-member-editor.php:378
+#: admin/class-admin-member-editor.php:389
 #: includes/Process_Member.php:334
 #: public/class-form-voluntariado.php:150
 msgid "El nombre es obligatorio."
 msgstr ""
 
-#: admin/class-admin-member-editor.php:402
+#: admin/class-admin-member-editor.php:413
 msgid "Error al crear el miembro."
 msgstr ""
 
-#: admin/class-admin-member-editor.php:479
+#: admin/class-admin-member-editor.php:490
 msgid "Cambio manual desde editor de miembro."
 msgstr ""
 
-#: admin/class-admin-member-editor.php:512
+#: admin/class-admin-member-editor.php:523
 msgid "Miembro actualizado correctamente."
 msgstr ""
 
-#: admin/class-admin-member-editor.php:513
+#: admin/class-admin-member-editor.php:524
 msgid "Miembro creado correctamente."
 msgstr ""
 
-#: admin/class-admin-member-editor.php:539
+#: admin/class-admin-member-editor.php:550
 msgid "Baja manual desde el listado"
 msgstr ""
 
@@ -1184,7 +1189,7 @@ msgid "Enviar Recordatorio"
 msgstr ""
 
 #: admin/class-admin-metaboxes.php:174
-#: admin/class-admin-page.php:427
+#: admin/class-admin-page.php:443
 #: templates/form-alta.php:534
 msgid "RGPD"
 msgstr ""
@@ -1319,7 +1324,7 @@ msgid "No tienes permiso para cambiar la vigencia de los documentos."
 msgstr ""
 
 #: admin/class-admin-page.php:59
-#: admin/class-admin-page.php:204
+#: admin/class-admin-page.php:220
 msgid "Miembros Convoca"
 msgstr ""
 
@@ -1338,7 +1343,7 @@ msgid "Añadir nuevo Miembro"
 msgstr ""
 
 #: admin/class-admin-page.php:80
-#: admin/class-admin-page.php:208
+#: admin/class-admin-page.php:224
 #: admin/class-admin-proyectos.php:134
 #: includes/CPT_Documento.php:58
 #: includes/CPT_Miembro.php:297
@@ -1347,202 +1352,198 @@ msgstr ""
 
 #: admin/class-admin-page.php:91
 #: admin/class-admin-page.php:92
-#: admin/class-admin-page.php:203
+#: admin/class-admin-page.php:219
 #: includes/Admin_Voluntariado.php:119
 msgid "Voluntarios"
 msgstr ""
 
-#: admin/class-admin-page.php:100
+#: admin/class-admin-page.php:103
 msgid "Añadir nuevo Voluntario"
 msgstr ""
 
-#: admin/class-admin-page.php:101
-msgid "Añadir voluntario"
-msgstr ""
-
-#: admin/class-admin-page.php:109
-#: admin/class-admin-page.php:110
+#: admin/class-admin-page.php:125
+#: admin/class-admin-page.php:126
 msgid "Ajustes"
 msgstr ""
 
-#: admin/class-admin-page.php:118
-#: admin/class-admin-page.php:119
+#: admin/class-admin-page.php:134
+#: admin/class-admin-page.php:135
 msgid "Registros"
 msgstr ""
 
-#: admin/class-admin-page.php:127
+#: admin/class-admin-page.php:143
 #: admin/class-admin-settings.php:1380
 msgid "Estado del Sistema"
 msgstr ""
 
-#: admin/class-admin-page.php:186
+#: admin/class-admin-page.php:202
 msgid "Miembro aprobado correctamente."
 msgstr ""
 
-#: admin/class-admin-page.php:188
+#: admin/class-admin-page.php:204
 msgid "Socio dado de baja: la ficha se conserva y ya no cuenta como socio activo. Se puede reactivar."
 msgstr ""
 
-#: admin/class-admin-page.php:190
+#: admin/class-admin-page.php:206
 msgid "Ficha eliminada definitivamente, con sus cuotas, sus horas y sus inscripciones."
 msgstr ""
 
-#: admin/class-admin-page.php:192
+#: admin/class-admin-page.php:208
 msgid "Error al procesar la acción. Inténtalo de nuevo."
 msgstr ""
 
-#: admin/class-admin-page.php:228
+#: admin/class-admin-page.php:244
 #: public/class-mi-area.php:493
 msgid "Buscar"
 msgstr ""
 
-#: admin/class-admin-page.php:241
+#: admin/class-admin-page.php:257
 msgid "Exportar PDF"
 msgstr ""
 
-#: admin/class-admin-page.php:245
+#: admin/class-admin-page.php:261
 msgid "Disponible en PRO"
 msgstr ""
 
-#: admin/class-admin-page.php:246
+#: admin/class-admin-page.php:262
 msgid "Exportar PDF (PRO)"
 msgstr ""
 
-#: admin/class-admin-page.php:308
+#: admin/class-admin-page.php:324
 msgid "Activos"
 msgstr ""
 
-#: admin/class-admin-page.php:311
+#: admin/class-admin-page.php:327
 msgid "Pendientes"
 msgstr ""
 
-#: admin/class-admin-page.php:314
+#: admin/class-admin-page.php:330
 msgid "Bajas"
 msgstr ""
 
-#: admin/class-admin-page.php:317
+#: admin/class-admin-page.php:333
 msgid "Total"
 msgstr ""
 
-#: admin/class-admin-page.php:339
+#: admin/class-admin-page.php:355
 msgid "Listado"
 msgstr ""
 
-#: admin/class-admin-page.php:350
+#: admin/class-admin-page.php:366
 msgid "Ver Tarjeta"
 msgstr ""
 
-#: admin/class-admin-page.php:352
+#: admin/class-admin-page.php:368
 msgid "✏️ Editar"
 msgstr ""
 
-#: admin/class-admin-page.php:358
+#: admin/class-admin-page.php:374
 msgid "Datos personales"
 msgstr ""
 
-#: admin/class-admin-page.php:367
-#: admin/class-admin-page.php:698
+#: admin/class-admin-page.php:383
+#: admin/class-admin-page.php:714
 #: admin/class-csv-exporter.php:48
 msgid "DNI"
 msgstr ""
 
-#: admin/class-admin-page.php:391
+#: admin/class-admin-page.php:407
 msgid "F. Nacimiento"
 msgstr ""
 
-#: admin/class-admin-page.php:415
+#: admin/class-admin-page.php:431
 msgid "Alta"
 msgstr ""
 
-#: admin/class-admin-page.php:421
+#: admin/class-admin-page.php:437
 msgid "Renovación"
 msgstr ""
 
-#: admin/class-admin-page.php:437
-#: admin/class-admin-page.php:448
+#: admin/class-admin-page.php:453
+#: admin/class-admin-page.php:464
 msgid "Cambiar estado"
 msgstr ""
 
-#: admin/class-admin-page.php:447
+#: admin/class-admin-page.php:463
 msgid "Nota (opcional)"
 msgstr ""
 
-#: admin/class-admin-page.php:451
+#: admin/class-admin-page.php:467
 msgid "Historial"
 msgstr ""
 
-#: admin/class-admin-page.php:453
+#: admin/class-admin-page.php:469
 msgid "Sin historial todavía."
 msgstr ""
 
-#: admin/class-admin-page.php:458
+#: admin/class-admin-page.php:474
 msgid "De"
 msgstr ""
 
-#: admin/class-admin-page.php:459
+#: admin/class-admin-page.php:475
 msgid "A"
 msgstr ""
 
-#: admin/class-admin-page.php:461
+#: admin/class-admin-page.php:477
 msgid "Nota"
 msgstr ""
 
-#: admin/class-admin-page.php:489
+#: admin/class-admin-page.php:505
 msgid "Registros de actividad"
 msgstr ""
 
-#: admin/class-admin-page.php:531
+#: admin/class-admin-page.php:547
 msgid "No hay registros de actividad para este miembro."
 msgstr ""
 
-#: admin/class-admin-page.php:554
+#: admin/class-admin-page.php:570
 msgid "🍁 Miembros Convoca"
 msgstr ""
 
 #. translators: 1: active count, 2: total count
-#: admin/class-admin-page.php:579
+#: admin/class-admin-page.php:595
 #, php-format
 msgid "<strong>%1$d</strong> activos de <strong>%2$d</strong> registrados."
 msgstr ""
 
-#: admin/class-admin-page.php:582
+#: admin/class-admin-page.php:598
 msgid "Ver listado completo"
 msgstr ""
 
-#: admin/class-admin-page.php:593
+#: admin/class-admin-page.php:609
 #: admin/class-csv-exporter.php:290
 msgid "Sin permisos."
 msgstr ""
 
-#: admin/class-admin-page.php:631
+#: admin/class-admin-page.php:647
 msgid "Se ha iniciado contacto por WhatsApp desde el panel de administración."
 msgstr ""
 
-#: admin/class-admin-page.php:647
+#: admin/class-admin-page.php:663
 msgid "📥 Exportar CSV — Seleccionar columnas"
 msgstr ""
 
-#: admin/class-admin-page.php:648
+#: admin/class-admin-page.php:664
 msgid "Cerrar"
 msgstr ""
 
-#: admin/class-admin-page.php:651
+#: admin/class-admin-page.php:667
 msgid "Selecciona las columnas que quieres incluir en la exportación."
 msgstr ""
 
-#: admin/class-admin-page.php:664
+#: admin/class-admin-page.php:680
 msgid "Exportar seleccionadas"
 msgstr ""
 
-#: admin/class-admin-page.php:667
+#: admin/class-admin-page.php:683
 msgid "Exportar todo"
 msgstr ""
 
-#: admin/class-admin-page.php:670
+#: admin/class-admin-page.php:686
 msgid "Restaurar defecto"
 msgstr ""
 
-#: admin/class-admin-page.php:713
+#: admin/class-admin-page.php:729
 msgid "Listado de Miembros"
 msgstr ""
 

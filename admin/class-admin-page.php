@@ -95,13 +95,29 @@ class Admin_Page extends \Convoca\Core\Admin\Pantalla_Admin {
 			array( $this, 'render_list_page' )
 		);
 
+		// «Añadir voluntario» es la MISMA pantalla de alta con un parámetro que marca la casilla y
+		// cambia el título. Antes era una página aparte que renderizaba el formulario idéntico, byte a
+		// byte, con otra URL: dos plantillas para lo mismo y una promesa que no se cumplía (members#216).
 		$this->registrar_subpagina(
 			'conv-members',
 			__( 'Añadir nuevo Voluntario', 'convoca-members' ),
 			__( 'Añadir voluntario', 'convoca-members' ),
 			'gestionar_miembros',
-			Admin_Member_Editor::SLUG . '-voluntario',
+			Admin_Member_Editor::SLUG . '&voluntario=1',
 			array( new Admin_Member_Editor(), 'render' )
+		);
+
+		// Y las URL viejas siguen llevando a algún sitio: un marcador de «Añadir nuevo Voluntario»
+		// apuntaba a `page=conv-member-editor-voluntario`, que ya no existe.
+		add_action(
+			'admin_init',
+			static function (): void {
+				$pagina = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
+				if ( Admin_Member_Editor::SLUG . '-voluntario' === $pagina ) {
+					wp_safe_redirect( admin_url( 'admin.php?page=' . Admin_Member_Editor::SLUG . '&voluntario=1' ) );
+					exit;
+				}
+			}
 		);
 
 		$this->registrar_subpagina(

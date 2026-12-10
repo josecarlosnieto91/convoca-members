@@ -78,12 +78,23 @@ class Admin_Member_Editor {
 
 		$plans = CPT_Miembro::get_plans();
 
-		// Detect if we are adding a volunteer.
-		$is_vol_slug     = isset( $_GET['page'] ) && $_GET['page'] === self::SLUG . '-voluntario';
-		$voluntario_flag = ( isset( $_GET['es_voluntario'] ) || $is_vol_slug ) ? '1' : $m( 'es_voluntario' );
+		// Alta de voluntariado: el mismo editor con `&voluntario=1` (members#216). Marca la casilla y
+		// cambia el título; no hay una segunda plantilla que mantener.
+		$es_alta_voluntario = isset( $_GET['voluntario'] ) || isset( $_GET['es_voluntario'] );
+		$voluntario_flag    = $es_alta_voluntario ? '1' : $m( 'es_voluntario' );
 		?>
 		<div class="wrap" style="max-width: 960px; margin: 20px auto;">
-			<h1><?php echo $is_edit ? esc_html__( 'Editar Miembro', 'convoca-members' ) : esc_html__( 'Añadir nuevo miembro', 'convoca-members' ); ?></h1>
+			<h1>
+			<?php
+			if ( $is_edit ) {
+				esc_html_e( 'Editar Miembro', 'convoca-members' );
+			} elseif ( $es_alta_voluntario ) {
+				esc_html_e( 'Añadir voluntario', 'convoca-members' );
+			} else {
+				esc_html_e( 'Añadir nuevo miembro', 'convoca-members' );
+			}
+			?>
+			</h1>
 
 			<?php $saved = get_transient( 'convoca_member_saved_' . get_current_user_id() ); ?>
 			<?php if ( $saved ) : ?>

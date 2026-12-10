@@ -1,3 +1,18 @@
+## [2.16.51] — 2026-12-11
+
+### Corregido
+
+- **Una sola pantalla para el alta: socios y voluntarios** (members#216). «Añadir voluntario» era una
+  página propia que renderizaba el mismo formulario —similitud 1,0, misma longitud— con otra URL: dos
+  plantillas para lo mismo y una promesa incumplida. Ahora es el editor común con `&voluntario=1`: el
+  título pasa a «Añadir voluntario» y la casilla de voluntariado va marcada. Las URL viejas
+  (`page=conv-member-editor-voluntario`) redirigen, para no romper un marcador.
+
+### Pruebas
+
+- `AltaVoluntarioTest`: la entrada del menú apunta al editor con el parámetro, no hay segunda pantalla,
+  la URL vieja redirige y el editor entiende el parámetro.
+
 ## [2.16.50] — 2026-12-11
 
 ### Corregido
