@@ -553,3 +553,38 @@
     text-decoration: underline;
     font-weight: 700;
 }
+
+/* Botón del producto para el área: el front no cargaba el `.button` del escritorio y el botón de
+   renovar salía con el gris del navegador (members#214). */
+.convoca-boton {
+	-webkit-appearance: none;
+	appearance: none;
+	background: var(--cm-ink, #1a1d24);
+	border: 1px solid var(--cm-ink, #1a1d24);
+	border-radius: 8px;
+	color: #fff;
+	cursor: pointer;
+	display: inline-block;
+	font: inherit;
+	font-weight: 600;
+	line-height: 1.2;
+	padding: 0.7rem 1.4rem;
+	text-decoration: none;
+	transition: background 0.2s ease;
+}
+
+.convoca-boton:hover,
+.convoca-boton:focus {
+	background: var(--cm-ink-dark, #000);
+	color: #fff;
+}
+
+.convoca-boton:focus-visible {
+	outline: 3px solid #1a1d24;
+	outline-offset: 2px;
+}
+
+.convoca-boton[disabled] {
+	cursor: progress;
+	opacity: 0.7;
+}

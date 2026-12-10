@@ -141,7 +141,8 @@ class Admin_Horas extends \WP_List_Table {
 			'miembro_id'   => (int) $_POST['miembro_id'],
 			'fecha'        => sanitize_text_field( wp_unslash( $_POST['fecha'] ) ),
 			'horas'        => (float) $_POST['horas'],
-			'proyecto_id'  => (int) $_POST['proyecto_id'],
+			// Sin proyectos el desplegable no se pinta: el campo puede no venir (members#215).
+			'proyecto_id'  => isset( $_POST['proyecto_id'] ) ? (int) $_POST['proyecto_id'] : 0,
 			'actividad_id' => (int) $_POST['actividad_id'],
 			'tareas'       => sanitize_textarea_field( wp_unslash( $_POST['tareas'] ) ),
 			'descripcion'  => sanitize_textarea_field( wp_unslash( $_POST['descripcion'] ) ),
@@ -193,7 +194,23 @@ class Admin_Horas extends \WP_List_Table {
 		$post_id = Hours_Manager::save_hours_record( $data, true );
 
 		if ( is_wp_error( $post_id ) ) {
-			wp_die( esc_html( $post_id->get_error_message() ) );
+			// Una validación de formulario no es un 500 (members#215): se vuelve al editor con el
+			// aviso y con lo que la persona había escrito, sin obligarla a rellenarlo otra vez.
+			set_transient(
+				'convoca_horas_form_' . get_current_user_id(),
+				array(
+					'error' => $post_id->get_error_message(), 'datos' => $data
+				),
+				5 * MINUTE_IN_SECONDS
+			);
+
+			$destino = admin_url( 'admin.php?page=conv-horas-editor' );
+			if ( ! empty( $data['id'] ) ) {
+				$destino = add_query_arg( 'id', (int) $data['id'], $destino );
+			}
+
+			wp_safe_redirect( $destino );
+			exit;
 		}
 
 		wp_safe_redirect( admin_url( 'admin.php?page=conv-horas&message=saved' ) );
@@ -213,6 +230,25 @@ class Admin_Horas extends \WP_List_Table {
 		$descripcion  = $record ? $record->post_content : '';
 		$estado       = $record ? get_post_meta( $record_id, '_convoca_estado', true ) : 'pendiente';
 		$nota_admin   = $record ? get_post_meta( $record_id, '_convoca_nota_admin', true ) : '';
+
+		// Aviso de la vuelta anterior, con lo que se había escrito (members#215).
+		$error_form = '';
+		$previo     = get_transient( 'convoca_horas_form_' . get_current_user_id() );
+		if ( is_array( $previo ) ) {
+			delete_transient( 'convoca_horas_form_' . get_current_user_id() );
+			$error_form = (string) ( $previo['error'] ?? '' );
+			$datos      = is_array( $previo['datos'] ?? null ) ? $previo['datos'] : array();
+
+			$miembro_id   = (int) ( $datos['miembro_id'] ?? $miembro_id );
+			$fecha        = (string) ( $datos['fecha'] ?? $fecha );
+			$horas        = (string) ( $datos['horas'] ?? $horas );
+			$proyecto_id  = (int) ( $datos['proyecto_id'] ?? $proyecto_id );
+			$actividad_id = (int) ( $datos['actividad_id'] ?? $actividad_id );
+			$tareas       = (string) ( $datos['tareas'] ?? $tareas );
+			$descripcion  = (string) ( $datos['descripcion'] ?? $descripcion );
+			$estado       = (string) ( $datos['estado'] ?? $estado );
+			$nota_admin   = (string) ( $datos['nota_admin'] ?? $nota_admin );
+		}
 
 		// Fetch options.
 		// El desplegable traía **todas** las fichas en cada visita, con sus metas (members#211). Se acota
@@ -257,6 +293,12 @@ class Admin_Horas extends \WP_List_Table {
 			<h1><?php echo $record_id ? esc_html__( 'Editar Registro de Horas', 'convoca-members' ) : esc_html__( 'Añadir Registro de Horas', 'convoca-members' ); ?></h1>
 			<hr class="wp-header-end">
 
+			<?php if ( '' !== $error_form ) : ?>
+				<div class="notice notice-error inline" style="max-width: 800px; margin: 16px 0 0;">
+					<p><?php echo esc_html( $error_form ); ?></p>
+				</div>
+			<?php endif; ?>
+
 			<div class="convoca-diagnostic" style="max-width: 800px; margin-top: 20px;">
 				<div class="convoca-diagnostic-header">
 					<div class="convoca-diagnostic-summary">
@@ -292,14 +334,22 @@ class Admin_Horas extends \WP_List_Table {
 						<div class="convoca-grid-2">
 							<div class="convoca-field">
 								<label for="proyecto_id"><?php esc_html_e( 'Proyecto', 'convoca-members' ); ?></label>
-								<select name="proyecto_id" id="proyecto_id" required>
-									<option value=""><?php esc_html_e( '— Seleccionar proyecto —', 'convoca-members' ); ?></option>
-									<?php foreach ( $projects as $p ) : ?>
-										<option value="<?php echo (int) $p->ID; ?>" <?php selected( $proyecto_id, $p->ID ); ?>>
-											<?php echo esc_html( $p->post_title ); ?>
-										</option>
-									<?php endforeach; ?>
-								</select>
+								<?php if ( empty( $projects ) ) : ?>
+									<?php /* Un desplegable vacío no dice nada: se explica qué falta y se lleva a crearlo (members#215). */ ?>
+									<p class="description" style="margin: 0;">
+										<?php esc_html_e( 'Todavía no hay ningún proyecto dado de alta, y una hora de la junta necesita uno.', 'convoca-members' ); ?>
+										<a href="<?php echo esc_url( admin_url( 'post-new.php?post_type=proyecto' ) ); ?>"><?php esc_html_e( 'Crear el primero', 'convoca-members' ); ?></a>.
+									</p>
+								<?php else : ?>
+									<select name="proyecto_id" id="proyecto_id" required>
+										<option value=""><?php esc_html_e( '— Seleccionar proyecto —', 'convoca-members' ); ?></option>
+										<?php foreach ( $projects as $p ) : ?>
+											<option value="<?php echo (int) $p->ID; ?>" <?php selected( $proyecto_id, $p->ID ); ?>>
+												<?php echo esc_html( $p->post_title ); ?>
+											</option>
+										<?php endforeach; ?>
+									</select>
+								<?php endif; ?>
 							</div>
 							<div class="convoca-field">
 								<label for="horas"><?php esc_html_e( 'Horas', 'convoca-members' ); ?></label>

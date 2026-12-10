@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-10T16:50:05+00:00\n"
-"Project-Id-Version: Convoca Members 2.16.49\n"
+"POT-Creation-Date: 2026-12-10T17:10:00+00:00\n"
+"Project-Id-Version: Convoca Members 2.16.50\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/convoca-members\n"
 "X-Domain: convoca-members\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -54,14 +54,14 @@ msgid "Horas voluntariado"
 msgstr ""
 
 #: admin/class-admin-horas.php:71
-#: admin/class-admin-horas.php:371
+#: admin/class-admin-horas.php:421
 msgid "Horas de Voluntariado"
 msgstr ""
 
 #: admin/class-admin-horas.php:72
-#: admin/class-admin-horas.php:305
-#: admin/class-admin-horas.php:470
-#: admin/class-admin-horas.php:510
+#: admin/class-admin-horas.php:355
+#: admin/class-admin-horas.php:520
+#: admin/class-admin-horas.php:560
 #: includes/GDPR_Tools.php:290
 msgid "Horas"
 msgstr ""
@@ -79,49 +79,49 @@ msgstr ""
 msgid "No tienes permisos para realizar esta acción."
 msgstr ""
 
-#: admin/class-admin-horas.php:175
+#: admin/class-admin-horas.php:176
 msgid "No se puede identificar al voluntario de este registro: no se aprueba a ciegas."
 msgstr ""
 
-#: admin/class-admin-horas.php:185
+#: admin/class-admin-horas.php:186
 msgid "No puedes aprobar o rechazar tus propias horas de voluntariado."
 msgstr ""
 
-#: admin/class-admin-horas.php:188
+#: admin/class-admin-horas.php:189
 msgid "Solo un administrador puede aprobar o rechazar las horas de los monitores."
 msgstr ""
 
-#: admin/class-admin-horas.php:257
+#: admin/class-admin-horas.php:293
 msgid "Editar Registro de Horas"
 msgstr ""
 
-#: admin/class-admin-horas.php:257
+#: admin/class-admin-horas.php:293
 msgid "Añadir Registro de Horas"
 msgstr ""
 
-#: admin/class-admin-horas.php:263
+#: admin/class-admin-horas.php:305
 msgid "Datos del Registro"
 msgstr ""
 
-#: admin/class-admin-horas.php:264
+#: admin/class-admin-horas.php:306
 msgid "Introduce la información del voluntariado realizado."
 msgstr ""
 
-#: admin/class-admin-horas.php:276
-#: admin/class-admin-horas.php:466
-#: admin/class-admin-horas.php:506
+#: admin/class-admin-horas.php:318
+#: admin/class-admin-horas.php:516
+#: admin/class-admin-horas.php:556
 #: includes/Roles_Miembro.php:202
 #: includes/Roles_Miembro.php:240
 msgid "Socio"
 msgstr ""
 
-#: admin/class-admin-horas.php:278
+#: admin/class-admin-horas.php:320
 msgid "— Seleccionar socio —"
 msgstr ""
 
-#: admin/class-admin-horas.php:287
-#: admin/class-admin-horas.php:465
-#: admin/class-admin-horas.php:505
+#: admin/class-admin-horas.php:329
+#: admin/class-admin-horas.php:515
+#: admin/class-admin-horas.php:555
 #: admin/class-admin-logs.php:153
 #: admin/class-admin-page.php:460
 #: admin/class-admin-page.php:505
@@ -130,42 +130,50 @@ msgstr ""
 msgid "Fecha"
 msgstr ""
 
-#: admin/class-admin-horas.php:294
-#: admin/class-admin-horas.php:467
-#: admin/class-admin-horas.php:507
+#: admin/class-admin-horas.php:336
+#: admin/class-admin-horas.php:517
+#: admin/class-admin-horas.php:557
 #: includes/CPT_Proyecto.php:51
 #: includes/CPT_Proyecto.php:78
 #: includes/GDPR_Tools.php:294
 msgid "Proyecto"
 msgstr ""
 
-#: admin/class-admin-horas.php:296
+#: admin/class-admin-horas.php:340
+msgid "Todavía no hay ningún proyecto dado de alta, y una hora de la junta necesita uno."
+msgstr ""
+
+#: admin/class-admin-horas.php:341
+msgid "Crear el primero"
+msgstr ""
+
+#: admin/class-admin-horas.php:345
 msgid "— Seleccionar proyecto —"
 msgstr ""
 
-#: admin/class-admin-horas.php:311
+#: admin/class-admin-horas.php:361
 msgid "Actividad (Opcional)"
 msgstr ""
 
-#: admin/class-admin-horas.php:313
+#: admin/class-admin-horas.php:363
 msgid "— Ninguna actividad específica —"
 msgstr ""
 
-#: admin/class-admin-horas.php:323
+#: admin/class-admin-horas.php:373
 msgid "Tareas realizadas"
 msgstr ""
 
-#: admin/class-admin-horas.php:324
+#: admin/class-admin-horas.php:374
 msgid "Ej: Limpieza de sendero, Atención en mesa..."
 msgstr ""
 
-#: admin/class-admin-horas.php:328
+#: admin/class-admin-horas.php:378
 msgid "Descripción detallada"
 msgstr ""
 
-#: admin/class-admin-horas.php:334
-#: admin/class-admin-horas.php:472
-#: admin/class-admin-horas.php:512
+#: admin/class-admin-horas.php:384
+#: admin/class-admin-horas.php:522
+#: admin/class-admin-horas.php:562
 #: admin/class-admin-list.php:100
 #: admin/class-admin-member-editor.php:134
 #: admin/class-admin-metaboxes.php:337
@@ -180,68 +188,68 @@ msgstr ""
 #: includes/GDPR_Tools.php:201
 #: includes/GDPR_Tools.php:249
 #: includes/GDPR_Tools.php:302
-#: public/class-mi-area.php:597
+#: public/class-mi-area.php:625
 msgid "Estado"
 msgstr ""
 
-#: admin/class-admin-horas.php:336
+#: admin/class-admin-horas.php:386
 #: includes/Admin_Voluntariado.php:234
 msgid "Pendiente"
 msgstr ""
 
-#: admin/class-admin-horas.php:337
+#: admin/class-admin-horas.php:387
 msgid "Aprobada"
 msgstr ""
 
-#: admin/class-admin-horas.php:338
+#: admin/class-admin-horas.php:388
 msgid "Rechazada"
 msgstr ""
 
-#: admin/class-admin-horas.php:342
+#: admin/class-admin-horas.php:392
 msgid "Nota interna (Admin)"
 msgstr ""
 
-#: admin/class-admin-horas.php:349
+#: admin/class-admin-horas.php:399
 msgid "Guardar Cambios"
 msgstr ""
 
-#: admin/class-admin-horas.php:349
+#: admin/class-admin-horas.php:399
 msgid "Crear Registro"
 msgstr ""
 
-#: admin/class-admin-horas.php:352
+#: admin/class-admin-horas.php:402
 #: admin/class-admin-proyectos.php:415
 msgid "Cancelar"
 msgstr ""
 
-#: admin/class-admin-horas.php:373
+#: admin/class-admin-horas.php:423
 msgid "Añadir Registro"
 msgstr ""
 
-#: admin/class-admin-horas.php:376
+#: admin/class-admin-horas.php:426
 #: admin/class-admin-page.php:236
 #: admin/class-admin-proyectos.php:137
 msgid "Exportar CSV"
 msgstr ""
 
-#: admin/class-admin-horas.php:386
+#: admin/class-admin-horas.php:436
 msgid "Registro guardado."
 msgstr ""
 
-#: admin/class-admin-horas.php:399
+#: admin/class-admin-horas.php:449
 msgid "Todos los proyectos"
 msgstr ""
 
-#: admin/class-admin-horas.php:406
+#: admin/class-admin-horas.php:456
 #: admin/class-admin-list.php:420
 msgid "Filtrar"
 msgstr ""
 
-#: admin/class-admin-horas.php:408
+#: admin/class-admin-horas.php:458
 msgid "Buscar registros"
 msgstr ""
 
-#: admin/class-admin-horas.php:428
+#: admin/class-admin-horas.php:478
 #: admin/class-admin-list.php:69
 #: admin/class-admin-member-editor.php:337
 #: admin/class-admin-member-editor.php:350
@@ -251,8 +259,8 @@ msgstr ""
 msgid "Nonce inválido."
 msgstr ""
 
-#: admin/class-admin-horas.php:431
-#: admin/class-admin-horas.php:751
+#: admin/class-admin-horas.php:481
+#: admin/class-admin-horas.php:801
 #: admin/class-admin-import-csv.php:53
 #: admin/class-admin-import-csv.php:226
 #: admin/class-admin-import-csv.php:307
@@ -271,56 +279,56 @@ msgstr ""
 msgid "No tienes permisos."
 msgstr ""
 
-#: admin/class-admin-horas.php:468
-#: admin/class-admin-horas.php:508
+#: admin/class-admin-horas.php:518
+#: admin/class-admin-horas.php:558
 msgid "Tareas"
 msgstr ""
 
-#: admin/class-admin-horas.php:469
-#: admin/class-admin-horas.php:509
+#: admin/class-admin-horas.php:519
+#: admin/class-admin-horas.php:559
 #: includes/GDPR_Tools.php:245
 msgid "Actividad"
 msgstr ""
 
-#: admin/class-admin-horas.php:471
-#: admin/class-admin-horas.php:511
+#: admin/class-admin-horas.php:521
+#: admin/class-admin-horas.php:561
 #: admin/class-admin-proyectos.php:192
 #: admin/class-admin-settings.php:1304
 #: includes/GDPR_Tools.php:298
 msgid "Descripción"
 msgstr ""
 
-#: admin/class-admin-horas.php:504
+#: admin/class-admin-horas.php:554
 #: admin/class-admin-proyectos.php:217
 msgid "<input type=\"checkbox\" />"
 msgstr ""
 
-#: admin/class-admin-horas.php:513
+#: admin/class-admin-horas.php:563
 #: includes/Admin_Voluntariado.php:145
 #: includes/Admin_Voluntariado.php:177
 #: includes/Admin_Voluntariado.php:234
 msgid "Acciones"
 msgstr ""
 
-#: admin/class-admin-horas.php:737
+#: admin/class-admin-horas.php:787
 msgid "Aprobar"
 msgstr ""
 
-#: admin/class-admin-horas.php:743
+#: admin/class-admin-horas.php:793
 msgid "Rechazar"
 msgstr ""
 
-#: admin/class-admin-horas.php:791
+#: admin/class-admin-horas.php:841
 msgid "No se puede identificar al voluntario de este registro: enlaza la ficha con su cuenta antes de aprobar."
 msgstr ""
 
-#: admin/class-admin-horas.php:800
-#: admin/class-admin-horas.php:814
+#: admin/class-admin-horas.php:850
+#: admin/class-admin-horas.php:864
 msgid "No puedes aprobar tus propias horas de voluntariado."
 msgstr ""
 
-#: admin/class-admin-horas.php:809
-#: admin/class-admin-horas.php:817
+#: admin/class-admin-horas.php:859
+#: admin/class-admin-horas.php:867
 msgid "Solo un administrador puede aprobar las horas de los monitores."
 msgstr ""
 
@@ -591,7 +599,7 @@ msgstr ""
 #: includes/Email_Manager.php:245
 #: includes/Email_Manager.php:333
 #: includes/Email_Manager.php:414
-#: public/class-mi-area.php:600
+#: public/class-mi-area.php:628
 #: templates/form-alta.php:518
 msgid "Plan"
 msgstr ""
@@ -978,7 +986,7 @@ msgstr ""
 #: admin/class-admin-member-editor.php:229
 #: admin/class-admin-metaboxes.php:369
 #: admin/class-admin-metaboxes.php:425
-#: public/class-mi-area.php:455
+#: public/class-mi-area.php:483
 msgid "Voluntariado"
 msgstr ""
 
@@ -1384,7 +1392,7 @@ msgid "Error al procesar la acción. Inténtalo de nuevo."
 msgstr ""
 
 #: admin/class-admin-page.php:228
-#: public/class-mi-area.php:465
+#: public/class-mi-area.php:493
 msgid "Buscar"
 msgstr ""
 
@@ -3259,7 +3267,7 @@ msgid "Usuario"
 msgstr ""
 
 #: includes/Email_Manager.php:178
-#: public/class-mi-area.php:411
+#: public/class-mi-area.php:439
 msgid "Contraseña"
 msgstr ""
 
@@ -3431,7 +3439,7 @@ msgid "<p>Como tienes activada la renovación automática, hemos generado el car
 msgstr ""
 
 #: includes/Email_Manager.php:341
-#: public/class-mi-area.php:602
+#: public/class-mi-area.php:630
 msgid "Próxima renovación"
 msgstr ""
 
@@ -3858,7 +3866,7 @@ msgid "Fecha inscripción"
 msgstr ""
 
 #: includes/GDPR_Tools.php:260
-#: public/class-mi-area.php:454
+#: public/class-mi-area.php:482
 msgid "Inscripciones"
 msgstr ""
 
@@ -4240,7 +4248,7 @@ msgstr ""
 
 #: includes/Rest_API.php:932
 #: includes/Rest_API.php:939
-#: public/class-mi-area.php:462
+#: public/class-mi-area.php:490
 msgid "Mis turnos"
 msgstr ""
 
@@ -4282,7 +4290,6 @@ msgstr ""
 
 #: includes/Rest_API.php:1450
 #: includes/Rest_API.php:1460
-#: public/class-mi-area.php:193
 msgid "Error"
 msgstr ""
 
@@ -4630,188 +4637,208 @@ msgstr ""
 msgid "Para renovar tu membresía, inicia sesión con tu email y código."
 msgstr ""
 
-#: public/class-mi-area.php:158
+#: public/class-mi-area.php:164
 msgid "Renovación de membresía"
 msgstr ""
 
-#: public/class-mi-area.php:159
+#: public/class-mi-area.php:165
 msgid "Socio/a:"
 msgstr ""
 
-#: public/class-mi-area.php:160
+#: public/class-mi-area.php:166
 msgid "Plan:"
 msgstr ""
 
-#: public/class-mi-area.php:161
+#: public/class-mi-area.php:167
 msgid "Estado:"
 msgstr ""
 
-#: public/class-mi-area.php:163
+#: public/class-mi-area.php:169
 msgid "Próxima renovación:"
 msgstr ""
 
-#: public/class-mi-area.php:166
+#: public/class-mi-area.php:172
 msgid "Importe de renovación:"
 msgstr ""
 
-#: public/class-mi-area.php:169
+#: public/class-mi-area.php:175
 msgid "Renovar membresía"
 msgstr ""
 
-#: public/class-mi-area.php:180
+#: public/class-mi-area.php:186
 msgid "Generando pago…"
 msgstr ""
 
-#: public/class-mi-area.php:202
+#: public/class-mi-area.php:209
+msgid "Tu sesión ha caducado. Vuelve a entrar con tu correo y prueba otra vez."
+msgstr ""
+
+#: public/class-mi-area.php:212
+msgid "La renovación no está disponible en este momento. Avisa a la asociación."
+msgstr ""
+
+#: public/class-mi-area.php:215
+msgid "No se ha podido conectar con la pasarela de pago. Inténtalo en unos minutos; si sigue igual, avisa a la asociación."
+msgstr ""
+
+#: public/class-mi-area.php:218
+msgid "No se ha podido renovar:"
+msgstr ""
+
+#: public/class-mi-area.php:220
+msgid "No se ha podido renovar la membresía. Inténtalo otra vez y, si sigue igual, avisa a la asociación."
+msgstr ""
+
+#: public/class-mi-area.php:230
 msgid "Error de red."
 msgstr ""
 
-#: public/class-mi-area.php:234
+#: public/class-mi-area.php:262
 msgid "Has iniciado sesión correctamente."
 msgstr ""
 
-#: public/class-mi-area.php:235
+#: public/class-mi-area.php:263
 msgid "Email o código incorrecto."
 msgstr ""
 
-#: public/class-mi-area.php:236
+#: public/class-mi-area.php:264
 msgid "Datos guardados correctamente."
 msgstr ""
 
-#: public/class-mi-area.php:237
+#: public/class-mi-area.php:265
 msgid "Registro de horas enviado a revisión."
 msgstr ""
 
 #. translators: %s: condiciones de la ficha (Socio, Voluntario, Monitor).
-#: public/class-mi-area.php:270
+#: public/class-mi-area.php:298
 #, php-format
 msgid "Tu ficha: %s"
 msgstr ""
 
-#: public/class-mi-area.php:275
+#: public/class-mi-area.php:303
 msgid "tus inscripciones van con tarifa de socio."
 msgstr ""
 
-#: public/class-mi-area.php:308
+#: public/class-mi-area.php:336
 msgid "Cursos"
 msgstr ""
 
-#: public/class-mi-area.php:365
+#: public/class-mi-area.php:393
 msgid "No se ha podido iniciar la sesión: este formulario necesita JavaScript en el navegador."
 msgstr ""
 
-#: public/class-mi-area.php:366
+#: public/class-mi-area.php:394
 #: templates/form-alta.php:56
 #: templates/form-voluntariado.php:53
 msgid "Actívalo y vuelve a intentarlo."
 msgstr ""
 
-#: public/class-mi-area.php:368
+#: public/class-mi-area.php:396
 #: templates/form-voluntariado.php:55
 msgid "Si no puedes, escríbenos:"
 msgstr ""
 
-#: public/class-mi-area.php:396
+#: public/class-mi-area.php:424
 msgid "Acceso Socios"
 msgstr ""
 
-#: public/class-mi-area.php:397
+#: public/class-mi-area.php:425
 msgid "Introduce tu usuario y contraseña para acceder a tu área privada."
 msgstr ""
 
-#: public/class-mi-area.php:400
+#: public/class-mi-area.php:428
 msgid "Este acceso necesita JavaScript en el navegador. Actívalo y vuelve a intentarlo."
 msgstr ""
 
-#: public/class-mi-area.php:407
+#: public/class-mi-area.php:435
 msgid "Usuario o Email"
 msgstr ""
 
-#: public/class-mi-area.php:408
+#: public/class-mi-area.php:436
 msgid "ejemplo@correo.com"
 msgstr ""
 
-#: public/class-mi-area.php:413
+#: public/class-mi-area.php:441
 msgid "Las credenciales las recibiste por email al ser aprobado."
 msgstr ""
 
-#: public/class-mi-area.php:414
+#: public/class-mi-area.php:442
 msgid "¿No tienes acceso? Escríbenos."
 msgstr ""
 
-#: public/class-mi-area.php:416
+#: public/class-mi-area.php:444
 msgid "Entrar"
 msgstr ""
 
 #. translators: %s es el nombre de la persona socia.
-#: public/class-mi-area.php:434
+#: public/class-mi-area.php:462
 #, php-format
 msgid "¡Hola, %s!"
 msgstr ""
 
-#: public/class-mi-area.php:435
+#: public/class-mi-area.php:463
 msgid "Bienvenido a tu panel de socio de Convoca."
 msgstr ""
 
-#: public/class-mi-area.php:438
+#: public/class-mi-area.php:466
 msgid "Cerrar sesión"
 msgstr ""
 
-#: public/class-mi-area.php:451
+#: public/class-mi-area.php:479
 msgid "Secciones de Mi Área"
 msgstr ""
 
-#: public/class-mi-area.php:452
+#: public/class-mi-area.php:480
 msgid "Mis Datos"
 msgstr ""
 
-#: public/class-mi-area.php:453
+#: public/class-mi-area.php:481
 msgid "Carnet Digital"
 msgstr ""
 
-#: public/class-mi-area.php:456
+#: public/class-mi-area.php:484
 msgid "Pagos y Cuotas"
 msgstr ""
 
-#: public/class-mi-area.php:464
+#: public/class-mi-area.php:492
 msgid "Mis datos y privacidad"
 msgstr ""
 
-#: public/class-mi-area.php:466
+#: public/class-mi-area.php:494
 msgid "Notificaciones"
 msgstr ""
 
-#: public/class-mi-area.php:559
+#: public/class-mi-area.php:587
 msgid "Inicia sesión para ver tu perfil."
 msgstr ""
 
-#: public/class-mi-area.php:561
+#: public/class-mi-area.php:589
 msgid "Iniciar sesión"
 msgstr ""
 
-#: public/class-mi-area.php:596
+#: public/class-mi-area.php:624
 msgid "Tu condición de socio/a"
 msgstr ""
 
 #. translators: %s: site name.
-#: public/class-mi-area.php:612
+#: public/class-mi-area.php:640
 #, php-format
 msgid "Aún no eres socio/a de %s."
 msgstr ""
 
-#: public/class-mi-area.php:614
+#: public/class-mi-area.php:642
 msgid "Hacerse socio/a"
 msgstr ""
 
-#: public/class-mi-area.php:638
+#: public/class-mi-area.php:666
 msgid "Tus inscripciones activas"
 msgstr ""
 
-#: public/class-mi-area.php:657
+#: public/class-mi-area.php:685
 msgid "Ver actividad"
 msgstr ""
 
-#: public/class-mi-area.php:662
+#: public/class-mi-area.php:690
 msgid "No tienes inscripciones activas en este momento."
 msgstr ""
 

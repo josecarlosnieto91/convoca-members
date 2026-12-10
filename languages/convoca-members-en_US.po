@@ -5563,3 +5563,31 @@ msgstr "Any questions? Write to us at"
 
 #~ msgid "Demasiados intentos. Inténtalo de nuevo en una hora."
 #~ msgstr "Too many attempts. Please try again in an hour."
+
+#: admin/class-admin-horas.php:340
+msgid "Todavía no hay ningún proyecto dado de alta, y una hora de la junta necesita uno."
+msgstr "No project has been created yet, and the board needs one to record its hours."
+
+#: admin/class-admin-horas.php:341
+msgid "Crear el primero"
+msgstr "Create the first one"
+
+#: public/class-mi-area.php:209
+msgid "Tu sesión ha caducado. Vuelve a entrar con tu correo y prueba otra vez."
+msgstr "Your session has expired. Log in again with your email and try once more."
+
+#: public/class-mi-area.php:212
+msgid "La renovación no está disponible en este momento. Avisa a la asociación."
+msgstr "Renewal is not available right now. Please let the association know."
+
+#: public/class-mi-area.php:215
+msgid "No se ha podido conectar con la pasarela de pago. Inténtalo en unos minutos; si sigue igual, avisa a la asociación."
+msgstr "We could not reach the payment gateway. Try again in a few minutes; if it persists, please let the association know."
+
+#: public/class-mi-area.php:218
+msgid "No se ha podido renovar:"
+msgstr "We could not renew:"
+
+#: public/class-mi-area.php:220
+msgid "No se ha podido renovar la membresía. Inténtalo otra vez y, si sigue igual, avisa a la asociación."
+msgstr "We could not renew your membership. Try again and, if it persists, please let the association know."

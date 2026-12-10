@@ -344,8 +344,9 @@ final class AutoridadDeHorasTest extends TestCase {
 		$_POST['horas']    = '0';
 		$_REQUEST['horas'] = '0';
 
+		// Ya no muere con `wp_die()`: vuelve al editor con el aviso guardado (members#215).
 		$this->expectException( \RuntimeException::class );
-		$this->expectExceptionMessageMatches( '/horas debe ser mayor que cero/i' );
+		$this->expectExceptionMessageMatches( '/conv-horas-editor/' );
 
 		$this->pantalla->handle_save_admin();
 	}
@@ -357,10 +358,17 @@ final class AutoridadDeHorasTest extends TestCase {
 		$GLOBALS['_test_user_id'] = 10;
 		$this->peticion( 0, 'pendiente' );
 
-		$this->expectException( \RuntimeException::class );
-		$this->expectExceptionMessageMatches( '/seleccionar un socio/i' );
+		// El aviso ya no se pinta con `wp_die()`: se guarda y se vuelve al editor (members#215).
+		try {
+			$this->pantalla->handle_save_admin();
+			$this->fail( 'debía volver al editor' );
+		} catch ( \RuntimeException $e ) {
+			$this->assertStringContainsString( 'conv-horas-editor', $e->getMessage(), 'vuelve al formulario' );
+		}
 
-		$this->pantalla->handle_save_admin();
+		$aviso = $GLOBALS['_wp_stores']['transients'][ 'convoca_horas_form_' . get_current_user_id() ] ?? array();
+		$this->assertIsArray( $aviso );
+		$this->assertStringContainsString( 'seleccionar un socio', strtolower( (string) ( $aviso['error'] ?? '' ) ), 'y el motivo viaja con él' );
 	}
 
 	/**

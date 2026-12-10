@@ -1,3 +1,29 @@
+## [2.16.50] — 2026-12-11
+
+### Corregido
+
+- **«Renovar membresía» renueva** (members#214). La URL del endpoint se montaba con un ternario dentro
+  del `fetch`: «/me/renovar» solo se añadía cuando `convMiArea` no existía —y siempre existe—, así que
+  la petición salía a la raíz del API y devolvía 404. Ahora la URL se compone en PHP (`rest_url` del
+  endpoint, con el filtro `convoca_members_url_renovar`) y se embebe entera.
+- **El botón de renovar se ve como el resto del área** (members#214): usaba `button button-primary`,
+  que son clases del escritorio y no se cargan en el front — salía con el gris del navegador. Nuevo
+  `.convoca-boton` en el CSS público, con colores del producto (neutros, no de la paleta de un sitio).
+- **Un fallo de renovación explica qué pasó** (members#214): se traduce por estado — sesión caducada,
+  renovación no disponible, pasarela caída — y por código. Nunca más un «Error» a secas.
+- **El alta de horas no acaba en un 500 por un campo vacío** (members#215): la validación vuelve al
+  editor con el aviso y **con lo que se había escrito**, en vez de `wp_die()`.
+- **Sin proyectos, la pantalla dice qué falta y lleva a crear el primero** (members#215), en lugar de
+  un desplegable vacío.
+
+### Pruebas
+
+- `MiAreaJsTest`: el `fetch` va al endpoint completo, sin ternarios, y el botón usa la clase del
+  producto; los fallos tienen frase propia.
+- `HorasSinProyectosTest`: aviso y enlace cuando no hay proyectos, validación que vuelve al formulario,
+  manejador que tolera la ausencia del campo y la regla de fondo (la junta necesita proyecto, el
+  voluntario no).
+
 ## [2.16.49] — 2026-12-11
 
 ### Corregido

@@ -153,6 +153,12 @@ class Mi_Area {
 		$renovacion = get_post_meta( $member_id, '_convoca_fecha_renovacion', true );
 		$importe    = CPT_Miembro::precio_renovacion( (int) $member_id );
 
+		// Endpoint de renovación, una sola vez y en PHP (members#214).
+		$url_renovar = (string) apply_filters(
+			'convoca_members_url_renovar',
+			rest_url( 'convoca-members/v1/me/renovar' )
+		);
+
 		?>
 		<div class="convoca-renovar card glass">
 			<h2><?php esc_html_e( 'Renovación de membresía', 'convoca-members' ); ?></h2>
@@ -165,7 +171,7 @@ class Mi_Area {
 			<?php if ( $importe > 0 ) : ?>
 				<p><strong><?php esc_html_e( 'Importe de renovación:', 'convoca-members' ); ?></strong> <?php echo esc_html( number_format( (float) $importe, 2, ',', '.' ) ); ?> €</p>
 			<?php endif; ?>
-			<button type="button" id="conv-btn-renovar" class="button button-primary">
+			<button type="button" id="conv-btn-renovar" class="convoca-boton">
 				<?php esc_html_e( 'Renovar membresía', 'convoca-members' ); ?>
 			</button>
 			<div id="conv-renovar-msg"></div>
@@ -178,19 +184,41 @@ class Mi_Area {
 				var msg = document.getElementById('conv-renovar-msg');
 				btn.disabled = true;
 				msg.innerHTML = '<?php echo esc_js( __( 'Generando pago…', 'convoca-members' ) ); ?>';
-				fetch(window.convMiArea ? window.convMiArea.apiUrl : '<?php echo esc_url( rest_url( 'convoca-members/v1' ) ); ?>' + '/me/renovar', {
+				// La URL se compone en PHP y se embebe entera: el ternario dentro del `fetch` añadía
+				// «/me/renovar» solo cuando `convMiArea` no existía —y siempre existe—, así que la
+				// petición salía a la raíz del API y el botón no renovaba nunca (members#214).
+				fetch('<?php echo esc_url( $url_renovar ); ?>', {
 					method: 'POST',
 					headers: {
 						'X-WP-Nonce': window.convMiArea ? window.convMiArea.nonce : '<?php echo esc_js( wp_create_nonce( 'wp_rest' ) ); ?>',
 						'Content-Type': 'application/json'
 					}
-				}).then(function(r) { return r.json(); }).then(function(d) {
+				}).then(function(r) {
+					return r.json().catch(function() { return {}; }).then(function(d) {
+						return { status: r.status, ok: r.ok, d: d || {} };
+					});
+				}).then(function(res) {
+					var d = res.d;
 					if (d.payment_url) {
 						window.location.href = d.payment_url;
 					} else {
 						btn.disabled = false;
-						// Escape error message to prevent XSS (it may come from the API).
-						var err = d.error || '<?php echo esc_js( __( 'Error', 'convoca-members' ) ); ?>';
+						// Un «Error» a secas no dice nada (members#214): se traduce el estado y el código.
+						var err = d.error || (function() {
+							if (res.status === 401 || res.status === 403) {
+								return '<?php echo esc_js( __( 'Tu sesión ha caducado. Vuelve a entrar con tu correo y prueba otra vez.', 'convoca-members' ) ); ?>';
+							}
+							if (res.status === 404) {
+								return '<?php echo esc_js( __( 'La renovación no está disponible en este momento. Avisa a la asociación.', 'convoca-members' ) ); ?>';
+							}
+							if (res.status >= 500) {
+								return '<?php echo esc_js( __( 'No se ha podido conectar con la pasarela de pago. Inténtalo en unos minutos; si sigue igual, avisa a la asociación.', 'convoca-members' ) ); ?>';
+							}
+							if (d.code) {
+								return '<?php echo esc_js( __( 'No se ha podido renovar:', 'convoca-members' ) ); ?> ' + d.code;
+							}
+							return '<?php echo esc_js( __( 'No se ha podido renovar la membresía. Inténtalo otra vez y, si sigue igual, avisa a la asociación.', 'convoca-members' ) ); ?>';
+						})();
 						var div = document.createElement('div');
 						div.className = 'convoca-alert convoca-alert--danger';
 						div.textContent = err;
