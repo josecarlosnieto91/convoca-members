@@ -29,6 +29,22 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class Mi_Area {
 
+	/**
+	 * URL del área del socio, con una sola fuente.
+	 *
+	 * La página puede llamarse distinto en cada sitio: hay instalaciones donde el área es `/mi-area/`
+	 * y `/mi-cuenta/` devuelve 404, así que los enlaces de confirmación de correo y teléfono dejaban al
+	 * socio en «no se encontró la página» aunque la verificación sí se guardaba (members#213). Se
+	 * resuelve por slug, luego por el shortcode del área, y el sitio puede fijarla con el filtro.
+	 *
+	 * @return string
+	 */
+	public static function url_area(): string {
+		$url = Paginas::url( 'mi-area', 'convoca_mi_area' );
+
+		return (string) apply_filters( 'convoca_members_area_url', $url );
+	}
+
 	public function __construct() {
 		add_shortcode( 'convoca_mi_area', array( $this, 'render' ) );
 		add_shortcode( 'convoca_mi_perfil', array( $this, 'render_perfil' ) );
@@ -56,16 +72,16 @@ class Mi_Area {
 		// le llegue el enlace siguiente (members#79). Pasa de verdad: el pendiente y el token se borran en sitios
 		// distintos, así que cualquier camino que borre uno y no el otro abría esta puerta.
 		if ( empty( $token ) || empty( $stored ) || ! hash_equals( $stored, $token ) || empty( $pendiente ) ) {
-			wp_safe_redirect( add_query_arg( 'convoca_confirm_error', 'token', home_url( '/mi-cuenta/' ) ) );
+			wp_safe_redirect( add_query_arg( 'convoca_confirm_error', 'token', self::url_area() ) );
 			exit;
 		}
 		if ( time() > $exp ) {
-			wp_safe_redirect( add_query_arg( 'convoca_confirm_error', 'expirado', home_url( '/mi-cuenta/' ) ) );
+			wp_safe_redirect( add_query_arg( 'convoca_confirm_error', 'expirado', self::url_area() ) );
 			exit;
 		}
 
 		if ( ! Datos_Socio::sincronizar_email_usuario( $member_id, (string) $pendiente ) ) {
-			wp_safe_redirect( add_query_arg( 'convoca_confirm_error', 'email_ocupado', home_url( '/mi-cuenta/' ) ) );
+			wp_safe_redirect( add_query_arg( 'convoca_confirm_error', 'email_ocupado', self::url_area() ) );
 			exit;
 		}
 
@@ -76,7 +92,7 @@ class Mi_Area {
 
 		\Convoca\Core\Utils::do_action( 'convoca_members_email_cambiado', 'convoca_email_cambiado', $member_id, $pendiente );
 
-		wp_safe_redirect( add_query_arg( 'convoca_confirm_ok', '1', home_url( '/mi-cuenta/' ) ) );
+		wp_safe_redirect( add_query_arg( 'convoca_confirm_ok', '1', self::url_area() ) );
 		exit;
 	}
 
@@ -94,11 +110,11 @@ class Mi_Area {
 		$exp       = (int) get_post_meta( $member_id, '_convoca_telefono_token_exp', true );
 
 		if ( empty( $token ) || empty( $stored ) || ! hash_equals( $stored, $token ) ) {
-			wp_safe_redirect( add_query_arg( 'convoca_confirm_error', 'token', home_url( '/mi-cuenta/' ) ) );
+			wp_safe_redirect( add_query_arg( 'convoca_confirm_error', 'token', self::url_area() ) );
 			exit;
 		}
 		if ( time() > $exp ) {
-			wp_safe_redirect( add_query_arg( 'convoca_confirm_error', 'expirado', home_url( '/mi-cuenta/' ) ) );
+			wp_safe_redirect( add_query_arg( 'convoca_confirm_error', 'expirado', self::url_area() ) );
 			exit;
 		}
 
@@ -108,7 +124,7 @@ class Mi_Area {
 
 		\Convoca\Core\Utils::do_action( 'convoca_members_phone_verificado', 'convoca_phone_verificado', $member_id );
 
-		wp_safe_redirect( add_query_arg( 'convoca_phone_ok', '1', home_url( '/mi-cuenta/' ) ) );
+		wp_safe_redirect( add_query_arg( 'convoca_phone_ok', '1', self::url_area() ) );
 		exit;
 	}
 
@@ -125,7 +141,7 @@ class Mi_Area {
 		if ( $member_id <= 0 ) {
 			echo '<div class="convoca-alert convoca-alert--info">';
 			echo esc_html__( 'Para renovar tu membresía, inicia sesión con tu email y código.', 'convoca-members' );
-			echo ' <a href="' . esc_url( home_url( '/mi-cuenta/' ) ) . '">' . esc_html__( 'Acceder a Mi Cuenta', 'convoca-members' ) . '</a>';
+			echo ' <a href="' . esc_url( self::url_area() ) . '">' . esc_html__( 'Acceder a Mi Área', 'convoca-members' ) . '</a>';
 			echo '</div>';
 			return (string) ob_get_clean();
 		}

@@ -1701,7 +1701,7 @@ class Rest_API {
 					'member'                => $member_id,
 					'token'                 => $token,
 				),
-				home_url( '/mi-cuenta/' )
+				Mi_Area::url_area()
 			);
 			\Convoca\Core\Utils::do_action( 'convoca_members_email_confirm', 'convoca_email_confirm', $member_id, $confirm_url, $nuevo_email );
 
@@ -1795,7 +1795,7 @@ class Rest_API {
 				'member'                => $member_id,
 				'token'                 => $token,
 			),
-			home_url( '/mi-cuenta/' )
+			Mi_Area::url_area()
 		);
 
 		// Send the confirmation link to the member's email.
