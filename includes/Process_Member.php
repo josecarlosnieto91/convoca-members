@@ -610,6 +610,12 @@ class Process_Member {
 			}
 		}
 
+		// Alta aceptada: aquí se gasta el sello (core#143). Validarlo ya no lo gasta, así que quien
+		// corrige un dato y reenvía no se queda con un formulario que no responde.
+		if ( class_exists( '\\Convoca\\Core\\Anti_Bot' ) ) {
+			\Convoca\Core\Anti_Bot::consumir( $data );
+		}
+
 		// Traza del alta aceptada (members#105).
 		\Convoca\Core\Intentos::registrar(
 			'alta',

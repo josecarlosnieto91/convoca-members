@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-10T13:31:45+00:00\n"
-"Project-Id-Version: Convoca Members 2.16.48\n"
+"POT-Creation-Date: 2026-12-10T16:50:05+00:00\n"
+"Project-Id-Version: Convoca Members 2.16.49\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/convoca-members\n"
 "X-Domain: convoca-members\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -4144,25 +4144,25 @@ msgid "Error inesperado al crear el registro."
 msgstr ""
 
 #: includes/Process_Member.php:609
-#: includes/Process_Member.php:796
+#: includes/Process_Member.php:802
 msgid "No se ha podido contactar con la pasarela. Tu registro está guardado pero el pago está pendiente."
 msgstr ""
 
-#: includes/Process_Member.php:669
+#: includes/Process_Member.php:675
 msgid "No se pudo reactivar tu ficha. Contacta con coordinación."
 msgstr ""
 
-#: includes/Process_Member.php:751
+#: includes/Process_Member.php:757
 msgid "Error inesperado al reactivar el registro."
 msgstr ""
 
 #. translators: 1: correo bloqueado, 2: correo de contacto.
-#: includes/Process_Member.php:875
+#: includes/Process_Member.php:881
 #, php-format
 msgid "Hemos recibido varios registros seguidos con el correo %1$s. Espera unos minutos y vuelve a intentarlo. Si no eras tú, escríbenos a %2$s."
 msgstr ""
 
-#: includes/Process_Member.php:876
+#: includes/Process_Member.php:882
 msgid "tu correo"
 msgstr ""
 

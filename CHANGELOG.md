@@ -1,3 +1,11 @@
+## [2.16.49] — 2026-12-11
+
+### Corregido
+
+- **Un dato mal escrito en el alta ya no deja el formulario sin responder** (core#143): el sello
+  anti-bot se gastaba al validarlo, así que el segundo intento se rechazaba como reenvío. Ahora se
+  gasta cuando el alta se acepta, al final del registro.
+
 ## [2.16.48] — 2026-12-11
 
 ### Corregido

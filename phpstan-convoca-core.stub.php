@@ -228,6 +228,14 @@ namespace Convoca\Core {
 		 * @return bool
 		 */
 		public static function sin_sello( array $datos ): bool { return false; }
+
+		/**
+		 * Gasta el sello del envío (core#143).
+		 *
+		 * @param array<string, mixed> $datos Datos del envío.
+		 * @return void
+		 */
+		public static function consumir( array $datos ): void {}
 	}
 
 	/**
