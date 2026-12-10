@@ -44,12 +44,14 @@ jobs:
         uses: actions/cache@v4
         with:
           path: vendor/
-          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.json') }}
+          # Por el LOCK: con la clave de composer.json se restauraba un vendor instalado con otro
+          # lock y PHPStan medía stubs distintos de los del árbol.
+          key: ${{ runner.os }}-composer-lock-${{ hashFiles('**/composer.lock') }}
           restore-keys: |
-            ${{ runner.os }}-composer-
+            ${{ runner.os }}-composer-lock-
       - uses: ramsey/composer-install@v3
         with:
-          dependency-versions: highest
+          dependency-versions: locked
           composer-options: '--ignore-platform-req=ext-iconv'
       - name: PHPStan
         run: vendor/bin/phpstan analyse --configuration=phpstan.neon.dist --memory-limit=4G
