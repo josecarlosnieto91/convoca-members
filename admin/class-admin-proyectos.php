@@ -288,10 +288,18 @@ class Admin_Proyectos extends \WP_List_Table {
 
 		switch ( $column_name ) {
 			case 'title':
-				$edit_link = get_edit_post_link( $item->ID );
+				$edit_link = (string) get_edit_post_link( $item->ID );
+
+				// El CPT `proyecto` no es público, así que `get_edit_post_link()` devuelve vacío y el
+				// título se pintaba como `<a href="">`: un enlace que no lleva a ningún sitio
+				// (members#218). La ficha propia del producto sí tiene URL.
+				if ( '' === $edit_link ) {
+					$edit_link = admin_url( 'admin.php?page=conv-proyecto-editor&id=' . (int) $item->ID );
+				}
+
 				return sprintf(
 					'<strong><a href="%s">%s</a></strong>',
-					$edit_link,
+					esc_url( $edit_link ),
 					esc_html( $item->post_title )
 				);
 

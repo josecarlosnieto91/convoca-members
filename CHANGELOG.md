@@ -1,3 +1,16 @@
+## [2.16.52] — 2026-12-11
+
+### Corregido
+
+- **El título de un proyecto lleva a su ficha** (members#218). `proyecto` no es un CPT público, así que
+  `get_edit_post_link()` devuelve vacío y la tabla pintaba `<a href="">`: un enlace que no hacía nada.
+  Ahora, cuando WordPress no da enlace, se usa el editor del producto
+  (`admin.php?page=conv-proyecto-editor&id=N`) y el valor pasa por `esc_url()`.
+
+### Pruebas
+
+- `ProyectosEnlacesTest`: hay respaldo al editor propio y el enlace se escapa.
+
 ## [2.16.51] — 2026-12-11
 
 ### Corregido

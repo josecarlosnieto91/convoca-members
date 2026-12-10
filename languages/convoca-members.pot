@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-10T17:31:15+00:00\n"
-"Project-Id-Version: Convoca Members 2.16.51\n"
+"POT-Creation-Date: 2026-12-10T17:41:10+00:00\n"
+"Project-Id-Version: Convoca Members 2.16.52\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/convoca-members\n"
 "X-Domain: convoca-members\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -75,7 +75,7 @@ msgid "Añadir horas"
 msgstr ""
 
 #: admin/class-admin-horas.php:136
-#: admin/class-admin-proyectos.php:429
+#: admin/class-admin-proyectos.php:437
 msgid "No tienes permisos para realizar esta acción."
 msgstr ""
 
@@ -218,7 +218,7 @@ msgid "Crear Registro"
 msgstr ""
 
 #: admin/class-admin-horas.php:402
-#: admin/class-admin-proyectos.php:415
+#: admin/class-admin-proyectos.php:423
 msgid "Cancelar"
 msgstr ""
 
@@ -839,7 +839,7 @@ msgstr ""
 
 #: admin/class-admin-list.php:767
 #: admin/class-admin-proyectos.php:205
-#: admin/class-admin-proyectos.php:322
+#: admin/class-admin-proyectos.php:330
 #: templates/form-alta.php:271
 #: templates/form-voluntariado.php:130
 #: templates/form-voluntariado.php:247
@@ -1584,7 +1584,7 @@ msgstr ""
 
 #: admin/class-admin-proyectos.php:190
 #: admin/class-admin-proyectos.php:221
-#: admin/class-admin-proyectos.php:393
+#: admin/class-admin-proyectos.php:401
 msgid "Responsable"
 msgstr ""
 
@@ -1597,49 +1597,49 @@ msgstr ""
 msgid "Activo"
 msgstr ""
 
-#: admin/class-admin-proyectos.php:331
+#: admin/class-admin-proyectos.php:339
 msgid "No se encontraron proyectos."
 msgstr ""
 
-#: admin/class-admin-proyectos.php:347
+#: admin/class-admin-proyectos.php:355
 #: includes/CPT_Proyecto.php:59
 msgid "Editar Proyecto"
 msgstr ""
 
-#: admin/class-admin-proyectos.php:347
+#: admin/class-admin-proyectos.php:355
 #: includes/CPT_Proyecto.php:58
 msgid "Nuevo Proyecto"
 msgstr ""
 
-#: admin/class-admin-proyectos.php:362
+#: admin/class-admin-proyectos.php:370
 msgid "Información General"
 msgstr ""
 
-#: admin/class-admin-proyectos.php:366
+#: admin/class-admin-proyectos.php:374
 msgid "Nombre del Proyecto"
 msgstr ""
 
-#: admin/class-admin-proyectos.php:371
+#: admin/class-admin-proyectos.php:379
 msgid "Descripción / Objetivos"
 msgstr ""
 
-#: admin/class-admin-proyectos.php:379
+#: admin/class-admin-proyectos.php:387
 msgid "Configuración y Fechas"
 msgstr ""
 
-#: admin/class-admin-proyectos.php:383
+#: admin/class-admin-proyectos.php:391
 msgid "Fecha de Inicio"
 msgstr ""
 
-#: admin/class-admin-proyectos.php:388
+#: admin/class-admin-proyectos.php:396
 msgid "Fecha de Fin (opcional)"
 msgstr ""
 
-#: admin/class-admin-proyectos.php:406
+#: admin/class-admin-proyectos.php:414
 msgid "Proyecto Activo"
 msgstr ""
 
-#: admin/class-admin-proyectos.php:414
+#: admin/class-admin-proyectos.php:422
 msgid "Guardar Proyecto"
 msgstr ""
 
