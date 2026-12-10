@@ -203,4 +203,37 @@ class ExportadorCsvTest extends TestCase {
 		);
 		$this->assertTrue( $GLOBALS['_wp_json'][0]['ok'] );
 	}
+
+	/**
+	 * El DNI y la dirección salen DESCIFRADOS (members#219).
+	 *
+	 * Se guardan con `Convoca\Core\Cifrado` y el exportador los tomaba en crudo: el CSV salía con
+	 * `enc:v1:…` y no servía para trabajar fuera del panel; reimportarlo guardaba ese texto como DNI.
+	 */
+	public function test_el_dni_y_la_direccion_salen_descifrados(): void {
+		$cifrado = dirname( __DIR__, 3 ) . '/convoca-core/includes/Cifrado.php';
+		if ( file_exists( $cifrado ) ) {
+			require_once $cifrado;
+		}
+
+		if ( ! class_exists( '\Convoca\Core\Cifrado' ) ) {
+			$this->markTestSkipped( 'sin la clase de cifrado del núcleo en este árbol' );
+		}
+
+		$dni    = (string) \Convoca\Core\Cifrado::cifrar( '00000000T' );
+		$direccion = (string) \Convoca\Core\Cifrado::cifrar( 'Calle Falsa 123' );
+
+		$this->assertStringStartsWith( 'enc:', $dni, 'la premisa: el meta va cifrado' );
+
+		$fila = $this->fila(
+			array( 'DNI', 'Dirección' ),
+			array(
+				'dni'       => $dni,
+				'direccion' => $direccion,
+			)
+		);
+
+		$this->assertSame( '00000000T', $fila[0], 'el DNI no puede salir con enc:v1:' );
+		$this->assertSame( 'Calle Falsa 123', $fila[1], 'la dirección no puede salir cifrada' );
+	}
 }

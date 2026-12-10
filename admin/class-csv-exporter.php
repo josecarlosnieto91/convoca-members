@@ -242,10 +242,12 @@ class CSV_Exporter {
 				'ID'                 => (string) $post->ID,
 				'Nombre'             => $esc( $post->post_title ),
 				'Email'              => $esc( $meta( 'email' ) ),
-				'DNI'                => $esc( $meta( 'dni' ) ),
+				// El DNI y la dirección se guardan cifrados (Convoca\Core\Cifrado): en crudo el CSV
+				// salía con `enc:v1:` y no servía para trabajar fuera del panel (members#219).
+				'DNI'                => $esc( \Convoca\Core\Cifrado::descifrar( (string) $meta( 'dni' ) ) ),
 				'Teléfono'           => $esc( $meta( 'telefono' ) ),
 				'WhatsApp'           => $esc( $meta( 'whatsapp' ) ),
-				'Dirección'          => $esc( $meta( 'direccion' ) ),
+				'Dirección'          => $esc( \Convoca\Core\Cifrado::descifrar( (string) $meta( 'direccion' ) ) ),
 				'Municipio'          => $esc( $meta( 'municipio' ) ),
 				'Código Postal'      => $esc( $meta( 'c_postal' ) ),
 				'Provincia'          => $esc( $meta( 'provincia' ) ),

@@ -143,11 +143,13 @@ class Admin_Horas extends \WP_List_Table {
 			'horas'        => (float) $_POST['horas'],
 			// Sin proyectos el desplegable no se pinta: el campo puede no venir (members#215).
 			'proyecto_id'  => isset( $_POST['proyecto_id'] ) ? (int) $_POST['proyecto_id'] : 0,
-			'actividad_id' => (int) $_POST['actividad_id'],
+			// Opcional como `proyecto_id`: sin actividad el campo no viene y PHP 8 avisaba
+			// «Undefined array key» en cada guardado (members#220).
+			'actividad_id' => isset( $_POST['actividad_id'] ) ? (int) $_POST['actividad_id'] : 0,
 			'tareas'       => sanitize_textarea_field( wp_unslash( $_POST['tareas'] ) ),
 			'descripcion'  => sanitize_textarea_field( wp_unslash( $_POST['descripcion'] ) ),
 			'estado'       => sanitize_text_field( wp_unslash( $_POST['estado'] ) ),
-			'nota_admin'   => sanitize_textarea_field( wp_unslash( $_POST['nota_admin'] ) ),
+			'nota_admin'   => isset( $_POST['nota_admin'] ) ? sanitize_textarea_field( wp_unslash( $_POST['nota_admin'] ) ) : '',
 		);
 
 		// Validar autoridad de aprobación también en el editor admin.

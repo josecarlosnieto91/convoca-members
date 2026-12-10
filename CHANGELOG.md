@@ -1,3 +1,13 @@
+## [2.16.55] — 2026-12-11
+
+### Corregido
+
+- **El CSV exporta el DNI y la dirección descifrados** (members#219). Se guardan con `Convoca\Core\Cifrado`
+  y el exportador tomaba el meta en crudo: el fichero salía con `enc:v1:…`, inservible fuera del panel y
+  peligroso al reimportar.
+- **Guardar horas sin los campos opcionales ya no deja avisos** (members#220): `actividad_id` y
+  `nota_admin` se leen con `isset`, como `proyecto_id`.
+
 ## [2.16.54] — 2026-12-11
 
 ### Cambiado

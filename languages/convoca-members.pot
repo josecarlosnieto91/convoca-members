@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-10T18:07:21+00:00\n"
-"Project-Id-Version: Convoca Members 2.16.54\n"
+"POT-Creation-Date: 2026-12-10T23:08:16+00:00\n"
+"Project-Id-Version: Convoca Members 2.16.55\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/convoca-members\n"
 "X-Domain: convoca-members\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -54,14 +54,14 @@ msgid "Horas voluntariado"
 msgstr ""
 
 #: admin/class-admin-horas.php:71
-#: admin/class-admin-horas.php:421
+#: admin/class-admin-horas.php:423
 msgid "Horas de Voluntariado"
 msgstr ""
 
 #: admin/class-admin-horas.php:72
-#: admin/class-admin-horas.php:355
-#: admin/class-admin-horas.php:520
-#: admin/class-admin-horas.php:560
+#: admin/class-admin-horas.php:357
+#: admin/class-admin-horas.php:522
+#: admin/class-admin-horas.php:562
 #: includes/GDPR_Tools.php:290
 msgid "Horas"
 msgstr ""
@@ -79,49 +79,49 @@ msgstr ""
 msgid "No tienes permisos para realizar esta acción."
 msgstr ""
 
-#: admin/class-admin-horas.php:176
+#: admin/class-admin-horas.php:178
 msgid "No se puede identificar al voluntario de este registro: no se aprueba a ciegas."
 msgstr ""
 
-#: admin/class-admin-horas.php:186
+#: admin/class-admin-horas.php:188
 msgid "No puedes aprobar o rechazar tus propias horas de voluntariado."
 msgstr ""
 
-#: admin/class-admin-horas.php:189
+#: admin/class-admin-horas.php:191
 msgid "Solo un administrador puede aprobar o rechazar las horas de los monitores."
 msgstr ""
 
-#: admin/class-admin-horas.php:293
+#: admin/class-admin-horas.php:295
 msgid "Editar Registro de Horas"
 msgstr ""
 
-#: admin/class-admin-horas.php:293
+#: admin/class-admin-horas.php:295
 msgid "Añadir Registro de Horas"
 msgstr ""
 
-#: admin/class-admin-horas.php:305
+#: admin/class-admin-horas.php:307
 msgid "Datos del Registro"
 msgstr ""
 
-#: admin/class-admin-horas.php:306
+#: admin/class-admin-horas.php:308
 msgid "Introduce la información del voluntariado realizado."
 msgstr ""
 
-#: admin/class-admin-horas.php:318
-#: admin/class-admin-horas.php:516
-#: admin/class-admin-horas.php:556
+#: admin/class-admin-horas.php:320
+#: admin/class-admin-horas.php:518
+#: admin/class-admin-horas.php:558
 #: includes/Roles_Miembro.php:202
 #: includes/Roles_Miembro.php:240
 msgid "Socio"
 msgstr ""
 
-#: admin/class-admin-horas.php:320
+#: admin/class-admin-horas.php:322
 msgid "— Seleccionar socio —"
 msgstr ""
 
-#: admin/class-admin-horas.php:329
-#: admin/class-admin-horas.php:515
-#: admin/class-admin-horas.php:555
+#: admin/class-admin-horas.php:331
+#: admin/class-admin-horas.php:517
+#: admin/class-admin-horas.php:557
 #: admin/class-admin-logs.php:153
 #: admin/class-admin-page.php:476
 #: admin/class-admin-page.php:521
@@ -130,50 +130,50 @@ msgstr ""
 msgid "Fecha"
 msgstr ""
 
-#: admin/class-admin-horas.php:336
-#: admin/class-admin-horas.php:517
-#: admin/class-admin-horas.php:557
+#: admin/class-admin-horas.php:338
+#: admin/class-admin-horas.php:519
+#: admin/class-admin-horas.php:559
 #: includes/CPT_Proyecto.php:51
 #: includes/CPT_Proyecto.php:78
 #: includes/GDPR_Tools.php:294
 msgid "Proyecto"
 msgstr ""
 
-#: admin/class-admin-horas.php:340
+#: admin/class-admin-horas.php:342
 msgid "Todavía no hay ningún proyecto dado de alta, y una hora de la junta necesita uno."
 msgstr ""
 
-#: admin/class-admin-horas.php:341
+#: admin/class-admin-horas.php:343
 msgid "Crear el primero"
 msgstr ""
 
-#: admin/class-admin-horas.php:345
+#: admin/class-admin-horas.php:347
 msgid "— Seleccionar proyecto —"
 msgstr ""
 
-#: admin/class-admin-horas.php:361
+#: admin/class-admin-horas.php:363
 msgid "Actividad (Opcional)"
 msgstr ""
 
-#: admin/class-admin-horas.php:363
+#: admin/class-admin-horas.php:365
 msgid "— Ninguna actividad específica —"
 msgstr ""
 
-#: admin/class-admin-horas.php:373
+#: admin/class-admin-horas.php:375
 msgid "Tareas realizadas"
 msgstr ""
 
-#: admin/class-admin-horas.php:374
+#: admin/class-admin-horas.php:376
 msgid "Ej: Limpieza de sendero, Atención en mesa..."
 msgstr ""
 
-#: admin/class-admin-horas.php:378
+#: admin/class-admin-horas.php:380
 msgid "Descripción detallada"
 msgstr ""
 
-#: admin/class-admin-horas.php:384
-#: admin/class-admin-horas.php:522
-#: admin/class-admin-horas.php:562
+#: admin/class-admin-horas.php:386
+#: admin/class-admin-horas.php:524
+#: admin/class-admin-horas.php:564
 #: admin/class-admin-list.php:100
 #: admin/class-admin-member-editor.php:145
 #: admin/class-admin-metaboxes.php:337
@@ -191,64 +191,64 @@ msgstr ""
 msgid "Estado"
 msgstr ""
 
-#: admin/class-admin-horas.php:386
+#: admin/class-admin-horas.php:388
 #: includes/Admin_Voluntariado.php:239
 msgid "Pendiente"
 msgstr ""
 
-#: admin/class-admin-horas.php:387
+#: admin/class-admin-horas.php:389
 msgid "Aprobada"
 msgstr ""
 
-#: admin/class-admin-horas.php:388
+#: admin/class-admin-horas.php:390
 msgid "Rechazada"
 msgstr ""
 
-#: admin/class-admin-horas.php:392
+#: admin/class-admin-horas.php:394
 msgid "Nota interna (Admin)"
 msgstr ""
 
-#: admin/class-admin-horas.php:399
+#: admin/class-admin-horas.php:401
 msgid "Guardar Cambios"
 msgstr ""
 
-#: admin/class-admin-horas.php:399
+#: admin/class-admin-horas.php:401
 msgid "Crear Registro"
 msgstr ""
 
-#: admin/class-admin-horas.php:402
+#: admin/class-admin-horas.php:404
 #: admin/class-admin-proyectos.php:423
 msgid "Cancelar"
 msgstr ""
 
-#: admin/class-admin-horas.php:423
+#: admin/class-admin-horas.php:425
 msgid "Añadir Registro"
 msgstr ""
 
-#: admin/class-admin-horas.php:426
+#: admin/class-admin-horas.php:428
 #: admin/class-admin-page.php:252
 #: admin/class-admin-proyectos.php:137
 msgid "Exportar CSV"
 msgstr ""
 
-#: admin/class-admin-horas.php:436
+#: admin/class-admin-horas.php:438
 msgid "Registro guardado."
 msgstr ""
 
-#: admin/class-admin-horas.php:449
+#: admin/class-admin-horas.php:451
 msgid "Todos los proyectos"
 msgstr ""
 
-#: admin/class-admin-horas.php:456
+#: admin/class-admin-horas.php:458
 #: admin/class-admin-list.php:420
 msgid "Filtrar"
 msgstr ""
 
-#: admin/class-admin-horas.php:458
+#: admin/class-admin-horas.php:460
 msgid "Buscar registros"
 msgstr ""
 
-#: admin/class-admin-horas.php:478
+#: admin/class-admin-horas.php:480
 #: admin/class-admin-list.php:69
 #: admin/class-admin-member-editor.php:348
 #: admin/class-admin-member-editor.php:361
@@ -258,8 +258,8 @@ msgstr ""
 msgid "Nonce inválido."
 msgstr ""
 
-#: admin/class-admin-horas.php:481
-#: admin/class-admin-horas.php:801
+#: admin/class-admin-horas.php:483
+#: admin/class-admin-horas.php:803
 #: admin/class-admin-import-csv.php:53
 #: admin/class-admin-import-csv.php:226
 #: admin/class-admin-import-csv.php:307
@@ -278,56 +278,56 @@ msgstr ""
 msgid "No tienes permisos."
 msgstr ""
 
-#: admin/class-admin-horas.php:518
-#: admin/class-admin-horas.php:558
+#: admin/class-admin-horas.php:520
+#: admin/class-admin-horas.php:560
 msgid "Tareas"
-msgstr ""
-
-#: admin/class-admin-horas.php:519
-#: admin/class-admin-horas.php:559
-#: includes/GDPR_Tools.php:245
-msgid "Actividad"
 msgstr ""
 
 #: admin/class-admin-horas.php:521
 #: admin/class-admin-horas.php:561
+#: includes/GDPR_Tools.php:245
+msgid "Actividad"
+msgstr ""
+
+#: admin/class-admin-horas.php:523
+#: admin/class-admin-horas.php:563
 #: admin/class-admin-proyectos.php:192
 #: admin/class-admin-settings.php:1304
 #: includes/GDPR_Tools.php:298
 msgid "Descripción"
 msgstr ""
 
-#: admin/class-admin-horas.php:554
+#: admin/class-admin-horas.php:556
 #: admin/class-admin-proyectos.php:217
 msgid "<input type=\"checkbox\" />"
 msgstr ""
 
-#: admin/class-admin-horas.php:563
+#: admin/class-admin-horas.php:565
 #: includes/Admin_Voluntariado.php:146
 #: includes/Admin_Voluntariado.php:180
 #: includes/Admin_Voluntariado.php:239
 msgid "Acciones"
 msgstr ""
 
-#: admin/class-admin-horas.php:787
+#: admin/class-admin-horas.php:789
 msgid "Aprobar"
 msgstr ""
 
-#: admin/class-admin-horas.php:793
+#: admin/class-admin-horas.php:795
 msgid "Rechazar"
 msgstr ""
 
-#: admin/class-admin-horas.php:841
+#: admin/class-admin-horas.php:843
 msgid "No se puede identificar al voluntario de este registro: enlaza la ficha con su cuenta antes de aprobar."
 msgstr ""
 
-#: admin/class-admin-horas.php:850
-#: admin/class-admin-horas.php:864
+#: admin/class-admin-horas.php:852
+#: admin/class-admin-horas.php:866
 msgid "No puedes aprobar tus propias horas de voluntariado."
 msgstr ""
 
-#: admin/class-admin-horas.php:859
-#: admin/class-admin-horas.php:867
+#: admin/class-admin-horas.php:861
+#: admin/class-admin-horas.php:869
 msgid "Solo un administrador puede aprobar las horas de los monitores."
 msgstr ""
 
@@ -1500,7 +1500,7 @@ msgid "Ver listado completo"
 msgstr ""
 
 #: admin/class-admin-page.php:609
-#: admin/class-csv-exporter.php:290
+#: admin/class-csv-exporter.php:292
 msgid "Sin permisos."
 msgstr ""
 
@@ -2542,7 +2542,7 @@ msgstr ""
 msgid "Acceso Denegado"
 msgstr ""
 
-#: admin/class-csv-exporter.php:297
+#: admin/class-csv-exporter.php:299
 msgid "Formato inválido."
 msgstr ""
 
