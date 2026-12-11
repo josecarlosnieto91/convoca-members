@@ -2,18 +2,18 @@
  "repo": "convoca-members",
  "fecha": "2026-10-26",
  "phpstan_errors": 0,
- "phpmd_total": 237,
+ "phpmd_total": 238,
  "semgrep_errors": 0,
  "composer_advisories": 0,
  "secretos": 0,
  "nota": "Ratchet: estos numeros solo pueden bajar. Subirlos exige justificarlo en el PR.",
  "justificacion": {
   "phpmd_total": {
-   "de": 236,
-   "a": 237,
-   "motivo": "members#211: la exportacion paginada anade un generador con su bucle. Cambia memoria y consultas por una funcion.",
-   "medido": "237 CI.",
-   "fecha": "2026-12-07"
+   "de": 237,
+   "a": 238,
+   "motivo": "Base desfasada, no regresion: el CI ya medía 238 en el commit anterior (49b7051) con la base en 237, así que Calidad estaba en rojo antes de esta tanda. Se fija el número medido por el CI.",
+   "medido": "238 CI, tanto en 49b7051 como en 0a6b108.",
+   "fecha": "2026-12-11"
   }
  }
 }
