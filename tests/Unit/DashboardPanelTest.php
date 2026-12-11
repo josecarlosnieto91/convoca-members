@@ -79,7 +79,7 @@ class DashboardPanelTest extends TestCase {
 	 * Sin permiso no se registra el widget.
 	 */
 	public function test_sin_permiso_no_se_registra(): void {
-		$GLOBALS['_test_caps']['edit_posts'] = false;
+		$GLOBALS['_test_caps']['gestionar_miembros'] = false;
 		$GLOBALS['_wp_dashboard_widgets'] = array();
 
 		( new Admin_Dashboard() )->register_widget();

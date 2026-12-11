@@ -3,7 +3,7 @@
  * Plugin Name:       Convoca Members
  * Plugin URI:        https://getconvoca.app
  * Description:       Members, volunteers and communications management.
- * Version: 2.16.56
+ * Version: 2.16.57
  * Requires at least: 6.4
  * Requires PHP:      8.2
  * Tested up to:      7.1.3
@@ -173,20 +173,11 @@ register_activation_hook(
 			}
 		}
 
-		// Centro turno editing capabilities for monitors.
-		//
-		// Sin `publish_posts` ni `read_private_posts`: son las que dejaban publicar entradas del
-		// blog y leer las privadas (members#184 y core#104). Las de edición siguen porque las
-		// actividades y los turnos comparten las primitivas de `post`.
-		$monitor_role = get_role( 'monitor_actividad' );
-		if ( $monitor_role ) {
-			$monitor_role->add_cap( 'edit_posts' );
-			$monitor_role->add_cap( 'edit_others_posts' );
-			$monitor_role->add_cap( 'edit_published_posts' );
-			$monitor_role->add_cap( 'delete_posts' );
-			$monitor_role->add_cap( 'delete_others_posts' );
-			$monitor_role->add_cap( 'delete_published_posts' );
-		}
+		// Aquí se le daban al monitor las capacidades de edición de `post` para que pudiera tocar
+		// turnos y actividades, porque los dos CPT se registraban con `capability_type => 'post'`.
+		// Ya no: `centro_turno` (shifts) y `actividad` (enroll) tienen capacidades propias, y el
+		// vocabulario del rol vive en Convoca Core. Volver a ponerlas aquí reabriría el blog del
+		// sitio al monitor (core#148) y peleaba con la retirada de Core en cada activación.
 
 		// El rol `voluntario_aprobado` y su capacidad `gestionar_mis_turnos` los crea y los mantiene Convoca
 		// Core: el vocabulario de personas es del producto. Members administra QUIÉN lo tiene (sus fichas y

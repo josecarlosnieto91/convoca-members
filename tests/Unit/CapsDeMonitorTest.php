@@ -42,19 +42,20 @@ class CapsDeMonitorTest extends TestCase {
 	}
 
 	/**
-	 * El monitor no recibe publicación ni lectura de privadas.
+	 * El monitor no recibe NINGUNA capacidad del blog (core#148).
+	 *
+	 * Antes se le daban las de edición porque actividades y turnos compartían las primitivas de
+	 * `post`. Ya no las comparten, y el vocabulario del rol vive en Convoca Core: members no reparte
+	 * capacidades de `post`, ni para publicar ni para editar.
 	 */
-	public function test_el_monitor_no_publica_ni_lee_privadas(): void {
+	public function test_el_monitor_no_recibe_capacidades_del_blog(): void {
 		$fuente = $this->leer( 'convoca-members.php' );
 
-		$pos = strpos( $fuente, '$monitor_role = get_role' );
-		$this->assertNotFalse( $pos );
+		foreach ( array( 'edit_posts', 'edit_others_posts', 'edit_published_posts', 'publish_posts', 'delete_posts', 'delete_others_posts', 'delete_published_posts', 'read_private_posts' ) as $cap ) {
+			$this->assertStringNotContainsString( "add_cap( '{$cap}' )", $fuente, "members no reparte {$cap}" );
+		}
 
-		$bloque = substr( $fuente, $pos, 700 );
-
-		$this->assertStringNotContainsString( "add_cap( 'publish_posts' )", $bloque );
-		$this->assertStringNotContainsString( "add_cap( 'read_private_posts' )", $bloque );
-		$this->assertStringContainsString( "add_cap( 'edit_others_posts' )", $bloque, 'editar actividades sigue haciendo falta' );
+		$this->assertStringNotContainsString( '$monitor_role', $fuente, 'el rol ya no se toca desde aquí' );
 	}
 
 	/**

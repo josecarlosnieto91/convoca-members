@@ -43,7 +43,9 @@ class Admin_Dashboard {
 	 * Register the dashboard widget.
 	 */
 	public function register_widget(): void {
-		if ( ! current_user_can( 'edit_posts' ) ) {
+		// Con `edit_posts` el widget dependía de una capacidad del blog que el monitor ya no tiene
+		// (core#148); lo que gobierna esta pantalla es la gestión de personas.
+		if ( ! current_user_can( 'gestionar_miembros' ) ) {
 			return;
 		}
 
