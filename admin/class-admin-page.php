@@ -95,17 +95,10 @@ class Admin_Page extends \Convoca\Core\Admin\Pantalla_Admin {
 			array( $this, 'render_list_page' )
 		);
 
-		// «Añadir voluntario» es la MISMA pantalla de alta con un parámetro que marca la casilla y
-		// cambia el título. Antes era una página aparte que renderizaba el formulario idéntico, byte a
-		// byte, con otra URL: dos plantillas para lo mismo y una promesa que no se cumplía (members#216).
-		$this->registrar_subpagina(
-			'conv-members',
-			__( 'Añadir nuevo Voluntario', 'convoca-members' ),
-			__( 'Añadir voluntario', 'convoca-members' ),
-			'gestionar_miembros',
-			Admin_Member_Editor::SLUG . '&voluntario=1',
-			array( new Admin_Member_Editor(), 'render' )
-		);
+		// «Añadir voluntario» NO es un submenú: es la misma pantalla de alta con `?voluntario=1`,
+		// que marca la casilla y cambia el título. Un duplicado de menú hacía creer que había dos
+		// flujos distintos (members#221). La URL sigue funcionando y el botón del listado
+		// «Voluntarios» es quien lleva el parámetro.
 
 		// Y las URL viejas siguen llevando a algún sitio: un marcador de «Añadir nuevo Voluntario»
 		// apuntaba a `page=conv-member-editor-voluntario`, que ya no existe.

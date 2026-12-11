@@ -39,13 +39,14 @@ final class AltaVoluntarioTest extends TestCase {
 	}
 
 	/**
-	 * El menú de Voluntarios apunta al editor común con el parámetro, no a una página propia.
+	 * Una sola entrada de alta en el menú (members#221): el duplicado «Añadir voluntario» se retiró.
+	 * La URL con el parámetro sigue funcionando y la redirección de la vieja, también.
 	 */
-	public function test_la_entrada_de_voluntario_es_el_mismo_editor(): void {
+	public function test_una_sola_entrada_de_alta(): void {
 		$src = $this->menu();
 
-		$this->assertStringContainsString( "Admin_Member_Editor::SLUG . '&voluntario=1'", $src, 'una sola pantalla, con parámetro' );
-		$this->assertStringNotContainsString( Admin_Member_Editor::SLUG . " . '-voluntario',\n\t\t\tarray( new Admin_Member_Editor(), 'render' )", $src, 'no hay segunda pantalla con el mismo formulario' );
+		$this->assertStringNotContainsString( "__(\n			'conv-members',\n			__( 'Añadir nuevo Voluntario'", $src, 'sin segundo submenú de alta' );
+		$this->assertStringContainsString( '&voluntario=1', $src, 'la URL con el parámetro sigue existiendo' );
 	}
 
 	/**

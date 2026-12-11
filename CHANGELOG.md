@@ -1,3 +1,10 @@
+## [2.16.56] — 2026-12-11
+
+### Cambiado
+
+- **Un solo alta en el menu de Miembros**
+- members#221: se retira el submenu duplicado «Añadir voluntario»; la URL con el parametro sigue.
+
 ## [2.16.55] — 2026-12-11
 
 ### Corregido
