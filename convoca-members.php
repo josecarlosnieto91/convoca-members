@@ -3,7 +3,7 @@
  * Plugin Name:       Convoca Members
  * Plugin URI:        https://getconvoca.app
  * Description:       Members, volunteers and communications management.
- * Version: 2.16.58
+ * Version: 2.16.59
  * Requires at least: 6.4
  * Requires PHP:      8.2
  * Tested up to:      7.1.3
@@ -251,9 +251,6 @@ add_action(
 			new \Convoca\Members\CSV_Exporter();
 			new \Convoca\Members\Admin_Horas();
 			new \Convoca\Members\Admin_Dashboard();
-
-			// Panel del ecosistema: altas pendientes de pago o de documentación (core#150).
-			add_filter( 'convoca_dashboard_pendientes', array( \Convoca\Members\Admin_Dashboard::class, 'anunciar_pendientes' ) );
 			new \Convoca\Members\Admin_Webhooks();
 			new \Convoca\Members\Admin_Proyectos();
 			new \Convoca\Members\Admin_Member_Editor();
@@ -271,6 +268,11 @@ add_action(
 			// algo que hacer.
 			\Convoca\Members\Circuito_Voluntariado::init();
 		}
+
+		// Panel del ecosistema: altas pendientes de pago o de documentación (core#150). Fuera de
+		// `is_admin()` a propósito: el filtro solo se evalúa al pintar el panel, y así responde también
+		// cuando el panel se renderiza desde otra entrada.
+		add_filter( 'convoca_dashboard_pendientes', array( \Convoca\Members\Admin_Dashboard::class, 'anunciar_pendientes' ) );
 
 		// Public.
 		new \Convoca\Members\Form_Handler();

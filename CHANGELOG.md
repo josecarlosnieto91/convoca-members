@@ -1,3 +1,10 @@
+## [2.16.59] — 2026-12-12
+
+### Cambiado
+
+- **El aviso de altas pendientes responde fuera del panel de admin**
+- Mismo motivo que en gateway: el filtro vivia dentro de is_admin().
+
 ## [2.16.58] — 2026-12-12
 
 ### Cambiado
