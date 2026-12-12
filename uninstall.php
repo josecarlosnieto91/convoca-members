@@ -49,6 +49,9 @@ delete_option( 'convoca_last_member_number_fallback' );
 // Las encontró la prueba de contrato de opciones (issue #10): se guardaban y no se borraban.
 delete_option( 'convoca_volunteer_fields' );
 delete_option( 'convoca_volunteer_legal_text' );
+// Página del justificante de voluntariado: se quedaba tras desinstalar (medido en un WordPress
+// limpio el 12/12/2026).
+delete_option( 'convoca_members_justificante_page' );
 
 // Delete all miembro posts and their meta.
 $miembro_posts = get_posts(

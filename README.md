@@ -34,9 +34,10 @@ Gestión de socios, voluntariado y membresías para la Asociación Convoca.
 
 convoca-core, WordPress 6.4+, PHP 8.1+, Dompdf (optional)
 
+
 ## Version
 
-2.8.2
+2.16.60
 
 ### 2.6.2
 - docs: add MANUAL_USUARIO.md with 15-section admin guide

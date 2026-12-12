@@ -1,3 +1,10 @@
+## [2.16.60] — 2026-12-12
+
+### Cambiado
+
+- **Desinstalacion completa: la pagina del justificante**
+- La opcion convoca_members_justificante_page se quedaba en la base.
+
 ## [2.16.59] — 2026-12-12
 
 ### Cambiado
