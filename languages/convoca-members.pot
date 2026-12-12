@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "POT-Creation-Date: 2026-12-10T23:08:16+00:00\n"
-"Project-Id-Version: Convoca Members 2.16.57\n"
+"Project-Id-Version: Convoca Members 2.16.58\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/convoca-members\n"
 "X-Domain: convoca-members\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -5411,4 +5411,12 @@ msgstr ""
 
 #: templates/form-voluntariado.php:331
 msgid "¿Tienes dudas? Escríbenos a"
+msgstr ""
+
+#: admin/class-admin-dashboard.php
+msgid "socios pendientes de pago"
+msgstr ""
+
+#: admin/class-admin-dashboard.php
+msgid "socios pendientes de documentación"
 msgstr ""

@@ -137,6 +137,64 @@ class Admin_Dashboard {
 	 *
 	 * @return array<string, mixed>
 	 */
+	/**
+	 * Cuenta socios en un estado, con el criterio del listado de socios.
+	 *
+	 * Única fuente de la cifra: la usan el widget del panel de members y el aviso del panel del
+	 * ecosistema (core#150), para que no puedan discrepar.
+	 *
+	 * @param string $estado Estado del socio (`pendiente_pago`, `pendiente_documentacion`…).
+	 * @return int
+	 */
+	private static function contar_por_estado( string $estado ): int {
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- contador de panel, se refresca al abrirlo.
+		return (int) $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT COUNT(*) FROM {$wpdb->posts} p
+                 JOIN {$wpdb->postmeta} pm ON p.ID = pm.post_id
+                 WHERE p.post_type = 'miembro' AND p.post_status = 'publish'
+                 AND pm.meta_key = '_convoca_estado_miembro' AND pm.meta_value = %s",
+				$estado
+			)
+		);
+	}
+
+	/**
+	 * Aporta al panel del ecosistema las altas que esperan algo (core#150).
+	 *
+	 * Dos avisos separados, no una suma: cada uno enlaza a su listado filtrado y su cifra tiene que
+	 * cuadrar con él por separado.
+	 *
+	 * @param array<string, array{texto: string, cuenta: int, url: string}> $items Avisos ya aportados.
+	 * @return array<string, array{texto: string, cuenta: int, url: string}>
+	 */
+	public static function anunciar_pendientes( array $items ): array {
+		if ( ! current_user_can( 'gestionar_miembros' ) ) {
+			return $items;
+		}
+
+		$items['socios_pendientes_pago'] = array(
+			'texto'  => __( 'socios pendientes de pago', 'convoca-members' ),
+			'cuenta' => self::contar_por_estado( 'pendiente_pago' ),
+			'url'    => admin_url( 'admin.php?page=conv-members&status=pendiente_pago' ),
+		);
+
+		$items['socios_pendientes_documentacion'] = array(
+			'texto'  => __( 'socios pendientes de documentación', 'convoca-members' ),
+			'cuenta' => self::contar_por_estado( 'pendiente_documentacion' ),
+			'url'    => admin_url( 'admin.php?page=conv-members&status=pendiente_documentacion' ),
+		);
+
+		return $items;
+	}
+
+	/**
+	 * Cifras del panel de members.
+	 *
+	 * @return array<string, int|float>
+	 */
 	private function get_stats(): array {
 		global $wpdb;
 
@@ -164,12 +222,7 @@ class Admin_Dashboard {
 			);
 
 			// Pending payment.
-			$pending_payment = (int) $wpdb->get_var(
-				"SELECT COUNT(*) FROM {$wpdb->posts} p
-                 JOIN {$wpdb->postmeta} pm ON p.ID = pm.post_id
-                 WHERE p.post_type = 'miembro' AND p.post_status = 'publish'
-                 AND pm.meta_key = '_convoca_estado_miembro' AND pm.meta_value = 'pendiente_pago'"
-			);
+			$pending_payment = self::contar_por_estado( 'pendiente_pago' );
 
 			// Expiring within 7 days.
 			$expiring_soon = (int) $wpdb->get_var(
@@ -206,12 +259,7 @@ class Admin_Dashboard {
 			);
 
 			// Pending documentation.
-			$pending_docs = (int) $wpdb->get_var(
-				"SELECT COUNT(*) FROM {$wpdb->posts} p
-                 JOIN {$wpdb->postmeta} pm ON p.ID = pm.post_id
-                 WHERE p.post_type = 'miembro' AND p.post_status = 'publish'
-                 AND pm.meta_key = '_convoca_estado_miembro' AND pm.meta_value = 'pendiente_documentacion'"
-			);
+			$pending_docs = self::contar_por_estado( 'pendiente_documentacion' );
 
 			// System errors (last 24h).
 			$table_logs    = $wpdb->prefix . 'convoca_logs';

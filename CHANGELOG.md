@@ -1,3 +1,10 @@
+## [2.16.58] — 2026-12-12
+
+### Cambiado
+
+- **Altas pendientes de pago y documentacion en el panel**
+- core#150: contador unico compartido con el widget del panel de members.
+
 ## [2.16.57] — 2026-12-12
 
 ### Cambiado
