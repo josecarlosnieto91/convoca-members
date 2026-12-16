@@ -123,7 +123,7 @@ final class CertificateGeneratorPiezasTest extends TestCase {
 	public function test_el_qr(): void {
 		$svg = $this->llamar( 'build_qr_svg', 'https://example.test/verificar/abc' );
 
-		if ( class_exists( '\chillerlan\QRCode\QRCode' ) ) {
+		if ( class_exists( '\chillerlan\QRCode\QRCode' ) && extension_loaded( 'gd' ) ) {
 			$this->assertStringStartsWith( '<img src="data:image/png;base64,', $svg, 'QR local en el propio HTML' );
 			$this->assertStringNotContainsString( 'chillerlan', $svg, 'sin depender de una API externa' );
 		} else {
