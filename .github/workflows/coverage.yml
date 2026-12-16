@@ -38,7 +38,7 @@ jobs:
       - name: Clonar el núcleo (lo carga el bootstrap de las pruebas)
         uses: actions/checkout@v4
         with:
-          repository: josecarlosnieto91/convoca-core
+          repository: josecnr91/convoca-core
           path: convoca-core
 
       - uses: shivammathur/setup-php@v2
