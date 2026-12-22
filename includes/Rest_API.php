@@ -1314,9 +1314,15 @@ class Rest_API {
 		$member_id = (int) Member_Auth::get_current_member_id();
 		$accion    = sanitize_key( (string) $request->get_param( 'accion' ) );
 		$mensaje   = '';
+		$estado    = \Convoca\Members\Circuito_Voluntariado::estado( $member_id );
 
 		switch ( $accion ) {
 			case 'cuestionario':
+				$cita = \Convoca\Members\Circuito_Voluntariado::entrevista( $member_id );
+				if ( \Convoca\Members\Circuito_Voluntariado::ESTADO_ENTREVISTA !== $estado || '' === $cita['fecha'] ) {
+					return $this->rechazo_por_estado( $member_id );
+				}
+
 				$preguntas  = \Convoca\Members\Circuito_Voluntariado::preguntas();
 				$respuestas = array();
 
@@ -1336,14 +1342,23 @@ class Rest_API {
 				break;
 
 			case 'acuerdo':
+				if ( \Convoca\Members\Circuito_Voluntariado::ESTADO_ACTIVO !== $estado ) {
+					return $this->rechazo_por_estado( $member_id );
+				}
 				\Convoca\Members\Circuito_Voluntariado::aceptar_acuerdo( $member_id );
 				$mensaje = __( 'Acuerdo aceptado: queda guardado con su fecha.', 'convoca-members' );
 				break;
 
 			case 'baja':
+				if ( \Convoca\Members\Circuito_Voluntariado::ESTADO_ACTIVO !== $estado ) {
+					return $this->rechazo_por_estado( $member_id );
+				}
 				\Convoca\Members\Circuito_Voluntariado::solicitar_desvinculacion( $member_id, sanitize_textarea_field( (string) $request->get_param( 'motivo' ) ) );
 				$mensaje = __( 'Hemos avisado a la junta para confirmar tu desvinculación.', 'convoca-members' );
 				break;
+
+			default:
+				return $this->rechazo_por_estado( $member_id );
 		}
 
 		return new \WP_REST_Response(
@@ -1351,6 +1366,22 @@ class Rest_API {
 				'message' => $mensaje,
 				'html'    => \Convoca\Members\Circuito_Voluntariado::bloque_panel( $member_id ),
 			)
+		);
+	}
+
+	/**
+	 * Respuesta uniforme cuando la acción no corresponde al estado del circuito.
+	 *
+	 * @param int $member_id Ficha.
+	 * @return \WP_REST_Response
+	 */
+	private function rechazo_por_estado( int $member_id ): \WP_REST_Response {
+		return new \WP_REST_Response(
+			array(
+				'message' => __( 'Esa acción no está disponible en el estado actual de tu voluntariado.', 'convoca-members' ),
+				'html'    => \Convoca\Members\Circuito_Voluntariado::bloque_panel( $member_id ),
+			),
+			409
 		);
 	}
 

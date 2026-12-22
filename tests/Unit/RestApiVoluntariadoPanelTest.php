@@ -114,6 +114,30 @@ final class RestApiVoluntariadoPanelTest extends TestCase {
 	}
 
 	/**
+	 * Deja la ficha citada para la entrevista.
+	 */
+	private function citar(): void {
+		update_post_meta( 55, Circuito_Voluntariado::META_ESTADO, Circuito_Voluntariado::ESTADO_ENTREVISTA );
+		update_post_meta(
+			55,
+			Circuito_Voluntariado::META_ENTREVISTA,
+			array(
+				'fecha'  => '2026-12-01',
+				'hora'   => '18:00',
+				'autor'  => 1,
+				'cuando' => '2026-11-25 10:00:00',
+			)
+		);
+	}
+
+	/**
+	 * Deja la ficha en activo dentro del circuito.
+	 */
+	private function activo(): void {
+		update_post_meta( 55, Circuito_Voluntariado::META_ESTADO, Circuito_Voluntariado::ESTADO_ACTIVO );
+	}
+
+	/**
 	 * Envía una acción del panel.
 	 *
 	 * @param string $accion Acción.
@@ -135,6 +159,7 @@ final class RestApiVoluntariadoPanelTest extends TestCase {
 	 */
 	public function test_el_cuestionario_contestado(): void {
 		$this->cuestionario( array( '¿Por qué quieres colaborar?', '¿De qué tiempo dispones?' ) );
+		$this->citar();
 
 		$datos = $this->enviar(
 			'cuestionario',
@@ -158,6 +183,7 @@ final class RestApiVoluntariadoPanelTest extends TestCase {
 	 */
 	public function test_el_cuestionario_en_blanco_no_cierra(): void {
 		$this->cuestionario( array( '¿Por qué quieres colaborar?' ) );
+		$this->citar();
 
 		$datos = $this->enviar( 'cuestionario', array( 'respuestas' => array( '   ', '' ) ) );
 
@@ -178,6 +204,8 @@ final class RestApiVoluntariadoPanelTest extends TestCase {
 	 * El acuerdo queda guardado **con su fecha**: es lo que se puede demostrar después.
 	 */
 	public function test_el_acuerdo_queda_fechado(): void {
+		$this->activo();
+
 		$datos = $this->enviar( 'acuerdo' );
 
 		$this->assertSame( 'Acuerdo aceptado: queda guardado con su fecha.', $datos['message'] );
@@ -190,6 +218,7 @@ final class RestApiVoluntariadoPanelTest extends TestCase {
 	 */
 	public function test_pedir_la_baja_no_da_de_baja(): void {
 		$GLOBALS['_wp_actions'] = array();
+		$this->activo();
 
 		$datos = $this->enviar( 'baja', array( 'motivo' => 'Me mudo fuera' ) );
 
@@ -251,12 +280,16 @@ final class RestApiVoluntariadoPanelTest extends TestCase {
 	}
 
 	/**
-	 * Una acción que no existe no rompe: contesta sin mensaje y devuelve el bloque.
+	 * Una acción que no existe se rechaza con 409 y el panel se vuelve a pintar.
 	 */
 	public function test_una_accion_desconocida_no_rompe(): void {
-		$datos = $this->enviar( 'inventada' );
+		$req = new \WP_REST_Request();
+		$req->set_param( 'accion', 'inventada' );
+		$respuesta = $this->api->submit_voluntariado( $req );
+		$datos     = (array) $respuesta->get_data();
 
-		$this->assertSame( '', (string) $datos['message'], 'sin mensaje porque no hay nada que decir' );
+		$this->assertSame( 409, $respuesta->get_status(), 'una acción desconocida no se acepta' );
+		$this->assertStringContainsString( 'no está disponible', (string) $datos['message'] );
 		$this->assertArrayHasKey( 'html', $datos, 'y el panel se vuelve a pintar' );
 	}
 }

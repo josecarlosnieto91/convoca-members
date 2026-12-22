@@ -493,6 +493,21 @@ class Circuito_Voluntariado {
 			return false;
 		}
 
+		// Solo se resuelve la entrevista de quien está citado en ese paso: sin esta puerta cualquier
+		// socio podía autoaprobarse como voluntario desde el panel (members H-029).
+		if ( ! $desde_administracion ) {
+			$estado = self::estado( $miembro_id );
+			$cita   = self::entrevista( $miembro_id );
+
+			if ( self::ESTADO_ENTREVISTA !== $estado || '' === $cita['fecha'] ) {
+				\Convoca\Core\Logger::info(
+					sprintf( 'Entrevista no resoluble: la ficha #%d no está citada en entrevista (estado: %s)', $miembro_id, $estado ),
+					'Members/Voluntariado'
+				);
+				return false;
+			}
+		}
+
 		// Con cuestionario configurado, un envío en blanco no cierra la entrevista (members#52): antes daba las
 		// gracias y pasaba a la persona a activo sin haber contestado nada. La junta sí puede darla por hecha
 		// sin respuestas: para eso está el botón del tablero, y es una decisión suya, no un descuido.
@@ -572,6 +587,10 @@ class Circuito_Voluntariado {
 			return false;
 		}
 
+		if ( self::ESTADO_ACTIVO !== self::estado( $miembro_id ) ) {
+			return false;
+		}
+
 		$usuario   = self::usuario_de_ficha( $miembro_id );
 		$documento = 0;
 
@@ -613,6 +632,10 @@ class Circuito_Voluntariado {
 	 */
 	public static function solicitar_desvinculacion( int $miembro_id, string $motivo = '' ): bool {
 		if ( $miembro_id <= 0 || self::ESTADO_DESVINCULADO === self::estado( $miembro_id ) ) {
+			return false;
+		}
+
+		if ( self::ESTADO_ACTIVO !== self::estado( $miembro_id ) ) {
 			return false;
 		}
 
