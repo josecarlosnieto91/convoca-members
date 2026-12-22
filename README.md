@@ -37,7 +37,7 @@ convoca-core, WordPress 6.4+, PHP 8.2+, Dompdf (optional)
 
 ## Version
 
-2.16.60
+2.16.61
 
 ### 2.6.2
 - docs: add MANUAL_USUARIO.md with 15-section admin guide
