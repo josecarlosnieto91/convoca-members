@@ -198,10 +198,8 @@ class Admin_Settings {
 				? (string) $input['dni_modo']
 				: 'obligatorio',
 			'rgpd_version'            => sanitize_text_field( $input['rgpd_version'] ?? '1.0' ),
-			// Identidad del sitio y documentos de la entidad (pasada 9 del gauntlet): la marca del
-			// proveedor salía en la web del cliente y las plantillas llevaban tres URLs de Google
-			// Drive hardcodeadas (issue convoca-members#12). Vacío = nombre del sitio de WordPress
-			// y documentos sin enlace (nunca un `href=""`).
+			// Identidad y documentos de la entidad: sin marca de proveedor ni URLs de Google Drive
+			// cocinadas (convoca-members#12). Vacío = nombre del sitio y documentos sin enlace.
 			'entity_name'             => sanitize_text_field( $input['entity_name'] ?? '' ),
 			'doc_codigo_etico'        => esc_url_raw( $input['doc_codigo_etico'] ?? '' ),
 			'doc_voluntariado'        => esc_url_raw( $input['doc_voluntariado'] ?? '' ),

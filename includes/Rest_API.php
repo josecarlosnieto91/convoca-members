@@ -1331,22 +1331,11 @@ class Rest_API {
 					return $this->rechazo_por_estado( $member_id );
 				}
 
-				$preguntas  = \Convoca\Members\Circuito_Voluntariado::preguntas();
-				$respuestas = array();
-
-				foreach ( (array) $request->get_param( 'respuestas' ) as $indice => $respuesta ) {
-					$pregunta = $preguntas[ (int) $indice ] ?? '';
-					if ( '' !== $pregunta ) {
-						$respuestas[ $pregunta ] = sanitize_textarea_field( (string) $respuesta );
-					}
-				}
-
-				if ( \Convoca\Members\Circuito_Voluntariado::resolver_entrevista( $member_id, $respuestas ) ) {
-					$mensaje = __( '¡Gracias! Ya has enviado el cuestionario.', 'convoca-members' );
-				} else {
-					// Un envío en blanco no cierra la entrevista (members#52): se dice y no se cambia nada.
-					$mensaje = __( 'Te falta contestar alguna pregunta: el cuestionario está en blanco.', 'convoca-members' );
-				}
+				$enviado = \Convoca\Members\Circuito_Voluntariado::enviar_cuestionario( $member_id, (array) $request->get_param( 'respuestas' ) );
+				// Un envío en blanco no cierra la entrevista (members#52): se dice y no se cambia nada.
+				$mensaje = $enviado
+					? __( '¡Gracias! Ya has enviado el cuestionario.', 'convoca-members' )
+					: __( 'Te falta contestar alguna pregunta: el cuestionario está en blanco.', 'convoca-members' );
 				break;
 
 			case 'acuerdo':

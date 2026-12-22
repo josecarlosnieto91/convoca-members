@@ -620,6 +620,43 @@ class GDPR_Tools {
 	}
 
 	/**
+	 * Metadatos de usuario con datos personales: se anonimizan, no se borran.
+	 */
+	private const CAMPOS_PII = array(
+		'_convoca_email',
+		'_convoca_dni',
+		'_convoca_telefono',
+		'_convoca_voluntario_direccion',
+		'_convoca_shifts_direccion',
+		'_convoca_shifts_dni',
+		'_convoca_shifts_municipio',
+		'_convoca_shifts_telefono',
+		'_convoca_voluntario_tutor_nombre',
+		'_convoca_voluntario_tutor_dni',
+		'_convoca_voluntario_canal_contacto',
+		'_convoca_voluntario_municipio',
+		'_convoca_access_code',
+		'_convoca_consent_ip',
+		'_convoca_email_pendiente',
+		'_convoca_iban',
+	);
+
+	/**
+	 * Índices, tokens y vínculos: se borran porque no son datos de negocio.
+	 */
+	private const CAMPOS_BORRAR = array(
+		'_convoca_member_id',
+		'_convoca_dni_idx',
+		'_convoca_email_token',
+		'_convoca_email_token_exp',
+		'_convoca_telefono_token',
+		'_convoca_telefono_token_exp',
+		'_convoca_checkin_token',
+		'_convoca_password',
+		'_convoca_nonce',
+	);
+
+	/**
 	 * Borra los datos personales que viven en el USUARIO de WordPress (members#40). Devuelve cuántos.
 	 *
 	 * El alta copia el DNI y el teléfono al usuario (`Process_Member.php`) y el certificado de
@@ -639,24 +676,7 @@ class GDPR_Tools {
 			return 0;
 		}
 
-		$campos = array(
-			'_convoca_email',
-			'_convoca_dni',
-			'_convoca_telefono',
-			'_convoca_voluntario_direccion',
-			'_convoca_shifts_direccion',
-			'_convoca_shifts_dni',
-			'_convoca_shifts_municipio',
-			'_convoca_shifts_telefono',
-			'_convoca_voluntario_tutor_nombre',
-			'_convoca_voluntario_tutor_dni',
-			'_convoca_voluntario_canal_contacto',
-			'_convoca_voluntario_municipio',
-			'_convoca_access_code',
-			'_convoca_consent_ip',
-			'_convoca_email_pendiente',
-			'_convoca_iban',
-		);
+		$campos = self::CAMPOS_PII;
 
 		$borrados = 0;
 		foreach ( $campos as $campo ) {
@@ -667,17 +687,7 @@ class GDPR_Tools {
 		}
 
 		// Índices, tokens y vínculos se borran; no se anonimizan porque no son datos de negocio.
-		foreach ( array(
-			'_convoca_member_id',
-			'_convoca_dni_idx',
-			'_convoca_email_token',
-			'_convoca_email_token_exp',
-			'_convoca_telefono_token',
-			'_convoca_telefono_token_exp',
-			'_convoca_checkin_token',
-			'_convoca_password',
-			'_convoca_nonce',
-		) as $campo ) {
+		foreach ( self::CAMPOS_BORRAR as $campo ) {
 			if ( '' !== (string) get_user_meta( $user_id, $campo, true ) ) {
 				delete_user_meta( $user_id, $campo );
 				++$borrados;

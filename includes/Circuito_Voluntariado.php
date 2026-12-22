@@ -489,38 +489,15 @@ class Circuito_Voluntariado {
 	 * @return bool
 	 */
 	public static function resolver_entrevista( int $miembro_id, array $respuestas = array(), bool $monitor = false, bool $desde_administracion = false ): bool {
-		if ( $miembro_id <= 0 ) {
+		if ( $miembro_id <= 0 || ! self::puede_resolver_entrevista( $miembro_id, $desde_administracion ) ) {
 			return false;
 		}
 
-		// Solo se resuelve la entrevista de quien está citado en ese paso: sin esta puerta cualquier
-		// socio podía autoaprobarse como voluntario desde el panel (members H-029).
-		if ( ! $desde_administracion ) {
-			$estado = self::estado( $miembro_id );
-			$cita   = self::entrevista( $miembro_id );
-
-			if ( self::ESTADO_ENTREVISTA !== $estado || '' === $cita['fecha'] ) {
-				\Convoca\Core\Logger::info(
-					sprintf( 'Entrevista no resoluble: la ficha #%d no está citada en entrevista (estado: %s)', $miembro_id, $estado ),
-					'Members/Voluntariado'
-				);
-				return false;
-			}
-		}
-
-		// Con cuestionario configurado, un envío en blanco no cierra la entrevista (members#52): antes daba las
-		// gracias y pasaba a la persona a activo sin haber contestado nada. La junta sí puede darla por hecha
-		// sin respuestas: para eso está el botón del tablero, y es una decisión suya, no un descuido.
-		$limpias = array_filter(
-			array_map( 'trim', array_map( 'strval', $respuestas ) ),
-			static fn( string $respuesta ): bool => '' !== $respuesta
-		);
-
+		// Con cuestionario configurado, un envío en blanco no cierra la entrevista (members#52): la junta
+		// sí puede darla por hecha sin respuestas desde el tablero.
+		$limpias = array_filter( array_map( 'trim', array_map( 'strval', $respuestas ) ), static fn( string $r ): bool => '' !== $r );
 		if ( ! $desde_administracion && ! empty( self::preguntas() ) && empty( $limpias ) ) {
-			\Convoca\Core\Logger::info(
-				sprintf( 'Cuestionario en blanco: no cierra la entrevista de la ficha #%d', $miembro_id ),
-				'Members/Voluntariado'
-			);
+			\Convoca\Core\Logger::info( sprintf( 'Cuestionario en blanco: no cierra la entrevista de la ficha #%d', $miembro_id ), 'Members/Voluntariado' );
 			return false;
 		}
 
@@ -528,25 +505,58 @@ class Circuito_Voluntariado {
 			update_post_meta( $miembro_id, self::META_RESPUESTAS, $respuestas );
 		}
 
+		self::activar_voluntario( $miembro_id, $monitor, $respuestas );
+		return true;
+	}
+
+	/** Solo se resuelve la entrevista de quien está citado en ese paso (members H-029); la junta puede resolver sin cita. */
+	private static function puede_resolver_entrevista( int $miembro_id, bool $desde_administracion ): bool {
+		if ( $desde_administracion ) {
+			return true;
+		}
+		$estado = self::estado( $miembro_id );
+		$cita   = self::entrevista( $miembro_id );
+		if ( self::ESTADO_ENTREVISTA === $estado && '' !== $cita['fecha'] ) {
+			return true;
+		}
+		\Convoca\Core\Logger::info( sprintf( 'Entrevista no resoluble: la ficha #%d no está citada en entrevista (estado: %s)', $miembro_id, $estado ), 'Members/Voluntariado' );
+		return false;
+	}
+
+	/**
+	 * Da de alta como voluntario (y monitor si toca), deja el estado y registra el paso.
+	 *
+	 * @param array<int|string, mixed> $respuestas Respuestas del cuestionario.
+	 */
+	private static function activar_voluntario( int $miembro_id, bool $monitor, array $respuestas ): void {
 		$usuario = self::usuario_de_ficha( $miembro_id );
 		if ( $usuario > 0 ) {
 			Admin_Voluntariado::approve_volunteer( $usuario );
 		} else {
 			Roles_Miembro::anadir( $miembro_id, Roles_Miembro::VOLUNTARIO );
 		}
-
 		if ( $monitor ) {
 			self::conceder_monitor( $miembro_id );
 		}
-
 		self::guardar_estado( $miembro_id, self::ESTADO_ACTIVO );
-		self::registrar(
-			$miembro_id,
-			self::ESTADO_ACTIVO,
-			empty( $respuestas ) ? __( 'entrevista marcada como hecha', 'convoca-members' ) : __( 'cuestionario contestado', 'convoca-members' )
-		);
+		self::registrar( $miembro_id, self::ESTADO_ACTIVO, empty( $respuestas ) ? __( 'entrevista marcada como hecha', 'convoca-members' ) : __( 'cuestionario contestado', 'convoca-members' ) );
+	}
 
-		return true;
+	/**
+	 * Envía el cuestionario de la entrevista con las respuestas crudas del formulario.
+	 *
+	 * @param array<int|string, mixed> $crudas Respuestas tal cual llegan.
+	 */
+	public static function enviar_cuestionario( int $miembro_id, array $crudas ): bool {
+		$preguntas  = self::preguntas();
+		$respuestas = array();
+		foreach ( $crudas as $indice => $respuesta ) {
+			$pregunta = $preguntas[ (int) $indice ] ?? '';
+			if ( '' !== $pregunta ) {
+				$respuestas[ $pregunta ] = sanitize_textarea_field( (string) $respuesta );
+			}
+		}
+		return self::resolver_entrevista( $miembro_id, $respuestas );
 	}
 
 	/**
