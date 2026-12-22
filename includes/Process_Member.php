@@ -72,6 +72,37 @@ class Process_Member {
 	}
 
 	/**
+	 * ¿La cuenta tiene algún rol o capacidad de gestión, no solo de socio?
+	 *
+	 * Antes solo se miraba `manage_options`: un editor, autor o monitor sin esa capacidad pasaba
+	 * como cuenta normal y el alta anónima se la enlazaba con solo escribir su correo (H-190).
+	 *
+	 * @param int $user_id Usuario.
+	 * @return bool
+	 */
+	private static function usuario_gestiona( int $user_id ): bool {
+		if ( $user_id <= 0 ) {
+			return false;
+		}
+
+		foreach ( array( 'manage_options', 'edit_posts', 'edit_users', 'edit_pages', 'manage_categories' ) as $cap ) {
+			if ( user_can( $user_id, $cap ) ) {
+				return true;
+			}
+		}
+
+		$usuario = get_userdata( $user_id );
+		if ( $usuario instanceof \WP_User ) {
+			$roles = array_values( array_diff( (array) $usuario->roles, array( 'subscriber' ) ) );
+			if ( ! empty( $roles ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
 	 * Enlaza un usuario de WordPress con un miembro, en los dos sentidos.
 	 *
 	 * Va en los dos sentidos a propósito: si solo se guardara uno, media aplicación
@@ -107,7 +138,7 @@ class Process_Member {
 			$existing_user_id,
 			$existing_user_id > 0 && (bool) get_userdata( $existing_user_id ),
 			$email_user_id,
-			$email_user_id > 0 && user_can( $email_user_id, 'manage_options' ),
+			self::usuario_gestiona( $email_user_id ),
 			$email_user_id > 0 ? (int) get_user_meta( $email_user_id, '_convoca_member_id', true ) : 0
 		);
 
