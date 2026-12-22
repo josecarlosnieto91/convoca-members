@@ -104,110 +104,123 @@ class Cron_Manager {
 	 * - Day 14: Final warning (pago_pendiente_ultimo)
 	 */
 	private function process_pending_payments(): void {
-		// Limit to 50 members per cron run to avoid timeout.
-		$args = array(
-			'post_type'      => 'miembro',
-			'meta_query'     => array(
-				array(
-					'key'   => '_convoca_estado_miembro',
-					'value' => 'pendiente_pago',
-				),
-			),
-			'posts_per_page' => 50,
-			'fields'         => 'ids',
-			'orderby'        => 'date',
-			'order'          => 'ASC',
-		);
-
-		$ids = get_posts( $args );
-
-		if ( empty( $ids ) ) {
-			return;
-		}
-
 		$email_manager = new Email_Manager();
+		$enviados      = 0;
+		$pagina        = 1;
 
-		foreach ( $ids as $post_id ) {
-			// Use the timestamp when the member moved to pending payment state.
-			$pending_date = get_post_meta( $post_id, '_convoca_fecha_pendiente_pago', true );
+		do {
+			// Lotes de 50, pero recorriendo páginas: si los primeros 50 ya tienen el aviso
+			// final (o no les toca), los socios nuevos de más atrás deben entrar igualmente.
+			$args = array(
+				'post_type'      => 'miembro',
+				'meta_query'     => array(
+					array(
+						'key'   => '_convoca_estado_miembro',
+						'value' => 'pendiente_pago',
+					),
+				),
+				'posts_per_page' => 50,
+				'paged'          => $pagina,
+				'fields'         => 'ids',
+				'orderby'        => 'date',
+				'order'          => 'ASC',
+			);
 
-			// Fallback to post_modified if meta is missing.
-			if ( empty( $pending_date ) ) {
-				$post = get_post( $post_id );
-				if ( $post ) {
-					$pending_date = $post->post_modified;
-					update_post_meta( $post_id, '_convoca_fecha_pendiente_pago', $pending_date );
-					\Convoca\Core\Logger::warning( "Member $post_id had no pending payment date, fallback set to post_modified", 'Members/Cron' );
-				} else {
-					continue;
-				}
+			$ids = get_posts( $args );
+
+			if ( empty( $ids ) ) {
+				break;
 			}
 
-			$base_ts = strtotime( $pending_date );
-			if ( ! $base_ts ) {
-				continue;
-			}
+			foreach ( $ids as $post_id ) {
+				// Use the timestamp when the member moved to pending payment state.
+				$pending_date = get_post_meta( $post_id, '_convoca_fecha_pendiente_pago', true );
 
-			$today     = time();
-			$days_diff = (int) floor( ( $today - $base_ts ) / DAY_IN_SECONDS );
-
-			// Per-member lock to prevent duplicate sends if cron overlaps.
-			$lock_key = 'convoca_reminder_' . $post_id;
-			if ( ! \Convoca\Core\Utils::acquire_lock( $lock_key, 600 ) ) {
-				continue;
-			}
-
-			try {
-				// Re-check state to avoid race condition: member may have paid while this cron runs.
-				$current_state = get_post_meta( $post_id, '_convoca_estado_miembro', true );
-				if ( $current_state !== 'pendiente_pago' ) {
-					continue;
-				}
-
-				// Determine which reminder to send (inside lock to prevent race with parallel cron).
-				$last_sent    = get_post_meta( $post_id, self::META_LAST_REMINDER, true );
-				$template     = null;
-				$reminder_key = null;
-
-				if ( $days_diff >= 14 && $last_sent !== 'ultimo' ) {
-					$template     = 'pago_pendiente_ultimo';
-					$reminder_key = 'ultimo';
-				} elseif ( $days_diff >= 7 && ! in_array( $last_sent, array( 'segundo', 'ultimo' ), true ) ) {
-					$template     = 'pago_pendiente_2';
-					$reminder_key = 'segundo';
-				} elseif ( $days_diff >= 3 && empty( $last_sent ) ) {
-					$template     = 'recordatorio_pago';
-					$reminder_key = 'primero';
-				}
-
-				if ( $template ) {
-					$pago_id = (int) get_post_meta( $post_id, '_convoca_pago_id', true );
-					$link    = '';
-					if ( $pago_id ) {
-						$link = $this->signed_payment_url( $pago_id );
-					}
-
-					$method = 'send_' . ( $template === 'recordatorio_pago' ? 'recordatorio_pago' : $template );
-					if ( method_exists( $email_manager, $method ) ) {
-						$email_manager->$method( $post_id, array( '{link_pago}' => $link ) );
+				// Fallback to post_modified if meta is missing.
+				if ( empty( $pending_date ) ) {
+					$post = get_post( $post_id );
+					if ( $post ) {
+						$pending_date = $post->post_modified;
+						update_post_meta( $post_id, '_convoca_fecha_pendiente_pago', $pending_date );
+						\Convoca\Core\Logger::warning( "Member $post_id had no pending payment date, fallback set to post_modified", 'Members/Cron' );
 					} else {
-						$this->send_template_email( $email_manager, $template, $post_id, array( '{link_pago}' => $link ) );
+						continue;
+					}
+				}
+
+				$base_ts = strtotime( $pending_date );
+				if ( ! $base_ts ) {
+					continue;
+				}
+
+				$today     = time();
+				$days_diff = (int) floor( ( $today - $base_ts ) / DAY_IN_SECONDS );
+
+				// Per-member lock to prevent duplicate sends if cron overlaps.
+				$lock_key = 'convoca_reminder_' . $post_id;
+				if ( ! \Convoca\Core\Utils::acquire_lock( $lock_key, 600 ) ) {
+					continue;
+				}
+
+				try {
+					// Re-check state to avoid race condition: member may have paid while this cron runs.
+					$current_state = get_post_meta( $post_id, '_convoca_estado_miembro', true );
+					if ( $current_state !== 'pendiente_pago' ) {
+						continue;
 					}
 
-					update_post_meta( $post_id, self::META_LAST_REMINDER, $reminder_key );
+					// Determine which reminder to send (inside lock to prevent race with parallel cron).
+					$last_sent    = get_post_meta( $post_id, self::META_LAST_REMINDER, true );
+					$template     = null;
+					$reminder_key = null;
 
-					\Convoca\Core\Logger::info(
-						"Recordatorio de pago escalonado ($reminder_key) enviado al miembro #$post_id (día $days_diff).",
-						'Members/Cron',
-						$post_id
-					);
+					if ( $days_diff >= 14 && $last_sent !== 'ultimo' ) {
+						$template     = 'pago_pendiente_ultimo';
+						$reminder_key = 'ultimo';
+					} elseif ( $days_diff >= 7 && ! in_array( $last_sent, array( 'segundo', 'ultimo' ), true ) ) {
+						$template     = 'pago_pendiente_2';
+						$reminder_key = 'segundo';
+					} elseif ( $days_diff >= 3 && empty( $last_sent ) ) {
+						$template     = 'recordatorio_pago';
+						$reminder_key = 'primero';
+					}
 
-					do_action( 'convoca_members_payment_reminder_sent', $post_id, $reminder_key, $days_diff );
+					if ( $template ) {
+						$pago_id = (int) get_post_meta( $post_id, '_convoca_pago_id', true );
+						$link    = '';
+						if ( $pago_id ) {
+							$link = $this->signed_payment_url( $pago_id );
+						}
+
+						$method = 'send_' . ( $template === 'recordatorio_pago' ? 'recordatorio_pago' : $template );
+						if ( method_exists( $email_manager, $method ) ) {
+							$email_manager->$method( $post_id, array( '{link_pago}' => $link ) );
+						} else {
+							$this->send_template_email( $email_manager, $template, $post_id, array( '{link_pago}' => $link ) );
+						}
+
+						update_post_meta( $post_id, self::META_LAST_REMINDER, $reminder_key );
+
+						\Convoca\Core\Logger::info(
+							"Recordatorio de pago escalonado ($reminder_key) enviado al miembro #$post_id (día $days_diff).",
+							'Members/Cron',
+							$post_id
+						);
+
+						do_action( 'convoca_members_payment_reminder_sent', $post_id, $reminder_key, $days_diff );
+
+						++$enviados;
+						if ( $enviados >= 50 ) {
+							break 2;
+						}
+					}
+				} finally {
+					\Convoca\Core\Utils::release_lock( $lock_key );
 				}
-			} finally {
-				\Convoca\Core\Utils::release_lock( $lock_key );
 			}
-		}
+
+			++$pagina;
+		} while ( count( $ids ) === 50 );
 	}
 
 	/* ── Escalated Renewal Reminders (30d, 15d, 7d) ────────── */
