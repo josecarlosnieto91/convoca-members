@@ -395,10 +395,18 @@ class Rest_API {
 	 * Sends no-cache headers so the browser never serves stale private data
 	 * (member status/renovation must always be fresh).
 	 */
-	public static function check_member_auth(): bool {
+	public static function check_member_auth(): bool|\WP_Error {
 		if ( function_exists( 'nocache_headers' ) ) {
 			nocache_headers();
 		}
+
+		// También en las rutas que solo piden sesión: un POST desde otro sitio (o un subdominio)
+		// lleva la cookie Lax y no debe poder cerrar sesión, pedir supresión o marcar avisos (H-188).
+		$origen = self::comprobar_origen();
+		if ( true !== $origen ) {
+			return $origen;
+		}
+
 		return Member_Auth::is_authenticated();
 	}
 
