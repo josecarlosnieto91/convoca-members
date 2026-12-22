@@ -106,7 +106,10 @@ class Datos_Socio {
 	public const CAMPOS_CIFRADOS = array(
 		'dni',
 		'shifts_dni',
+		'tutor_dni',
+		'tutor_nombre',
 		'voluntario_tutor_dni',
+		'voluntario_tutor_nombre',
 		'direccion',
 		'voluntario_direccion',
 		'shifts_direccion',
