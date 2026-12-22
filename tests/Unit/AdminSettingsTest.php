@@ -335,6 +335,50 @@ final class AdminSettingsTest extends TestCase {
 	}
 
 	/**
+	 * El guardado general pasa por `sanitize_settings`: enlaces del panel, checkbox ausente y textarea.
+	 */
+	public function test_guardar_general_sanea_enlaces_checkbox_y_preguntas(): void {
+		$GLOBALS['_wp_stores']['nonces_validos'] = array( 'bueno' );
+		$GLOBALS['_wp_stores']['options']['convoca_members_settings'] = array( 'copy_all_emails' => 1 );
+		$_POST = array(
+			'_convoca_settings_nonce'  => 'bueno',
+			'convoca_save_settings'    => 'general',
+			'convoca_members_settings' => array(
+				'panel_links_text'     => "Turnos | https://example.test/turnos\nPerfil | https://example.test/perfil",
+				'entrevista_preguntas' => "¿Por qué colaboras?\n¿Qué disponibilidad tienes?",
+			),
+		);
+
+		try {
+			$this->ajustes->handle_custom_save();
+			$this->fail( 'debía redirigir' );
+		} catch ( \RuntimeException $r ) {
+			$this->assertStringContainsString( 'updated=1', $r->getMessage() );
+		}
+
+		$guardado = $GLOBALS['_wp_stores']['options']['convoca_members_settings'];
+		$this->assertSame(
+			array(
+				array(
+					'label' => 'Turnos',
+					'url'   => 'https://example.test/turnos',
+				),
+				array(
+					'label' => 'Perfil',
+					'url'   => 'https://example.test/perfil',
+				),
+			),
+			$guardado['panel_links'] ?? null,
+			'los enlaces se guardan como lista que lee Mi Área'
+		);
+		$this->assertArrayNotHasKey( 'panel_links_text', $guardado, 'no se guarda el texto crudo' );
+		$this->assertSame( 0, $guardado['copy_all_emails'], 'desmarcar el checkbox lo apaga' );
+		$this->assertStringContainsString( "\n", (string) ( $guardado['entrevista_preguntas'] ?? '' ), 'las preguntas conservan sus líneas' );
+
+		unset( $GLOBALS['_wp_stores']['nonces_validos'] );
+	}
+
+	/**
 	 * La pestaña activa: sin `tab` es la general.
 	 */
 	public function test_la_pestana_activa(): void {

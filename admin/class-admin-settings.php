@@ -53,19 +53,17 @@ class Admin_Settings {
 		}
 
 		if ( isset( $_POST['convoca_save_settings'] ) && $_POST['convoca_save_settings'] === 'general' ) {
-			$raw      = wp_unslash( $_POST['convoca_members_settings'] ?? array() );
-			$settings = get_option( 'convoca_members_settings', array() );
-			foreach ( $raw as $key => $val ) {
-				$settings[ $key ] = sanitize_text_field( $val );
-			}
-			$settings['dni_modo'] = in_array( $settings['dni_modo'] ?? '', array( 'obligatorio', 'opcional', 'no' ), true )
-				? (string) $settings['dni_modo']
-				: 'obligatorio';
-			// Clamp grace period fields (also enforced by sanitize_settings).
-			$settings['grace_suspend_days']      = max( 0, min( 30, (int) ( $settings['grace_suspend_days'] ?? 1 ) ) );
-			$settings['grace_baja_days']         = max( 1, min( 90, (int) ( $settings['grace_baja_days'] ?? 30 ) ) );
-			$settings['auto_renew_max_attempts'] = max( 1, min( 10, (int) ( $settings['auto_renew_max_attempts'] ?? 3 ) ) );
-			$settings['auto_renew_retry_days']   = max( 1, min( 30, (int) ( $settings['auto_renew_retry_days'] ?? 5 ) ) );
+			$raw    = $_POST['convoca_members_settings'] ?? array();
+			$raw    = is_array( $raw ) ? $raw : array();
+			$previo = get_option( 'convoca_members_settings', array() );
+			$previo = is_array( $previo ) ? $previo : array();
+
+			// Un checkbox desmarcado no viaja en el POST: se trata como 0 en vez de conservar el 1 antiguo.
+			$merged                    = array_merge( $previo, $raw );
+			$merged['copy_all_emails'] = empty( $raw['copy_all_emails'] ) ? 0 : 1;
+
+			// Pasar por el mismo saneador que usa options.php: enlaces, textareas y rangos.
+			$settings = $this->sanitize_settings( $merged );
 			update_option( 'convoca_members_settings', $settings );
 
 			// Tema de los documentos (opción compartida del ecosistema, default light).
@@ -189,6 +187,7 @@ class Admin_Settings {
 		$input = wp_unslash( $input );
 		return array(
 			'admin_email'             => sanitize_email( $input['admin_email'] ?? '' ),
+			'admin_email_domains'     => sanitize_text_field( $input['admin_email_domains'] ?? '' ),
 			// Copia al administrador de todos los correos enviados a los interesados
 			// (la consume Convoca\Core\Email_Copy). Marcado por defecto.
 			'copy_all_emails'         => empty( $input['copy_all_emails'] ) ? 0 : 1,
