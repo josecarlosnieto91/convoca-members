@@ -737,6 +737,18 @@ class Admin_Import_CSV {
 			Estados::registrar_nota( $post_id, __( 'Importación CSV', 'convoca-members' ) );
 		}
 
+		// Una ficha activa necesita su cuenta de WordPress: si es nueva en activo o se quedó sin
+		// vínculo (importaciones anteriores), se crea/enlaza y se envían las credenciales.
+		$estado_actual = (string) get_post_meta( $post_id, '_convoca_estado_miembro', true );
+		if ( 'activo' === $estado_actual ) {
+			$usuario_vinculado = (int) get_post_meta( $post_id, '_convoca_user_id', true );
+			if ( 'activo' !== $estado_anterior || $usuario_vinculado <= 0 ) {
+				Process_Member::handle_approved( $post_id );
+			}
+		}
+
+		// Aviso canónico y legacy: el ecosistema y los oyentes antiguos se enteran igual.
+		\Convoca\Core\Utils::do_action( 'convoca_members_created', 'convoca_miembro_creado', $post_id, array( 'nombre' => $nombre ) );
 		do_action( 'convoca_member_created', $post_id, array( 'nombre' => $nombre ) );
 
 		return $post_id;
