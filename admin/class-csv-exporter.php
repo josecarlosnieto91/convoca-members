@@ -242,12 +242,12 @@ class CSV_Exporter {
 				'ID'                 => (string) $post->ID,
 				'Nombre'             => $esc( $post->post_title ),
 				'Email'              => $esc( $meta( 'email' ) ),
-				// El DNI y la dirección se guardan cifrados (Convoca\Core\Cifrado): en crudo el CSV
-				// salía con `enc:v1:` y no servía para trabajar fuera del panel (members#219).
-				'DNI'                => $esc( \Convoca\Core\Cifrado::descifrar( (string) $meta( 'dni' ) ) ),
+				// El DNI y la dirección se guardan cifrados (Convoca\Core\Cifrado): la exportación
+				// pasa por las mismas puertas auditadas que el PDF (members#219, H-192).
+				'DNI'                => $esc( Datos_Socio::dni( (int) $post->ID, 'export' ) ),
 				'Teléfono'           => $esc( $meta( 'telefono' ) ),
 				'WhatsApp'           => $esc( $meta( 'whatsapp' ) ),
-				'Dirección'          => $esc( \Convoca\Core\Cifrado::descifrar( (string) $meta( 'direccion' ) ) ),
+				'Dirección'          => $esc( Datos_Socio::leer_meta( (int) $post->ID, 'direccion' ) ),
 				'Municipio'          => $esc( $meta( 'municipio' ) ),
 				'Código Postal'      => $esc( $meta( 'c_postal' ) ),
 				'Provincia'          => $esc( $meta( 'provincia' ) ),
@@ -267,7 +267,7 @@ class CSV_Exporter {
 				'Código acceso'      => $esc( $meta( 'access_code' ) ),
 				'Voluntario'         => $meta( 'voluntario' ) === '1' ? 'Sí' : 'No',
 				'Horas voluntariado' => $esc( $meta( 'horas_voluntariado' ) ),
-				'Notas'              => $esc( $meta( 'notas' ) ),
+				'Notas'              => $esc( Datos_Socio::leer_meta( (int) $post->ID, 'notas' ) ),
 				'Intereses'          => $esc( $meta( 'intereses' ) ),
 				'Disponibilidad'     => $esc( $meta( 'disponibilidad' ) ),
 				'Tipo voluntariado'  => $esc( $meta( 'tipo_voluntariado' ) ),

@@ -1,8 +1,7 @@
 # Archivos de desarrollo que NO deben viajar al paquete de WordPress.org
-# Nota: vendor/ se excluye del repo dev; el empaquetado de release (workflow
-# release-plugin.yml, en convoca-health-check) regenera vendor --no-dev de
-# PRODUCCIÓN antes de aplicar este fichero y lo incluye en el ZIP (wp.org no
-# ejecuta composer).
+# Nota: vendor/ NO se excluye: wp.org no ejecuta composer y tanto el release
+# (que regenera vendor --no-dev antes de empaquetar) como deploy.yml
+# (composer install --no-dev) necesitan que vendor/autoload.php viaje dentro.
 .git/
 .gitignore
 .gitattributes
@@ -19,7 +18,6 @@ node_modules/
 dev-tools/
 stubs/
 tests/
-vendor/
 *.md
 *.xml
 *.dist

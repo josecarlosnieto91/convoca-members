@@ -205,6 +205,37 @@ class ExportadorCsvTest extends TestCase {
 	}
 
 	/**
+	 * La exportación pasa por la puerta auditorada del DNI y descifra las notas.
+	 */
+	public function test_la_exportacion_audita_el_dni_y_descifra_las_notas(): void {
+		$cifrado = dirname( __DIR__, 3 ) . '/convoca-core/includes/Cifrado.php';
+		if ( file_exists( $cifrado ) ) {
+			require_once $cifrado;
+		}
+		if ( ! class_exists( '\Convoca\Core\Cifrado' ) ) {
+			$this->markTestSkipped( 'sin la clase de cifrado del núcleo en este árbol' );
+		}
+
+		$GLOBALS['_wp_actions'] = array();
+
+		$fila = $this->fila(
+			array( 'DNI', 'Dirección', 'Notas' ),
+			array(
+				'dni'       => (string) \Convoca\Core\Cifrado::cifrar( '00000000T' ),
+				'direccion' => (string) \Convoca\Core\Cifrado::cifrar( 'Calle Falsa 123' ),
+				'notas'     => (string) \Convoca\Core\Cifrado::cifrar( 'Nota personal' ),
+			)
+		);
+
+		$this->assertSame( '00000000T', $fila[0] );
+		$this->assertSame( 'Calle Falsa 123', $fila[1] );
+		$this->assertSame( 'Nota personal', $fila[2], 'las notas cifradas no salen como ciphertext' );
+
+		$hooks = array_column( (array) $GLOBALS['_wp_actions'], 'hook' );
+		$this->assertContains( 'convoca_members_dni_descifrado', $hooks, 'la exportación deja auditoría del DNI' );
+	}
+
+	/**
 	 * El DNI y la dirección salen DESCIFRADOS (members#219).
 	 *
 	 * Se guardan con `Convoca\Core\Cifrado` y el exportador los tomaba en crudo: el CSV salía con

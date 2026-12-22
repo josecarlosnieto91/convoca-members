@@ -1,3 +1,21 @@
+## [2.16.61] — 2026-12-22
+
+### Corregido
+
+- **H-028** — El borrado GDPR no deja la ficha en baja ni limpia todos los datos personales
+- **H-029** — Un socio activo cualquiera puede autoaprobarse como voluntario desde el panel
+- **H-030** — La renovación automática sin token crea un pago y un correo nuevos cada día
+- **H-113** — El DNI del tutor de un menor se guarda en claro y no se borra
+- **H-114** — Los socios importados por CSV quedan activos pero sin cuenta de WordPress
+- **H-115** — Los recordatorios de pago se quedan atascados en los 50 primeros socios pendientes
+- **H-116** — Guardar Ajustes generales ignora sanitize_settings y rompe Enlaces del panel y el checkbox de copia
+- **H-117** — La página de Webhooks no se navega: el menú registra conv-webhooks y todos los enlaces usan convoca-webhooks
+- **H-118** — deploy.yml publica sin vendor: el plugin no podría cargar sus clases
+- **H-188** — La comprobación de origen no cubre todos los POST con check_member_auth
+- **H-190** — El alta anónima solo rechaza cuentas con manage_options, no otros roles de gestión
+- **H-191** — README/readme.txt y Ajustes contradicen al código (PRO, requisitos, versiones y texto corrupto)
+- **H-192** — La exportación CSV descifra DNI sin dejar auditoría y exporta las notas cifradas
+
 ## [2.16.60] — 2026-12-12
 
 ### Cambiado

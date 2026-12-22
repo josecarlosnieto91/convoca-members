@@ -109,4 +109,25 @@ final class OrigenDeLaPeticionTest extends TestCase {
 
 		$this->assertTrue( $this->comprobar() );
 	}
+
+	/**
+	 * La puerta de sesión también exige origen propio en los POST, no solo las de socio activo.
+	 */
+	public function test_check_member_auth_comprueba_el_origen_en_post(): void {
+		$GLOBALS['_wp_stores']['transients']['convoca_member_session_testigo'] = array(
+			'id'           => 55,
+			'wp_user_id'   => 7,
+			'last_renewal' => time(),
+		);
+		$_COOKIE['convoca_member_session'] = 'testigo';
+		$_SERVER['HTTP_ORIGIN']            = 'https://malo.example.test';
+
+		$error = Rest_API::check_member_auth();
+
+		$this->assertInstanceOf( \WP_Error::class, $error, 'un POST desde otro sitio no pasa' );
+		$this->assertSame( 'origen_ajeno', $error->get_error_code() );
+
+		$_SERVER['REQUEST_METHOD'] = 'GET';
+		$this->assertTrue( Rest_API::check_member_auth(), 'un GET no necesita origen' );
+	}
 }

@@ -55,7 +55,7 @@ class Admin_Status {
 	 * @return array<string, mixed>
 	 */
 	public static function check_php_version(): array {
-		return Diagnostico::php( '8.0' );
+		return Diagnostico::php( '8.2' );
 	}
 
 	/**

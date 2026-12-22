@@ -645,14 +645,41 @@ class GDPR_Tools {
 			'_convoca_telefono',
 			'_convoca_voluntario_direccion',
 			'_convoca_shifts_direccion',
+			'_convoca_shifts_dni',
+			'_convoca_shifts_municipio',
+			'_convoca_shifts_telefono',
+			'_convoca_voluntario_tutor_nombre',
+			'_convoca_voluntario_tutor_dni',
+			'_convoca_voluntario_canal_contacto',
+			'_convoca_voluntario_municipio',
 			'_convoca_access_code',
 			'_convoca_consent_ip',
+			'_convoca_email_pendiente',
+			'_convoca_iban',
 		);
 
 		$borrados = 0;
 		foreach ( $campos as $campo ) {
 			if ( '' !== (string) get_user_meta( $user_id, $campo, true ) ) {
 				update_user_meta( $user_id, $campo, '[Eliminado]' );
+				++$borrados;
+			}
+		}
+
+		// Índices, tokens y vínculos se borran; no se anonimizan porque no son datos de negocio.
+		foreach ( array(
+			'_convoca_member_id',
+			'_convoca_dni_idx',
+			'_convoca_email_token',
+			'_convoca_email_token_exp',
+			'_convoca_telefono_token',
+			'_convoca_telefono_token_exp',
+			'_convoca_checkin_token',
+			'_convoca_password',
+			'_convoca_nonce',
+		) as $campo ) {
+			if ( '' !== (string) get_user_meta( $user_id, $campo, true ) ) {
+				delete_user_meta( $user_id, $campo );
 				++$borrados;
 			}
 		}
@@ -712,15 +739,62 @@ class GDPR_Tools {
 				'_convoca_apellidos',
 				'_convoca_email',
 				'_convoca_telefono',
+				'_convoca_whatsapp',
 				'_convoca_dni',
 				'_convoca_direccion',
+				'_convoca_municipio',
+				'_convoca_c_postal',
+				'_convoca_provincia',
 				'_convoca_fecha_nacimiento',
+				'_convoca_cumpleanos',
 				'_convoca_access_code',
 				'_convoca_consent_ip',
+				'_convoca_consent_text',
+				'_convoca_tutor_nombre',
+				'_convoca_tutor_dni',
+				'_convoca_voluntario_direccion',
+				'_convoca_shifts_direccion',
+				'_convoca_factura_direccion',
+				'_convoca_voluntario_tutor_nombre',
+				'_convoca_voluntario_tutor_dni',
+				'_convoca_voluntario_experiencia',
+				'_convoca_voluntario_motivacion',
+				'_convoca_voluntario_intereses',
+				'_convoca_voluntario_disponibilidad',
+				'_convoca_notas',
+				'_convoca_observaciones',
+				'_convoca_incidencias',
+				'_convoca_nota_admin',
 			);
 
 			foreach ( $pii_fields as $field ) {
 				update_post_meta( $member_id, $field, '[Eliminado]' );
+			}
+
+			// Índices, tokens, historiales y respuestas se borran por completo.
+			foreach ( array(
+				'_convoca_dni_idx',
+				'_convoca_email_token',
+				'_convoca_email_token_exp',
+				'_convoca_email_pendiente',
+				'_convoca_telefono_token',
+				'_convoca_telefono_token_exp',
+				'_convoca_telefono_verificado',
+				'_convoca_checkin_token',
+				'_convoca_password',
+				'_convoca_nonce',
+				'_convoca_ultimo_contacto',
+				'_convoca_ultimo_contacto_email',
+				'_convoca_ultimo_contacto_whatsapp',
+				'_convoca_voluntariado_respuestas',
+				'_convoca_voluntariado_entrevista',
+				'_convoca_voluntariado_historial',
+				'_convoca_voluntariado_baja_solicitada',
+				'_convoca_voluntariado_desvinculacion',
+				'_convoca_consent_timestamp',
+				'_convoca_consent_version',
+			) as $field ) {
+				delete_post_meta( $member_id, $field );
 			}
 
 			// Update member title.
@@ -731,7 +805,12 @@ class GDPR_Tools {
 				)
 			);
 
-			// Mark as erased.
+			// Baja real en la máquina de estados (es el meta que leen Member_Auth y el resto del plugin).
+			\Convoca\Members\Estados::change( $member_id, 'baja', 'Supresión de datos GDPR', false );
+			update_post_meta( $member_id, '_convoca_estado_miembro', 'baja' );
+			// El historial que acaba de escribir el cambio de estado tampoco guarda nada: se borra.
+			delete_post_meta( $member_id, '_convoca_historial' );
+			// Compatibilidad con consumidores antiguos que aún leen el meta legacy.
 			update_post_meta( $member_id, '_convoca_estado', 'baja' );
 			update_post_meta( $member_id, '_convoca_gdpr_erased', current_time( 'mysql' ) );
 
@@ -762,6 +841,9 @@ class GDPR_Tools {
 					$messages[] = "Usuario de WordPress #{$usuario_id}: {$borrados_usuario} datos personales borrados y roles retirados.";
 				}
 			}
+
+			// La ficha no puede seguir apuntando a la cuenta (ni al contrario).
+			delete_post_meta( $member_id, '_convoca_user_id' );
 
 			// ── Anonymize payments (retain for fiscal compliance) ──
 			$pagos = get_posts(

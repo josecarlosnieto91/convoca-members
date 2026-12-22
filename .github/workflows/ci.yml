@@ -170,7 +170,8 @@ jobs:
           mkdir -p build-dir
           command -v rsync >/dev/null 2>&1 || (apt-get update -qq && apt-get install -y -qq rsync)
           rsync -a --exclude-from=.distignore ./ build-dir/convoca-members/
-          cp -r vendor build-dir/convoca-members/
+          mkdir -p build-dir/convoca-members/vendor
+          cp -a vendor/. build-dir/convoca-members/vendor/
           find build-dir/convoca-members -name '.htaccess' -delete
           # Quitar 'Requires Plugins' SOLO en el build-dir: la action de PCP
           # ejecuta 'wp plugin install <dep>' contra wp.org, y convoca-core aún

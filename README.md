@@ -5,7 +5,7 @@ Gestión de socios, voluntariado y membresías para la Asociación Convoca.
 ## Requirements
 
 - WordPress 6.4+
-- PHP 8.1+
+- PHP 8.2+
 - convoca-core plugin active
 
 ## Main Features
@@ -19,7 +19,7 @@ Gestión de socios, voluntariado y membresías para la Asociación Convoca.
 - Área de socio (Mi Área) con edición de perfil (dirección, teléfono, email, cumpleaños)
 - Renovación de membresía manual (botón en el panel + shortcode `[convoca_renovar]`)
 - Verificación de email y teléfono por enlace enviado al email
-- Proveedor de email pejemploable (wp_mail / Mailgun)
+- Proveedor de email configurable (wp_mail / Mailgun)
 - Email automation con dedup
 - Cron con per-member lock
 - GDPR tools
@@ -32,12 +32,12 @@ Gestión de socios, voluntariado y membresías para la Asociación Convoca.
 
 ## Dependencies
 
-convoca-core, WordPress 6.4+, PHP 8.1+, Dompdf (optional)
+convoca-core, WordPress 6.4+, PHP 8.2+, Dompdf (optional)
 
 
 ## Version
 
-2.16.60
+2.16.61
 
 ### 2.6.2
 - docs: add MANUAL_USUARIO.md with 15-section admin guide

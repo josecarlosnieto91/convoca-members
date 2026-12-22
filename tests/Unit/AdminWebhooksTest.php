@@ -319,6 +319,54 @@ final class AdminWebhooksTest extends TestCase {
 	}
 
 	/**
+	 * El slug registrado en el menú es el mismo que usan enlaces y redirecciones.
+	 */
+	public function test_el_slug_del_menu_coincide_con_redirecciones_y_enlaces(): void {
+		$GLOBALS['_wp_stores']['options']['convoca_license'] = array(
+			'key'      => 'licencia-de-prueba',
+			'status'   => 'active',
+			'type'     => 'unlimited',
+			'features' => array(),
+			'expires'  => '',
+		);
+		$this->pantalla->add_menu();
+		$submenus = (array) ( $GLOBALS['_wp_stores']['submenu_pages'] ?? array() );
+		$slug     = (string) ( end( $submenus )['menu_slug'] ?? '' );
+		$this->assertNotSame( '', $slug, 'el menú se registra con licencia PRO' );
+
+		$_POST = array(
+			'convoca_webhook_action' => 'create',
+			'_wpnonce'               => 'bueno',
+			'webhook_url'            => 'https://destino.example.test/hook',
+			'webhook_label'          => 'Prueba',
+			'webhook_events'         => array( 'member.created' ),
+		);
+		try {
+			$this->ejecutar();
+			$this->fail( 'debía redirigir' );
+		} catch ( \RuntimeException $r ) {
+			$this->assertStringContainsString( 'page=' . $slug, $r->getMessage(), 'la redirección usa el slug registrado' );
+		}
+
+		$GLOBALS['_wp_stores']['options']['convoca_webhooks'] = array(
+			array(
+				'id'     => 'abc',
+				'url'    => 'https://destino.example.test/hook',
+				'secret' => 'x',
+				'events' => array(),
+				'label'  => 'Uno',
+				'active' => true,
+			),
+		);
+		ob_start();
+		$this->pantalla->render_page();
+		$html = (string) ob_get_clean();
+
+		$this->assertStringContainsString( 'page=' . $slug, $html, 'los enlaces de la pantalla usan el slug registrado' );
+		$this->assertStringNotContainsString( 'page=convoca-webhooks', $html, 'no queda el slug huérfano' );
+	}
+
+	/**
 	 * Una acción que no existe no toca nada.
 	 */
 	public function test_accion_desconocida(): void {

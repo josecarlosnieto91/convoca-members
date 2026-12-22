@@ -39,6 +39,28 @@ class Payment_Handler {
 
 		return 'https://pago.example.test/' . $pago_id . '?k=' . $token;
 	}
+
+	/**
+	 * Token guardado del socio (vacío = no hay token).
+	 *
+	 * @param int $member_id Ficha.
+	 * @return string
+	 */
+	public static function get_member_token( int $member_id ): string {
+		return (string) ( $GLOBALS['_gw_tokens'][ $member_id ] ?? '' );
+	}
+
+	/**
+	 * Crea un pago desde la pasarela de mentira.
+	 *
+	 * @param array<string, mixed> $args Argumentos.
+	 * @return array{pago_id:int}
+	 */
+	public static function create_payment( array $args ): array {
+		$GLOBALS['_gw_creados'][] = $args;
+
+		return array( 'pago_id' => 900 + count( $GLOBALS['_gw_creados'] ) );
+	}
 }
 
 /**

@@ -304,7 +304,8 @@ final class ProcessMemberAltaTest extends TestCase {
 
 		$id = (int) $resultado['id'];
 		$this->assertSame( '1', (string) get_post_meta( $id, '_convoca_menor_edad', true ), 'queda marcado como menor' );
-		$this->assertSame( 'Tutora Legal', (string) get_post_meta( $id, '_convoca_tutor_nombre', true ) );
+		$this->assertStringStartsWith( 'enc:v1:', (string) get_post_meta( $id, '_convoca_tutor_nombre', true ), 'el nombre del tutor va cifrado' );
+		$this->assertSame( 'Tutora Legal', \Convoca\Members\Datos_Socio::leer_meta( $id, 'tutor_nombre' ), 'y se lee descifrado' );
 		$this->assertSame( '1', (string) get_post_meta( $id, '_convoca_tutor_autorizacion', true ) );
 	}
 

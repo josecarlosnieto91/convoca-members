@@ -98,6 +98,7 @@ class CircuitoVoluntariadoTest extends TestCase {
 	/** Con el cuestionario contestado —o marcada como hecha— la persona **es** voluntaria. */
 	public function test_la_entrevista_hecha_hace_voluntaria_a_la_persona(): void {
 		$this->ficha();
+		Circuito_Voluntariado::citar_entrevista( self::ID, '2026-11-05', '18:30' );
 		$this->assertFalse( Roles_Miembro::es_voluntario( self::ID ) );
 
 		$this->assertTrue( Circuito_Voluntariado::resolver_entrevista( self::ID, array( '¿Por qué quieres colaborar?' => 'Porque vivo al lado.' ) ) );
@@ -115,6 +116,7 @@ class CircuitoVoluntariadoTest extends TestCase {
 	/** Con monitor, además: las dos condiciones juntas. */
 	public function test_la_entrevista_puede_conceder_voluntariado_y_monitorado(): void {
 		$this->ficha();
+		Circuito_Voluntariado::citar_entrevista( self::ID, '2026-11-05', '18:30' );
 
 		Circuito_Voluntariado::resolver_entrevista( self::ID, array(), true );
 

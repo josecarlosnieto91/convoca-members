@@ -69,6 +69,13 @@ class TopVoluntariosTest extends TestCase {
 			define( 'ABSPATH', '/tmp/wp/' );
 		}
 		require_once dirname( __DIR__, 2 ) . '/includes/Voluntariado_Gamification.php';
+		$GLOBALS['_wp_stores']['options']['convoca_license'] = array(
+			'key'      => 'licencia-de-prueba',
+			'status'   => 'active',
+			'type'     => 'unlimited',
+			'features' => array(),
+			'expires'  => '',
+		);
 
 		$html = \Convoca\Members\Voluntariado_Gamification::shortcode_top();
 		$this->assertStringContainsString( 'Entra en tu cuenta', $html );
