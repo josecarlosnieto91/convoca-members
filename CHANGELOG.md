@@ -157,7 +157,7 @@
 ### Corregido
 
 - **Los enlaces de confirmación de correo y teléfono llevan al área del socio** (members#213). Iban
-  fijos a `/mi-cuenta/`, que no existe en todos los sitios (en Biodevas el área es `/mi-area/`): el
+  fijos a `/mi-cuenta/`, que no existe en todos los sitios (en un sitio el área es `/mi-area/`): el
   socio verificaba y aterrizaba en un 404 aunque el dato quedaba guardado. La URL se resuelve ahora
   por la página del área (slug `mi-area`, o la que lleve el shortcode `[convoca_mi_area]`) y el sitio
   puede fijarla con el filtro `convoca_members_area_url`. Se aplica a éxitos y a errores.
