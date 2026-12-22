@@ -482,6 +482,30 @@ class Cron_Manager {
 			}
 
 			// ── 2) Sin token: crear pago con tokenize (el pago capturará el token).
+			$ciclo          = (string) get_post_meta( $member_id, '_convoca_fecha_renovacion', true );
+			$ciclo          = '' !== $ciclo ? $ciclo : $today;
+			$last_auto      = (string) get_post_meta( $member_id, '_convoca_last_auto_renewal', true );
+			$pago_pendiente = CPT_Miembro::pago_pendiente( $member_id );
+
+			// Si ya hay un pago pendiente de este ciclo, se reutiliza: el cron diario no puede
+			// acumular un pago y un correo nuevos cada día mientras el socio no paga.
+			if ( $pago_pendiente > 0 ) {
+				update_post_meta( $member_id, '_convoca_pago_id', $pago_pendiente );
+				\Convoca\Core\Logger::info(
+					"Renovación automática: se reutiliza el pago pendiente #{$pago_pendiente} del miembro #{$member_id} (ciclo {$ciclo}).",
+					'Members/Cron',
+					$member_id
+				);
+				\Convoca\Core\Utils::release_lock( $lock_key );
+				continue;
+			}
+
+			// El aviso de este ciclo ya salió: no se repite ni el pago ni el correo el mismo día.
+			if ( $today === $last_auto || $ciclo === $last_auto ) {
+				\Convoca\Core\Utils::release_lock( $lock_key );
+				continue;
+			}
+
 			\Convoca\Core\Logger::warning(
 				"Renovación automática: Miembro #$member_id no tiene token guardado. Se solicitará tokenización en el nuevo pago.",
 				'Members/Cron',
