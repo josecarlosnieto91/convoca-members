@@ -185,9 +185,22 @@ class Voluntariado_Gamification {
 	}
 
 	/**
+	 * ¿Hay licencia PRO de gamificación?
+	 *
+	 * @return bool
+	 */
+	private static function licenciado(): bool {
+		return class_exists( '\\Convoca\\Core\\License_Manager' )
+			&& \Convoca\Core\License_Manager::has_pro( 'gamification' );
+	}
+
+	/**
 	 * Initialize hooks.
 	 */
 	public static function init(): void {
+		if ( ! self::licenciado() ) {
+			return;
+		}
 		add_action( 'rest_api_init', array( __CLASS__, 'register_routes' ) );
 		add_shortcode( 'convoca_top_voluntarios', array( __CLASS__, 'shortcode_top' ) );
 	}
@@ -270,6 +283,9 @@ class Voluntariado_Gamification {
 	 * @param array<string, mixed> $atts
 	 */
 	public static function shortcode_top( $atts = array() ): string {
+		if ( ! self::licenciado() ) {
+			return '';
+		}
 		$atts = shortcode_atts(
 			array(
 				'limite'  => 10,
@@ -513,6 +529,9 @@ class Voluntariado_Gamification {
 	 * Register REST route: GET /convoca-members/v1/me/gamification
 	 */
 	public static function register_routes(): void {
+		if ( ! self::licenciado() ) {
+			return;
+		}
 		register_rest_route(
 			Rest_API::NAMESPACE,
 			'/me/gamification',
@@ -531,6 +550,10 @@ class Voluntariado_Gamification {
 	 * @return \WP_REST_Response
 	 */
 	public static function get_gamification_data( \WP_REST_Request $request ): \WP_REST_Response {
+		if ( ! self::licenciado() ) {
+			return new \WP_REST_Response( array( 'error' => __( 'La gamificación requiere una licencia PRO.', 'convoca-members' ) ), 403 );
+		}
+
 		$member_id = Member_Auth::get_current_member_id();
 
 		if ( ! $member_id ) {

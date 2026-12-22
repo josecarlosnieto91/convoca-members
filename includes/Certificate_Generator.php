@@ -28,9 +28,27 @@ class Certificate_Generator {
 	}
 
 	/**
+	 * ¿Hay licencia PRO que cubra el certificado de voluntariado?
+	 *
+	 * @return bool
+	 */
+	private static function licenciado(): bool {
+		if ( ! class_exists( '\\Convoca\\Core\\License_Manager' ) ) {
+			return false;
+		}
+
+		return \Convoca\Core\License_Manager::has_pro( 'pdf_memories' )
+			|| \Convoca\Core\License_Manager::has_pro( 'members' )
+			|| \Convoca\Core\License_Manager::has_pro( 'certificates' );
+	}
+
+	/**
 	 * Registra el hook de regeneración de validez al aprobarse horas nuevas.
 	 */
 	public static function init(): void {
+		if ( ! self::licenciado() ) {
+			return;
+		}
 		add_action( 'admin_notices', array( self::class, 'show_pdf_error_notice' ) );
 		add_action( 'convoca_members_hora_aprobada', array( self::class, 'refresh_validity_on_new_hours' ), 10, 2 );
 	}
@@ -82,6 +100,10 @@ class Certificate_Generator {
 	 * @return array<string, mixed>
 	 */
 	public static function generate( int $miembro_id, string $theme = '' ): array|\WP_Error {
+		if ( ! self::licenciado() ) {
+			return new \WP_Error( 'pro_required', __( 'El certificado de voluntariado requiere una licencia PRO.', 'convoca-members' ) );
+		}
+
 		$miembro = get_post( $miembro_id );
 		if ( ! $miembro || $miembro->post_type !== 'miembro' ) {
 			return new \WP_Error( 'invalid_member', __( 'Miembro no encontrado', 'convoca-members' ) );
@@ -407,6 +429,14 @@ class Certificate_Generator {
 	}
 
 	public static function serve_pdf( int $miembro_id, string $theme = '' ): void {
+		if ( ! self::licenciado() ) {
+			wp_die(
+				esc_html__( 'El certificado de voluntariado es una funcionalidad PRO: activa tu licencia para descargarlo.', 'convoca-members' ),
+				'',
+				array( 'response' => 403 )
+			);
+		}
+
 		// La misma regla que la pantalla: sin las horas completadas no hay certificado. Antes se servía
 		// igualmente, así que el aviso de «aún no has completado las horas» se podía saltar pidiendo el
 		// PDF a mano.
