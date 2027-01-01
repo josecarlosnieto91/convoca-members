@@ -119,3 +119,12 @@ if (!function_exists('settings_fields')) {
         echo '<input type="hidden" name="option_page" value="' . esc_attr($grupo) . '">';
     }
 }
+// esc_textarea() lo pinta el editor de ficha y las pestañas de Ajustes (Planes, Plantillas de Email,
+// Campos Voluntariado). El bootstrap de core lo añadió en su rama del banco, pero members prueba
+// contra `convoca-core` main: sin el doble propio, la suite de members se cae en CI con
+// «Call to undefined function Convoca\Members\esc_textarea()» (members#230).
+if (!function_exists('esc_textarea')) {
+    function esc_textarea($texto) {
+        return htmlspecialchars((string) $texto, ENT_QUOTES, 'UTF-8');
+    }
+}
