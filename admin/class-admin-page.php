@@ -271,18 +271,30 @@ class Admin_Page extends \Convoca\Core\Admin\Pantalla_Admin {
 		// `pending` salía en la tabla y no sumaba en ningún marcador (Total 0 con una fila).
 		$estados_sql = implode( ', ', array_fill( 0, count( Admin_List::ESTADOS_LISTADOS ), '%s' ) );
 
-		$counts = array();
-		foreach ( Estados::STATES as $state ) {
-			$counts[ $state ] = (int) $wpdb->get_var(
-				$wpdb->prepare(
-					// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- placeholders generados, no datos.
-					"SELECT COUNT(*) FROM {$wpdb->postmeta} pm
+		// Una consulta agrupada por el valor guardado y la categoría se decide en PHP con
+		// `Estados::categoria()`: el estado legado `pendiente` cuenta en Pendientes y no queda en 0
+		// (members#232).
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- placeholders generados, no datos.
+		$filas = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT pm.meta_value AS estado, COUNT(*) AS total FROM {$wpdb->postmeta} pm
 				 JOIN {$wpdb->posts} p ON p.ID = pm.post_id
-				 WHERE pm.meta_key = '_convoca_estado_miembro' AND pm.meta_value = %s
-				   AND p.post_type = 'miembro' AND p.post_status IN ( {$estados_sql} )",
-					array_merge( array( $state ), Admin_List::ESTADOS_LISTADOS )
-				)
-			);
+				 WHERE pm.meta_key = '_convoca_estado_miembro'
+				   AND p.post_type = 'miembro' AND p.post_status IN ( {$estados_sql} )
+				 GROUP BY pm.meta_value",
+				Admin_List::ESTADOS_LISTADOS
+			)
+		);
+
+		$por_categoria = array(
+			'activo'    => 0,
+			'pendiente' => 0,
+			'baja'      => 0,
+			'otro'      => 0,
+		);
+		foreach ( (array) $filas as $fila ) {
+			$categoria                    = Estados::categoria( (string) ( $fila->estado ?? '' ) );
+			$por_categoria[ $categoria ] += (int) ( $fila->total ?? 0 );
 		}
 
 		// Members without any estado meta are treated as "pendiente_documentacion".
@@ -299,27 +311,20 @@ class Admin_Page extends \Convoca\Core\Admin\Pantalla_Admin {
 				Admin_List::ESTADOS_LISTADOS
 			)
 		);
-		$counts['pendiente_documentacion'] += $sin_estado;
+		$por_categoria['pendiente'] += $sin_estado;
 
-		// Total = all published members.
-		$total = (int) $wpdb->get_var(
-			$wpdb->prepare(
-				// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- placeholders generados, no datos.
-				"SELECT COUNT(*) FROM {$wpdb->posts}
-				 WHERE post_type = 'miembro' AND post_status IN ( {$estados_sql} )",
-				Admin_List::ESTADOS_LISTADOS
-			)
-		);
+		// Total = todas las fichas listadas (lo mismo que suma la tabla).
+		$total = array_sum( $por_categoria );
 		?>
 		<div class="conv-stats-bar">
 			<div class="conv-stat"><span class="conv-stat-num">
-					<?php echo (int) $counts['activo']; ?>
+					<?php echo (int) $por_categoria['activo']; ?>
 				</span> <?php esc_html_e( 'Activos', 'convoca-members' ); ?></div>
 			<div class="conv-stat"><span class="conv-stat-num">
-					<?php echo (int) $counts['pendiente_pago'] + (int) $counts['pendiente_documentacion']; ?>
+					<?php echo (int) $por_categoria['pendiente']; ?>
 				</span> <?php esc_html_e( 'Pendientes', 'convoca-members' ); ?></div>
 			<div class="conv-stat"><span class="conv-stat-num">
-					<?php echo (int) $counts['baja']; ?>
+					<?php echo (int) $por_categoria['baja']; ?>
 				</span> <?php esc_html_e( 'Bajas', 'convoca-members' ); ?></div>
 			<div class="conv-stat"><span class="conv-stat-num">
 					<?php echo (int) $total; ?>

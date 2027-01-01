@@ -182,8 +182,9 @@ class DashboardPanelTest extends TestCase {
 			'SHOW TABLES'                            => 'otra_tabla',
 			'BETWEEN'                                => '5',
 			'COALESCE(SUM'                           => '18.5',
-			"meta_value = 'pendiente_documentacion'" => '6',
-			"meta_value = 'pendiente_pago'"          => '3',
+			// members#232: contar_por_estado consulta el estado válido y sus alias legados con IN (…).
+			"meta_value IN ( 'pendiente_documentacion', 'pendiente' )" => '6',
+			"meta_value IN ( 'pendiente_pago' )"                       => '3',
 			"meta_value = 'activo'"                  => '24',
 			'post_date >= '                          => '2',
 		);

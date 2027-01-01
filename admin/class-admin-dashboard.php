@@ -149,14 +149,25 @@ class Admin_Dashboard {
 	private static function contar_por_estado( string $estado ): int {
 		global $wpdb;
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- contador de panel, se refresca al abrirlo.
+		// El valor legado (`pendiente`) también es `pendiente_documentacion` (members#232): si no se
+		// suma aquí, el aviso del Escritorio y la barra del listado se contradicen con la tabla.
+		$valores = array( $estado );
+		foreach ( \Convoca\Members\Estados::ESTADOS_LEGADOS as $legado => $valido ) {
+			if ( $valido === $estado ) {
+				$valores[] = $legado;
+			}
+		}
+		$marcadores = implode( ', ', array_fill( 0, count( $valores ), '%s' ) );
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- marcadores generados, no datos.
 		return (int) $wpdb->get_var(
 			$wpdb->prepare(
+				// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- marcadores generados, no datos.
 				"SELECT COUNT(*) FROM {$wpdb->posts} p
                  JOIN {$wpdb->postmeta} pm ON p.ID = pm.post_id
                  WHERE p.post_type = 'miembro' AND p.post_status = 'publish'
-                 AND pm.meta_key = '_convoca_estado_miembro' AND pm.meta_value = %s",
-				$estado
+                 AND pm.meta_key = '_convoca_estado_miembro' AND pm.meta_value IN ( {$marcadores} )",
+				$valores
 			)
 		);
 	}
