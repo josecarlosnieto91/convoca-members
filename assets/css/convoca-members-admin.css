@@ -350,3 +350,17 @@ body.conv-modal-open {
 	background: #6f5200;
 	border-color: #6f5200;
 }
+
+/* Listado de socios a 1440 (members#240): las cabeceras no parten palabras a la mitad, el
+   consentimiento va en una linea y el correo ya se trunca con su title. */
+.conv-members-page .wp-list-table thead th {
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: normal;
+	hyphens: none;
+}
+
+.conv-members-page .wp-list-table td.column-consentimiento {
+	white-space: nowrap;
+	font-size: 12px;
+}

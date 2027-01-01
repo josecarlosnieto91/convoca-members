@@ -277,7 +277,8 @@ final class AdminListTest extends TestCase {
 		$con = $this->ficha( 30, array( '_convoca_email' => 'ada@example.test', '_convoca_telefono' => '600000000' ) );
 		$sin = $this->ficha( 31 );
 
-		$this->assertSame( '<a href="mailto:ada@example.test">ada@example.test</a>', $this->listado->column_email( $con ) );
+		// El correo truncado por CSS conserva el valor completo en `title` (members#240).
+		$this->assertSame( '<a href="mailto:ada@example.test" title="ada@example.test">ada@example.test</a>', $this->listado->column_email( $con ) );
 		$this->assertSame( '<a href="tel:600000000">600000000</a>', $this->listado->column_telefono( $con ) );
 		$this->assertSame( '—', $this->listado->column_email( $sin ) );
 		$this->assertSame( '—', $this->listado->column_telefono( $sin ) );

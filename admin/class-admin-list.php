@@ -597,7 +597,7 @@ class Admin_List extends \WP_List_Table {
 		if ( ! $email ) {
 			return '—';
 		}
-		return '<a href="mailto:' . esc_attr( $email ) . '">' . esc_html( $email ) . '</a>';
+		return '<a href="mailto:' . esc_attr( $email ) . '" title="' . esc_attr( $email ) . '">' . esc_html( $email ) . '</a>';
 	}
 
 	public function column_telefono( mixed $item ): string {
@@ -728,7 +728,8 @@ class Admin_List extends \WP_List_Table {
 
 		$texto = esc_html( $consentimiento['fecha'] );
 		if ( '' !== $consentimiento['version'] ) {
-			$texto .= '<br><small>' . esc_html( sprintf( /* translators: %s: version of the accepted text. */ __( 'texto v%s', 'convoca-members' ), $consentimiento['version'] ) ) . '</small>';
+			// En una línea (members#240): antes fecha, versión y enlace se apilaban en tres renglones.
+			$texto .= ' · <small>' . esc_html( sprintf( /* translators: %s: version of the accepted text. */ __( 'texto v%s', 'convoca-members' ), $consentimiento['version'] ) ) . '</small>';
 		}
 
 		return $texto . $this->enlace_consentimiento( (int) $item->ID );
@@ -799,7 +800,7 @@ class Admin_List extends \WP_List_Table {
 		$registrado = GDPR_Tools::etiqueta_consentimiento( $miembro )['registrado'];
 
 		return sprintf(
-			'<br><a href="%s">%s</a>',
+			' · <a href="%s">%s</a>',
 			esc_url(
 				wp_nonce_url(
 					admin_url( 'admin-post.php?action=convoca_registrar_consentimiento&miembro=' . $miembro ),
