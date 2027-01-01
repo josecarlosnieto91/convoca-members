@@ -297,9 +297,26 @@ jobs:
           raiz = ET.parse('build/junit-integracion.xml').getroot()
           casos = list(raiz.iter('testcase'))
           saltados = [c for c in casos if c.find('skipped') is not None]
-          print(f"casos: {len(casos)} · ejecutados: {len(casos)-len(saltados)} · saltados: {len(saltados)}")
+          ejecutados = len(casos) - len(saltados)
+          print(f"casos: {len(casos)} · ejecutados: {ejecutados} · saltados: {len(saltados)}")
           if len(saltados) == len(casos):
               raise SystemExit("::error::todos los casos se han saltado: la suite no probó nada")
+          # members#226: los casos que de verdad necesitan WordPress (activación, CPT, REST,
+          # desinstalación) tienen que estar y haberse ejecutado. Antes bastaba con que la suite no
+          # estuviera vacía y los 4 casos de constantes daban el visto bueno sin tocar WordPress.
+          dependientes = [
+              c for c in casos
+              if 'InstalacionYDesinstalacionIntegrationTest' in (c.get('class') or c.get('classname') or '')
+          ]
+          if len(dependientes) < 5:
+              raise SystemExit(
+                  "::error::faltan los casos de integración que exigen WordPress "
+                  f"(encontrados {len(dependientes)}, se esperan al menos 5)"
+              )
+          if any(c.find('skipped') is not None for c in dependientes):
+              raise SystemExit("::error::hay casos de WordPress declarados saltados con el entorno montado")
+          if ejecutados < 5 + 4:
+              raise SystemExit(f"::error::se esperaban al menos 9 casos ejecutados y hay {ejecutados}")
           PY
   higiene:
     name: Higiene de datos

@@ -13,7 +13,11 @@ if ( ! defined( 'CONVOCA_ENCRYPTION_KEY' ) ) {
  * los autoloaders de Core y Members para que las clases reales funcionen
  * sobre los mocks.
  */
-define('ABSPATH', dirname(__DIR__) . '/');
+// La de integración puede haberla definido ya (apuntando al WordPress de pruebas): sólo se define si falta.
+// Sin la guarda, PHP 8.5 emitía «Constant ABSPATH already defined» (members#226).
+if ( ! defined( 'ABSPATH' ) ) {
+	define( 'ABSPATH', dirname( __DIR__ ) . '/' );
+}
 
 // 0. Sin doble de Convoca\Core\Utils: el bootstrap del nucleo simula los bloqueos, asi
 //    que la clase real funciona y no hay que mantener un doble que se queda atras.
