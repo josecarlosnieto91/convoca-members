@@ -81,12 +81,32 @@
     );
 
     /* ── Real‑time blur validation on critical fields ── */
+    /* El banner de error se va cuando ya no queda ningún campo marcado (members#236). */
+    function ocultarBannerSiLimpio() {
+      if (!alert) return;
+      if (!form.querySelector('.has-error, [aria-invalid="true"]')) conv.hideAlert(alert);
+    }
+
     const criticalSelectors = '#conv-dni, #conv-email, #conv-telefono, #conv-nombre, #conv-fechanac';
     conv.$$(criticalSelectors, form).forEach(function (input) {
       input.addEventListener('blur', function () {
         const field = input.closest('.convoca-field');
         if (!field) return;
-        const ok = conv.validateField(field);
+        let ok = conv.validateField(field);
+        if ('conv-telefono' === input.id && input.value.trim()) {
+          // El placeholder sugiere «600 000 000». El validador de core no normaliza espacios, así
+          // que marcaba en rojo un teléfono válido que el propio paso aceptaba (members#236).
+          if (telefonoValido(input.value)) {
+            conv.clearFieldError(field);
+            field.classList.remove('has-error');
+            input.removeAttribute('aria-invalid');
+            ok = true;
+          } else {
+            conv.showFieldError(field, 'Escribe un teléfono de 9 cifras; puedes usar +34, guiones o espacios.');
+            input.setAttribute('aria-invalid', 'true');
+            ok = false;
+          }
+        }
         // La fecha de nacimiento no puede ser futura: `validateField` solo mira que exista.
         if (ok && 'conv-fechanac' === input.id && input.value) {
           const fecha = new Date(input.value + 'T00:00:00');
@@ -94,10 +114,12 @@
         }
         vincularAviso(input, field);
         if (!field.classList.contains('has-error')) input.removeAttribute('aria-invalid');
+        ocultarBannerSiLimpio();
       });
       input.addEventListener('input', function () {
         const field = input.closest('.convoca-field');
         if (field) conv.clearFieldError(field);
+        ocultarBannerSiLimpio();
       });
     });
 
