@@ -103,22 +103,42 @@ if ( is_dir( $convoca_dir ) ) {
 }
 
 // Delete taxonomy terms.
-$terms = get_terms(
-	array(
-		'taxonomy'   => 'tipo_miembro',
-		'hide_empty' => false,
-		'fields'     => 'ids',
+// `get_terms` sobre una taxonomía que ya no está registrada devuelve `WP_Error invalid_taxonomy`
+// (WordPress desactiva el plugin antes de cargar este fichero), así que este bloque era código
+// muerto y los términos de `tipo_miembro` sobrevivían a la desinstalación (members#243). Se borran
+// por `$wpdb`: la relación y la fila de `term_taxonomy`, y el término de `terms`/`termmeta` solo si
+// ninguna otra taxonomía lo usa.
+global $wpdb;
+
+// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- limpieza de la taxonomía propia al desinstalar.
+$convoca_terminos = $wpdb->get_results(
+	$wpdb->prepare(
+		"SELECT term_taxonomy_id, term_id FROM {$wpdb->term_taxonomy} WHERE taxonomy = %s",
+		'tipo_miembro'
 	)
 );
 
-if ( ! is_wp_error( $terms ) ) {
-	foreach ( $terms as $term_id ) {
-		wp_delete_term( $term_id, 'tipo_miembro' );
+foreach ( (array) $convoca_terminos as $convoca_termino ) {
+	$convoca_tt_id   = (int) $convoca_termino->term_taxonomy_id;
+	$convoca_term_id = (int) $convoca_termino->term_id;
+
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- limpieza de la taxonomía propia al desinstalar.
+	$wpdb->delete( $wpdb->term_relationships, array( 'term_taxonomy_id' => $convoca_tt_id ), array( '%d' ) );
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- limpieza de la taxonomía propia al desinstalar.
+	$wpdb->delete( $wpdb->term_taxonomy, array( 'term_taxonomy_id' => $convoca_tt_id ), array( '%d' ) );
+
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- limpieza de la taxonomía propia al desinstalar.
+	$convoca_usos = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->term_taxonomy} WHERE term_id = %d", $convoca_term_id ) );
+
+	if ( 0 === $convoca_usos ) {
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- limpieza de la taxonomía propia al desinstalar.
+		$wpdb->delete( $wpdb->termmeta, array( 'term_id' => $convoca_term_id ), array( '%d' ) );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- limpieza de la taxonomía propia al desinstalar.
+		$wpdb->delete( $wpdb->terms, array( 'term_id' => $convoca_term_id ), array( '%d' ) );
 	}
 }
 
 // Drop custom tables.
-global $wpdb;
 $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}convoca_member_sequence" );
 // Copia previa en claro de las migraciones de cifrado (IBAN/DNI): también es tabla del plugin
 // y no puede sobrevivir a la desinstalación (members#225).

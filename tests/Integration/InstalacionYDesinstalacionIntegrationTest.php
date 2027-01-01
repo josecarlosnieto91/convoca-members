@@ -154,4 +154,51 @@ final class InstalacionYDesinstalacionIntegrationTest extends TestCase {
 			update_option( 'convoca_uninstall_keep_data', $convoca_keep_previo );
 		}
 	}
+
+	/**
+	 * Los términos de `tipo_miembro` tampoco sobreviven a la desinstalación (members#243).
+	 *
+	 * Se crean 2 términos con la taxonomía registrada, se desinstala y se exige 0 filas en
+	 * `wp_term_taxonomy` para `tipo_miembro` (y ningún término huérfano en `wp_terms`).
+	 */
+	public function test_la_desinstalacion_borra_los_terminos_de_tipo_miembro(): void {
+		$this->exigir_wordpress();
+		global $wpdb;
+
+		$this->assertTrue( taxonomy_exists( 'tipo_miembro' ), 'la taxonomia tipo_miembro tiene que estar registrada antes de sembrar' );
+
+		$term_ids = array();
+		foreach ( array( 'Sonda socio', 'Sonda voluntario' ) as $nombre ) {
+			$creado = wp_insert_term( $nombre, 'tipo_miembro' );
+			$this->assertIsArray( $creado, "no se pudo crear el termino {$nombre}" );
+			$term_ids[] = (int) $creado['term_id'];
+		}
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$antes = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->term_taxonomy} WHERE taxonomy = %s", 'tipo_miembro' ) );
+		$this->assertSame( 2, $antes, 'los dos terminos de sonda tienen que estar en term_taxonomy' );
+
+		if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
+			define( 'WP_UNINSTALL_PLUGIN', 'convoca-members/convoca-members.php' );
+		}
+		$convoca_keep_previo = get_option( 'convoca_uninstall_keep_data', false );
+		delete_option( 'convoca_uninstall_keep_data' );
+
+		// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- es exactamente lo que hace WordPress al desinstalar.
+		require dirname( __DIR__, 2 ) . '/uninstall.php';
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$despues = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->term_taxonomy} WHERE taxonomy = %s", 'tipo_miembro' ) );
+		$this->assertSame( 0, $despues, 'quedan filas de tipo_miembro en wp_term_taxonomy tras desinstalar' );
+
+		foreach ( $term_ids as $term_id ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			$queda = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->terms} WHERE term_id = %d", $term_id ) );
+			$this->assertSame( 0, $queda, "el termino {$term_id} sigue en wp_terms" );
+		}
+
+		if ( false !== $convoca_keep_previo ) {
+			update_option( 'convoca_uninstall_keep_data', $convoca_keep_previo );
+		}
+	}
 }
