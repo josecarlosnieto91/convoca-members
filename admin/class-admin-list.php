@@ -617,7 +617,7 @@ class Admin_List extends \WP_List_Table {
 		$wa_url = CPT_Miembro::whatsapp_link( $item->ID, self::WA_MSG );
 		if ( $wa_url ) {
 			return '<a href="' . esc_url( $wa_url ) . '" target="_blank" rel="noopener" '
-				. 'style="color:#25D366;font-weight:600" title="Abrir chat en WhatsApp">📱 Enviar</a>';
+				. 'style="color:#0a6b32;font-weight:600" title="Abrir chat en WhatsApp">📱 Enviar</a>';
 		}
 
 		return $has_wa === 'si' ? '✅' : '—';

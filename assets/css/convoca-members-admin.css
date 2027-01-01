@@ -330,3 +330,23 @@ body.conv-modal-open {
 .convoca-tabla-scroll td:last-child input[type="date"] {
 	max-width: 150px;
 }
+
+/* Contraste AA (members#233): los pares de convoca-core que se veían en pantallas de Miembros
+   (insignia pendiente y botón secundario) se sustituyen por variantes locales legibles. */
+.conv-members-page .convoca-badge--pending {
+	color: #7a3e00;
+	background: #ffe8cc;
+}
+
+.convoca-btn.convoca-btn-secondary {
+	color: #ffffff;
+	background: #8a6500;
+	border-color: #8a6500;
+}
+
+.convoca-btn.convoca-btn-secondary:hover,
+.convoca-btn.convoca-btn-secondary:focus {
+	color: #ffffff;
+	background: #6f5200;
+	border-color: #6f5200;
+}

@@ -894,7 +894,7 @@ class Admin_Settings {
 				<h2 style="margin:0; font-size: 1.2em;">
 					<span class="bad-emoji"><?php echo esc_html( $plan['emoji'] ?? '📄' ); ?></span>
 					<?php echo esc_html( $plan['label'] ); ?>
-					<code style="opacity: 0.5;">(<?php echo esc_html( $key ); ?>)</code>
+					<code style="color: #50575e;">(<?php echo esc_html( $key ); ?>)</code>
 				</h2>
 				<div>
 					<label>
@@ -1181,7 +1181,7 @@ class Admin_Settings {
 			<div class="postbox-header" style="padding: 10px; display: flex; justify-content: space-between; align-items: center;">
 				<h3 style="margin:0;">
 					<?php echo esc_html( $field['label'] ?? 'Nuevo Campo' ); ?>
-					<code style="opacity: 0.5;">(<?php echo esc_html( $name ); ?>)</code>
+					<code style="color: #50575e;">(<?php echo esc_html( $name ); ?>)</code>
 				</h3>
 				<button type="button" class="button-link-delete" style="color: #b32d2e;"
 					onclick="if(confirm('<?php echo esc_js( __( '¿Eliminar este campo al guardar?', 'convoca-members' ) ); ?>')) { this.closest('.conv-field-card').remove(); }">
@@ -1282,7 +1282,7 @@ class Admin_Settings {
 						<div class="postbox">
 							<div class="postbox-header" style="padding: 12px 15px; display: flex; align-items: center; gap: 10px;">
 								<h2 style="margin:0;"><?php echo esc_html( $track['label'] ); ?></h2>
-								<code style="opacity:0.5;">(<?php echo esc_html( $track_key ); ?>)</code>
+								<code style="color: #50575e;">(<?php echo esc_html( $track_key ); ?>)</code>
 							</div>
 							<div class="inside" style="padding: 10px 15px;">
 								<p>

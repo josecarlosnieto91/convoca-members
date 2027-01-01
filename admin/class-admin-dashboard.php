@@ -431,7 +431,7 @@ class Admin_Dashboard {
         }
         .conv-dash-stat__icon { display: block; font-size: 20px; margin-bottom: 4px; }
         .conv-dash-stat__value { display: block; font-size: 22px; font-weight: 700; color: #2c5e3e; }
-        .conv-dash-stat__label { display: block; font-size: 11px; color: #6c757d; margin-top: 2px; }
+        .conv-dash-stat__label { display: block; font-size: 11px; color: #50575e; margin-top: 2px; }
 
         .conv-dash-alerts { margin-bottom: 15px; }
         .conv-dash-alerts h4 { margin: 0 0 8px; font-size: 14px; }
@@ -448,6 +448,8 @@ class Admin_Dashboard {
         .conv-dash-alerts li a { margin-left: auto; font-size: 12px; text-decoration: none; }
         .conv-alert--warning { background: #fff3cd; border: 1px solid #ffc107; }
         .conv-alert--error { background: #f8d7da; border: 1px solid #f5c6cb; }
+        /* El enlace del aviso heredaba el azul de marca sobre rosa (4,2:1, members#233). */
+        .conv-alert--error a { color: #1e40af; }
         .conv-alert--info { background: #d1ecf1; border: 1px solid #bee5eb; }
 
         .conv-dash-ok {
@@ -464,7 +466,7 @@ class Admin_Dashboard {
         .conv-dash-table { width: 100%; border-collapse: collapse; font-size: 12px; }
         .conv-dash-table tr { border-bottom: 1px solid #f0f0f0; }
         .conv-dash-table td { padding: 5px 0; }
-        .conv-dash-time { color: #6c757d; white-space: nowrap; width: 80px; }
+        .conv-dash-time { color: #50575e; white-space: nowrap; width: 80px; }
 
         .conv-dash-links { padding-top: 10px; border-top: 1px solid #e9ecef; }
         .conv-dash-links .button { font-size: 12px; }
