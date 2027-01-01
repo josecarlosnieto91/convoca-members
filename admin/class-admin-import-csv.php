@@ -58,6 +58,23 @@ class Admin_Import_CSV {
 			<h1><?php esc_html_e( 'Importar Socios desde CSV', 'convoca-members' ); ?></h1>
 
 			<?php
+			// Aviso de rechazo de la vista previa (members#235): extensión que no es CSV/XLSX,
+			// cabeceras no reconocibles o fichero sin filas. Antes volvía en silencio.
+			$csv_error = isset( $_GET['csv_error'] ) ? sanitize_key( wp_unslash( $_GET['csv_error'] ) ) : '';
+			if ( '' !== $csv_error ) :
+				$csv_mensajes = array(
+					'extension' => __( 'El archivo no es un CSV ni un XLSX válido: sube un .csv o un .xlsx.', 'convoca-members' ),
+					'cabeceras' => __( 'No se reconocen las cabeceras del CSV. La primera fila debe traer al menos una columna de socio: nombre, apellidos, email, dni, plan, teléfono, dirección o municipio.', 'convoca-members' ),
+					'vacio'     => __( 'El archivo no tiene filas de datos que importar.', 'convoca-members' ),
+					'lectura'   => __( 'No se ha podido leer el archivo.', 'convoca-members' ),
+				);
+				?>
+				<div class="convoca-alert convoca-alert--danger" style="display:block;margin-bottom:20px;" role="alert">
+					<p><?php echo esc_html( $csv_mensajes[ $csv_error ] ?? __( 'El archivo no se ha podido previsualizar.', 'convoca-members' ) ); ?></p>
+				</div>
+			<?php endif; ?>
+
+			<?php
 			if ( isset( $_GET['import_result'] ) ) :
 				// El color del cartel depende del resultado: verde es «todo bien», y con filas fallidas no lo era.
 				$estado_import = sanitize_key( wp_unslash( $_GET['import_status'] ?? 'ok' ) );
@@ -233,10 +250,19 @@ class Admin_Import_CSV {
 			wp_die( esc_html__( 'No se ha subido ningún archivo.', 'convoca-members' ) );
 		}
 
+		$volver = admin_url( 'admin.php?page=conv-import-csv' );
+
+		// Solo CSV o XLSX (members#235): el `accept` del input no valida nada en servidor y cualquier
+		// fichero llegaba a `fgetcsv` y se copiaba al directorio de importación.
+		$ext = strtolower( pathinfo( (string) ( $_FILES['csv_file']['name'] ?? '' ), PATHINFO_EXTENSION ) );
+		if ( ! in_array( $ext, array( 'csv', 'xlsx' ), true ) ) {
+			wp_safe_redirect( add_query_arg( 'csv_error', 'extension', $volver ) );
+			exit;
+		}
+
 		$filename = $_FILES['csv_file']['tmp_name'];
 
 		// Convert .xlsx to CSV if needed (no external deps, first sheet only).
-		$ext = strtolower( pathinfo( $_FILES['csv_file']['name'] ?? '', PATHINFO_EXTENSION ) );
 		if ( 'xlsx' === $ext ) {
 			try {
 				$csv_data = \Convoca\Members\Admin\Xlsx_Reader::to_csv( $filename );
@@ -251,14 +277,30 @@ class Admin_Import_CSV {
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- CSV parsing requires direct file access.
 		$handle = fopen( $filename, 'r' );
 		if ( ! $handle ) {
-			wp_die( esc_html__( 'No se pudo leer el archivo.', 'convoca-members' ) );
+			wp_safe_redirect( add_query_arg( 'csv_error', 'lectura', $volver ) );
+			exit;
 		}
 
 		$headers = fgetcsv( $handle, 0, ',', '"', '' );
 		if ( ! $headers ) {
 			fclose( $handle ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
-			wp_die( esc_html__( 'CSV vacío o sin cabeceras.', 'convoca-members' ) ); }
+			wp_safe_redirect( add_query_arg( 'csv_error', 'vacio', $volver ) );
+			exit;
+		}
 		$headers = array_map( static fn( $valor ): string => trim( (string) $valor ), $headers );
+
+		// Al menos una cabecera tiene que ser de socio: un texto con comas no es un censo.
+		$normalizar = static function ( string $cabecera ): string {
+			$texto = strtolower( strtr( $cabecera, array( 'á' => 'a', 'é' => 'e', 'í' => 'i', 'ó' => 'o', 'ú' => 'u', 'ü' => 'u', 'ñ' => 'n' ) ) );
+			return trim( (string) preg_replace( '/[^a-z0-9]+/', '_', $texto ), '_' );
+		};
+		$conocidas  = array( 'nombre', 'nombres', 'apellidos', 'email', 'e_mail', 'correo', 'dni', 'nie', 'plan', 'telefono', 'direccion', 'municipio' );
+		$presentes  = array_map( $normalizar, $headers );
+		if ( ! array_intersect( $presentes, $conocidas ) ) {
+			fclose( $handle ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
+			wp_safe_redirect( add_query_arg( 'csv_error', 'cabeceras', $volver ) );
+			exit;
+		}
 
 		$rows  = array();
 		$total = 0;
@@ -271,6 +313,12 @@ class Admin_Import_CSV {
 			++$total;
 		}
 		fclose( $handle ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
+
+		// Sin filas de datos no hay nada que previsualizar (members#235).
+		if ( $total < 1 ) {
+			wp_safe_redirect( add_query_arg( 'csv_error', 'vacio', $volver ) );
+			exit;
+		}
 
 		// El censo se guarda en el directorio privado, con nombre de ficha aleatoria (members#48).
 		$token   = bin2hex( random_bytes( 16 ) );
