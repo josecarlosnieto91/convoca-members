@@ -209,8 +209,8 @@ class Admin_Page extends \Convoca\Core\Admin\Pantalla_Admin {
 			<h1 class="wp-heading-inline">
 				<?php
 				if ( $is_voluntarios ) :
-					echo esc_html( get_bloginfo( 'name' ) ) . ' — '; esc_html_e( 'Voluntarios', 'convoca-members' ); else :
-						esc_html_e( 'Miembros Convoca', 'convoca-members' ); endif;
+					esc_html_e( 'Voluntarios', 'convoca-members' ); else :
+					esc_html_e( 'Miembros Convoca', 'convoca-members' ); endif;
 					?>
 			</h1>
 			<a href="<?php echo esc_url( admin_url( 'post-new.php?post_type=miembro' . ( $is_voluntarios ? '&es_voluntario=1' : '' ) ) ); ?>" class="page-title-action">

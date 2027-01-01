@@ -114,8 +114,10 @@ class Admin_Proyectos extends \WP_List_Table {
 			array( $this, 'render_page' )
 		);
 
+		// El alta no es un submenú: es una acción del listado de Proyectos (botón «Añadir nuevo»),
+		// como en Voluntarios (members#221). La página sigue existiendo, oculta, para su URL directa.
 		$this->registrar_subpagina(
-			'conv-members',
+			null,
 			__( 'Añadir proyecto', 'convoca-members' ),
 			__( 'Añadir proyecto', 'convoca-members' ),
 			'gestionar_miembros',

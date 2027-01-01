@@ -20,6 +20,7 @@
 - **#238** — Dos puertas de acceso: con la sesión de WordPress abierta, /mi-area/ sigue pidiendo credenciales y /mi-perfil/ manda a wp-login.php
 - **#239** — Jerarquía de encabezados en admin y Mi área: botones dentro del h1, saltos h1→h3 y dos h1
 - **#240** — El listado de socios aprieta 13 columnas a 1440: «Consentimi ento», correos en tres líneas y acciones apiladas
+- **#241** — Coherencia: h1 de Voluntarios con el nombre del sitio, logo de cliente en Ajustes y «Añadir horas»/«Añadir proyecto» en el submenú
 
 ## [2.16.61] — 2026-12-22
 

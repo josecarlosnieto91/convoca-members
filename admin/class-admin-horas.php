@@ -75,8 +75,10 @@ class Admin_Horas extends \WP_List_Table {
 			array( $this, 'render_page' )
 		);
 
+		// El alta no es un submenú: es una acción del listado de Horas (botón «Añadir nuevo»), como
+		// en Voluntarios (members#221). La página sigue existiendo, oculta, para su URL directa.
 		$this->registrar_subpagina(
-			'conv-members',
+			null,
 			__( 'Añadir horas de voluntariado', 'convoca-members' ),
 			__( 'Añadir horas', 'convoca-members' ),
 			'gestionar_miembros',
