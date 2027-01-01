@@ -259,21 +259,7 @@ class Admin_Voluntariado {
 				count( $gente )
 			);
 
-			echo '<div class="convoca-tabla-scroll">';
-			echo '<table class="wp-list-table widefat fixed striped">';
-			echo '<thead><tr><th>' . esc_html__( 'Nombre', 'convoca-members' ) . '</th><th>' . esc_html__( 'Email', 'convoca-members' ) . '</th><th>' . esc_html__( 'Pendiente', 'convoca-members' ) . '</th><th>' . esc_html__( 'Acciones', 'convoca-members' ) . '</th></tr></thead><tbody>';
-
-			foreach ( $gente as $persona ) {
-				echo '<tr>';
-				echo '<td><strong>' . esc_html( $persona['nombre'] ) . '</strong>' . ( $persona['monitor'] ? ' <span class="convoca-badge">' . esc_html__( 'monitor', 'convoca-members' ) . '</span>' : '' ) . '</td>';
-				echo '<td>' . esc_html( $persona['email'] ) . '</td>';
-				echo '<td>' . ( $persona['pendiente'] ? '⚠ ' . esc_html( implode( ' · ', \Convoca\Members\Circuito_Voluntariado::faltantes( $persona['ficha'] ) ) ) : '—' ) . '</td>';
-				echo '<td>' . self::acciones_de( $persona, $causas ) . '</td>';
-				echo '</tr>';
-			}
-
-			echo '</tbody></table>';
-			echo '</div>';
+			self::tabla_del_paso( $gente, $causas );
 		}
 
 		if ( ! empty( $vacios ) ) {
@@ -288,6 +274,31 @@ class Admin_Voluntariado {
 				)
 			);
 		}
+	}
+
+	/**
+	 * La tabla con las personas de un paso del circuito (separada para que render_circuito no pase del
+	 * umbral de tamaño del ratchet de calidad).
+	 *
+	 * @param array<int,array<string,mixed>> $gente  Personas del paso.
+	 * @param array<string,string>           $causas Causas de desvinculación.
+	 */
+	private static function tabla_del_paso( array $gente, array $causas ): void {
+		echo '<div class="convoca-tabla-scroll">';
+		echo '<table class="wp-list-table widefat fixed striped">';
+		echo '<thead><tr><th>' . esc_html__( 'Nombre', 'convoca-members' ) . '</th><th>' . esc_html__( 'Email', 'convoca-members' ) . '</th><th>' . esc_html__( 'Pendiente', 'convoca-members' ) . '</th><th>' . esc_html__( 'Acciones', 'convoca-members' ) . '</th></tr></thead><tbody>';
+
+		foreach ( $gente as $persona ) {
+			echo '<tr>';
+			echo '<td><strong>' . esc_html( $persona['nombre'] ) . '</strong>' . ( $persona['monitor'] ? ' <span class="convoca-badge">' . esc_html__( 'monitor', 'convoca-members' ) . '</span>' : '' ) . '</td>';
+			echo '<td>' . esc_html( $persona['email'] ) . '</td>';
+			echo '<td>' . ( $persona['pendiente'] ? '⚠ ' . esc_html( implode( ' · ', \Convoca\Members\Circuito_Voluntariado::faltantes( $persona['ficha'] ) ) ) : '—' ) . '</td>';
+			echo '<td>' . self::acciones_de( $persona, $causas ) . '</td>';
+			echo '</tr>';
+		}
+
+		echo '</tbody></table>';
+		echo '</div>';
 	}
 
 	/**

@@ -172,29 +172,15 @@ class Estados {
 		$old     = self::normalizar( (string) $old_raw );
 
 		if ( $old === $nuevo ) {
-			// Mismo estado, pero guardado con un valor legado: se deja el censo limpio al pasar por aquí.
-			if ( (string) $old_raw !== $old && '' !== (string) $old_raw ) {
-				update_post_meta( $post_id, '_convoca_estado_miembro', $old );
-			}
+			self::limpiar_legado( $post_id, $old, (string) $old_raw );
 			$release();
 			return true; // No-op if already in that state and state was set.
 		}
 
-		// Validate transition if not first state.
-		if ( ! empty( $old ) ) {
-			$allowed = self::TRANSITIONS[ $old ] ?? array();
-			if ( ! in_array( $nuevo, $allowed, true ) ) {
-				$release();
-				return new \WP_Error(
-					'invalid_transition',
-					sprintf(
-						/* translators: %1$s: current state, %2$s: target state */
-						__( 'Transición no permitida: %1$s → %2$s', 'convoca-members' ),
-						self::labels()[ $old ] ?? $old,
-						self::labels()[ $nuevo ] ?? $nuevo
-					)
-				);
-			}
+		$error = self::error_de_transicion( $old, $nuevo );
+		if ( null !== $error ) {
+			$release();
+			return $error;
 		}
 
 		$old_log = ! empty( $old ) ? $old : 'NUEVO';
@@ -226,6 +212,44 @@ class Estados {
 		}
 
 		return true;
+	}
+
+	/**
+	 * Mismo estado, pero guardado con un valor legado: se deja el censo limpio al pasar por aquí.
+	 *
+	 * @param int    $post_id  Miembro post ID.
+	 * @param string $old      Estado normalizado.
+	 * @param string $old_raw  Valor tal cual estaba guardado.
+	 */
+	private static function limpiar_legado( int $post_id, string $old, string $old_raw ): void {
+		if ( $old_raw !== $old && '' !== $old_raw ) {
+			update_post_meta( $post_id, '_convoca_estado_miembro', $old );
+		}
+	}
+
+	/**
+	 * Error de transición no permitida, o null si la transición se permite (o es el primer estado).
+	 *
+	 * @param string $old   Estado actual normalizado.
+	 * @param string $nuevo Estado destino.
+	 */
+	private static function error_de_transicion( string $old, string $nuevo ): ?\WP_Error {
+		if ( empty( $old ) ) {
+			return null;
+		}
+		$allowed = self::TRANSITIONS[ $old ] ?? array();
+		if ( in_array( $nuevo, $allowed, true ) ) {
+			return null;
+		}
+		return new \WP_Error(
+			'invalid_transition',
+			sprintf(
+				/* translators: %1$s: current state, %2$s: target state */
+				__( 'Transición no permitida: %1$s → %2$s', 'convoca-members' ),
+				self::labels()[ $old ] ?? $old,
+				self::labels()[ $nuevo ] ?? $nuevo
+			)
+		);
 	}
 
 	private static function log( int $post_id, string $old, string $nuevo, string $note ): void {
