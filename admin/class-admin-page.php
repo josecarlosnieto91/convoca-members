@@ -337,9 +337,13 @@ class Admin_Page extends \Convoca\Core\Admin\Pantalla_Admin {
 			return;
 		}
 
-		$meta    = fn( string $key ) => get_post_meta( $post_id, '_convoca_' . $key, true );
-		$estado  = $meta( 'estado_miembro' ) ?: 'pendiente_documentacion';
-		$history = Estados::get_history( $post_id );
+		$meta = fn( string $key ) => get_post_meta( $post_id, '_convoca_' . $key, true );
+		// Normaliza valores legados (`pendiente` → `pendiente_documentacion`, members#228): sin esto el
+		// desplegable «Cambiar estado» salía vacío y el cambio respondía «Estado no válido.».
+		$estado             = Estados::normalizar( (string) ( $meta( 'estado_miembro' ) ?: 'pendiente_documentacion' ) );
+		$estado_desconocido = ! in_array( $estado, Estados::STATES, true );
+		$transiciones       = Estados::TRANSITIONS[ $estado ] ?? Estados::TRANSITIONS['pendiente_documentacion'];
+		$history            = Estados::get_history( $post_id );
 		// El mismo origen que el listado: si no, la ficha y la lista se contradicen (members#28).
 		$tipo_miembro = \Convoca\Members\Roles_Miembro::etiqueta_tipo_miembro( (int) $post_id );
 		?>
@@ -444,10 +448,21 @@ class Admin_Page extends \Convoca\Core\Admin\Pantalla_Admin {
 
 				<div class="conv-detail-card">
 					<h3><?php esc_html_e( 'Cambiar estado', 'convoca-members' ); ?></h3>
+					<?php if ( $estado_desconocido ) : ?>
+						<p class="description">
+							<?php
+							printf(
+								/* translators: %s: valor guardado del estado. */
+								esc_html__( 'El estado guardado («%s») no es un estado de la máquina actual. Se ofrecen las transiciones del estado pendiente de documentación; al guardar el cambio quedará regularizado.', 'convoca-members' ),
+								esc_html( $estado )
+							);
+							?>
+						</p>
+					<?php endif; ?>
 					<form id="conv-state-form">
 						<input type="hidden" name="post_id" value="<?php echo (int) $post_id; ?>">
 						<select name="nuevo_estado">
-							<?php foreach ( Estados::TRANSITIONS[ $estado ] ?? array() as $target ) : ?>
+							<?php foreach ( $transiciones as $target ) : ?>
 								<option value="<?php echo esc_attr( $target ); ?>">
 									<?php echo esc_html( Estados::labels()[ $target ] ); ?>
 								</option>

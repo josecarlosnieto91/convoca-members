@@ -66,7 +66,39 @@ class Members_Upgrade_Manager extends Upgrade_Manager {
 			'2.8.47' => array( $this, 'upgrade_to_2_8_47' ),
 			'2.8.81' => array( $this, 'upgrade_to_2_8_81' ),
 			'2.16.41' => array( $this, 'upgrade_to_2_16_41' ),
+			'2.16.62' => array( $this, 'upgrade_to_2_16_62' ),
 		);
+	}
+
+	/**
+	 * Paso 2.16.62: regularizar valores legados del censo.
+	 *
+	 * Había fichas con `_convoca_estado_miembro = 'pendiente'` (fuera de `Estados::STATES`), que dejaban
+	 * vacío el desplegable «Cambiar estado» (members#228). Se normalizan a `pendiente_documentacion`.
+	 * Idempotente: cuando no quedan, el UPDATE no toca ninguna fila.
+	 *
+	 * @return bool
+	 */
+	protected function upgrade_to_2_16_62(): bool {
+		global $wpdb;
+
+		$estados = 0;
+		foreach ( \Convoca\Members\Estados::ESTADOS_LEGADOS as $legado => $valido ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- migracion puntual.
+			$estados += (int) $wpdb->query(
+				$wpdb->prepare(
+					"UPDATE {$wpdb->postmeta} SET meta_value = %s WHERE meta_key = '_convoca_estado_miembro' AND meta_value = %s",
+					$valido,
+					$legado
+				)
+			);
+		}
+
+		if ( $estados > 0 ) {
+			\Convoca\Core\Logger::info( "Migración 2.16.62: {$estados} fichas con estado legado regularizadas.", 'Members/Upgrade' );
+		}
+
+		return true;
 	}
 
 	/**

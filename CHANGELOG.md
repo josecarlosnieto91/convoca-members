@@ -1,3 +1,14 @@
+## [2.16.62] — 2026-01-01
+
+### Corregido
+
+- **#223** — Desinstalar deja huérfanos los CPT proyecto, registro_hora y convoca_documento y la carpeta uploads/convoca-documentos
+- **#224** — uninstall.php no borra convoca_email_templates_locale ni convoca_email_templates_version
+- **#225** — La tabla convoca_cifrado_previo sobrevive a la desinstalación
+- **#226** — La suite de integración no prueba WordPress y ABSPATH se define dos veces
+- **#227** — La matriz de PHPUnit en CI no cubre PHP 8.4/8.5
+- **#228** — 14 fichas con estado legacy «pendiente»: «Cambiar estado» sale vacío
+
 ## [2.16.61] — 2026-12-22
 
 ### Corregido

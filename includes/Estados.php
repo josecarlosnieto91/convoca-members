@@ -40,6 +40,51 @@ class Estados {
 		'baja',
 	);
 
+	/**
+	 * Valores guardados en instalaciones antiguas que se leen como un estado válido.
+	 *
+	 * El censo de producción trae fichas con `pendiente` a secas, que no está en la máquina de estados:
+	 * el desplegable «Cambiar estado» salía vacío y el cambio respondía «Estado no válido.» (members#228).
+	 * Se normaliza al leer (ficha, insignia, transiciones) y la migración 2.16.62 deja el censo limpio.
+	 *
+	 * @var array<string, string>
+	 */
+	public const ESTADOS_LEGADOS = array(
+		'pendiente' => 'pendiente_documentacion',
+	);
+
+	/**
+	 * Traduce un valor guardado a su estado válido (o lo devuelve tal cual si ya lo es).
+	 *
+	 * @param string $estado Valor guardado.
+	 * @return string Estado de `Estados::STATES` o el valor original si es desconocido.
+	 */
+	public static function normalizar( string $estado ): string {
+		$estado = trim( $estado );
+		return self::ESTADOS_LEGADOS[ $estado ] ?? $estado;
+	}
+
+	/**
+	 * Categoría de marcador a la que va un estado (barra de contadores y widget del Escritorio).
+	 *
+	 * @param string $estado Valor guardado.
+	 * @return string `activo`, `pendiente`, `baja` u `otro`.
+	 */
+	public static function categoria( string $estado ): string {
+		$estado = self::normalizar( $estado );
+
+		if ( 'activo' === $estado ) {
+			return 'activo';
+		}
+		if ( in_array( $estado, array( 'pendiente_documentacion', 'pendiente_pago' ), true ) ) {
+			return 'pendiente';
+		}
+		if ( 'baja' === $estado ) {
+			return 'baja';
+		}
+		return 'otro';
+	}
+
 	/** Allowed transitions: from => [ to, to, … ] */
 	public const TRANSITIONS = array(
 		'pendiente_documentacion' => array( 'pendiente_pago', 'activo', 'baja' ),
@@ -59,6 +104,7 @@ class Estados {
 	 * @return bool
 	 */
 	public static function permite( string $desde, string $hasta ): bool {
+		$desde = self::normalizar( $desde );
 		return in_array( $hasta, self::TRANSITIONS[ $desde ] ?? array(), true );
 	}
 
@@ -122,9 +168,14 @@ class Estados {
 			return new \WP_Error( 'invalid_state', __( 'Estado no válido.', 'convoca-members' ) );
 		}
 
-		$old = get_post_meta( $post_id, '_convoca_estado_miembro', true );
+		$old_raw = get_post_meta( $post_id, '_convoca_estado_miembro', true );
+		$old     = self::normalizar( (string) $old_raw );
 
 		if ( $old === $nuevo ) {
+			// Mismo estado, pero guardado con un valor legado: se deja el censo limpio al pasar por aquí.
+			if ( (string) $old_raw !== $old && '' !== (string) $old_raw ) {
+				update_post_meta( $post_id, '_convoca_estado_miembro', $old );
+			}
 			$release();
 			return true; // No-op if already in that state and state was set.
 		}
@@ -259,6 +310,7 @@ class Estados {
 	 * Get badge HTML for a state.
 	 */
 	public static function badge_html( string $state ): string {
+		$state = self::normalizar( $state );
 		$class = self::BADGE_CLASSES[ $state ] ?? 'convoca-badge';
 		$label = self::labels()[ $state ] ?? $state;
 		return '<span class="' . esc_attr( $class ) . '">' . esc_html( $label ) . '</span>';
