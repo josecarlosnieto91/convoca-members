@@ -86,9 +86,12 @@ if ( ! is_wp_error( $terms ) ) {
 	}
 }
 
-// Drop custom table.
+// Drop custom tables.
 global $wpdb;
 $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}convoca_member_sequence" );
+// Copia previa en claro de las migraciones de cifrado (IBAN/DNI): también es tabla del plugin
+// y no puede sobrevivir a la desinstalación (members#225).
+$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}convoca_cifrado_previo" );
 
 // Clear cron.
 // `wp_clear_scheduled_hook()` solo borra las entradas programadas **con esos argumentos**: con
