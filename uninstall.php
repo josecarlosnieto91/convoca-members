@@ -57,18 +57,49 @@ delete_option( 'convoca_volunteer_legal_text' );
 // limpio el 12/12/2026).
 delete_option( 'convoca_members_justificante_page' );
 
-// Delete all miembro posts and their meta.
-$miembro_posts = get_posts(
-	array(
-		'post_type'      => 'miembro',
-		'posts_per_page' => -1,
-		'post_status'    => 'any',
-		'fields'         => 'ids',
-	)
-);
+// Delete all content of the CPTs this plugin registers: miembro, proyecto, registro_hora and
+// convoca_documento. Solo se borraba `miembro`; los otros tres quedaban huérfanos en
+// wp_posts/wp_postmeta, con horas, aprobaciones y datos del firmante dentro (members#223).
+$convoca_tipos = array( 'miembro', 'proyecto', 'registro_hora', 'convoca_documento' );
 
-foreach ( $miembro_posts as $miembro_post_id ) {
-	wp_delete_post( $miembro_post_id, true );
+foreach ( $convoca_tipos as $convoca_tipo ) {
+	$convoca_posts = get_posts(
+		array(
+			'post_type'      => $convoca_tipo,
+			'posts_per_page' => -1,
+			'post_status'    => 'any',
+			'fields'         => 'ids',
+		)
+	);
+
+	foreach ( $convoca_posts as $convoca_post_id ) {
+		wp_delete_post( $convoca_post_id, true );
+	}
+}
+
+// Carpeta de documentos generados (acuerdos firmados, justificantes): es del plugin y lleva datos
+// personales, así que se borra al desinstalar (decisión del banco convoca-2027, members#223).
+$convoca_uploads = wp_upload_dir();
+$convoca_dir     = trailingslashit( $convoca_uploads['basedir'] ) . 'convoca-documentos';
+
+if ( is_dir( $convoca_dir ) ) {
+	$convoca_ficheros = new RecursiveIteratorIterator(
+		new RecursiveDirectoryIterator( $convoca_dir, FilesystemIterator::SKIP_DOTS ),
+		RecursiveIteratorIterator::CHILD_FIRST
+	);
+
+	foreach ( $convoca_ficheros as $convoca_fichero ) {
+		$convoca_ruta = $convoca_fichero->getPathname();
+		if ( $convoca_fichero->isDir() ) {
+			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir, WordPress.PHP.NoSilencedErrors.Discouraged -- limpieza de la carpeta propia al desinstalar, sin interfaz donde avisar.
+			@rmdir( $convoca_ruta );
+		} else {
+			// phpcs:ignore WordPress.WP.AlternativeFunctions.unlink_unlink, WordPress.PHP.NoSilencedErrors.Discouraged -- limpieza de la carpeta propia al desinstalar, sin interfaz donde avisar.
+			@unlink( $convoca_ruta );
+		}
+	}
+	// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir, WordPress.PHP.NoSilencedErrors.Discouraged -- limpieza de la carpeta propia al desinstalar, sin interfaz donde avisar.
+	@rmdir( $convoca_dir );
 }
 
 // Delete taxonomy terms.
