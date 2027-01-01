@@ -98,6 +98,23 @@ class Members_Upgrade_Manager extends Upgrade_Manager {
 			\Convoca\Core\Logger::info( "Migración 2.16.62: {$estados} fichas con estado legado regularizadas.", 'Members/Upgrade' );
 		}
 
+		// Claves de plan legadas (`plata`/`oro`) → claves del catálogo (members#231).
+		$planes = 0;
+		foreach ( \Convoca\Members\CPT_Miembro::PLANES_LEGADOS as $legado => $valido ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- migracion puntual.
+			$planes += (int) $wpdb->query(
+				$wpdb->prepare(
+					"UPDATE {$wpdb->postmeta} SET meta_value = %s WHERE meta_key = '_convoca_plan' AND meta_value = %s",
+					$valido,
+					$legado
+				)
+			);
+		}
+
+		if ( $planes > 0 ) {
+			\Convoca\Core\Logger::info( "Migración 2.16.62: {$planes} fichas con plan legado regularizadas.", 'Members/Upgrade' );
+		}
+
 		return true;
 	}
 

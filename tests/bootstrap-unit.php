@@ -107,3 +107,9 @@ if (!function_exists('wp_register_style')) {
         return true;
     }
 }
+// El editor de socio pide la biblioteca de medios al pintarse: sin doble, render() moría aquí.
+if (!function_exists('wp_enqueue_media')) {
+    function wp_enqueue_media($args = []) {
+        $GLOBALS['_cm_media_encolada'] = true;
+    }
+}

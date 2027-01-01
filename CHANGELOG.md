@@ -8,6 +8,7 @@
 - **#226** — La suite de integración no prueba WordPress y ABSPATH se define dos veces
 - **#227** — La matriz de PHPUnit en CI no cubre PHP 8.4/8.5
 - **#228** — 14 fichas con estado legacy «pendiente»: «Cambiar estado» sale vacío
+- **#231** — 96 fichas con plan legacy «plata»/«oro» abren el editor en «— Seleccionar —» y guardar borra el plan
 
 ## [2.16.61] — 2026-12-22
 

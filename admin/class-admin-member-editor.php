@@ -154,10 +154,11 @@ class Admin_Member_Editor {
 
 					<div class="convoca-field">
 						<label for="convoca_plan"><?php esc_html_e( 'Plan', 'convoca-members' ); ?></label>
+						<?php $conv_plan_actual = CPT_Miembro::normalizar_clave_plan( (string) $m( 'plan' ) ); ?>
 						<select id="convoca_plan" name="convoca_plan">
 							<option value="">— <?php esc_html_e( 'Seleccionar', 'convoca-members' ); ?> —</option>
 							<?php foreach ( $plans as $slug => $data ) : ?>
-								<option value="<?php echo esc_attr( $slug ); ?>" <?php selected( $m( 'plan' ), $slug ); ?>>
+								<option value="<?php echo esc_attr( $slug ); ?>" <?php selected( $conv_plan_actual, $slug ); ?>>
 									<?php echo esc_html( $data['label'] ); ?>
 								</option>
 							<?php endforeach; ?>
@@ -416,7 +417,6 @@ class Admin_Member_Editor {
 
 		// Save meta fields.
 		$fields = array(
-			'plan'              => 'sanitize_text_field',
 			'sub_plan'          => 'sanitize_text_field',
 			'forma_pago'        => 'sanitize_text_field',
 			'email'             => fn( $v ) => sanitize_email( $v ),
@@ -442,6 +442,21 @@ class Admin_Member_Editor {
 			$raw = $data[ 'convoca_' . $key ] ?? '';
 			$val = $sanitizer( $raw );
 			Datos_Socio::guardar_meta( $post_id, $key, $val );
+		}
+
+		// El plan, aparte: un formulario que llega vacío no puede borrar un plan guardado, y si el
+		// plan guardado usa una clave legada (`plata`/`oro`) y no lo están cambiando, se deja tal cual
+		// hasta que la migración lo regularice (members#231).
+		$plan_posted      = sanitize_text_field( $data['convoca_plan'] ?? '' );
+		$plan_previo      = (string) get_post_meta( $post_id, '_convoca_plan', true );
+		$plan_previo_norm = CPT_Miembro::normalizar_clave_plan( $plan_previo );
+
+		if ( '' === $plan_posted ) {
+			if ( '' === $plan_previo ) {
+				Datos_Socio::guardar_meta( $post_id, 'plan', '' );
+			}
+		} elseif ( $plan_posted !== $plan_previo_norm || '' === $plan_previo ) {
+			Datos_Socio::guardar_meta( $post_id, 'plan', $plan_posted );
 		}
 
 		// Boolean checkboxes.

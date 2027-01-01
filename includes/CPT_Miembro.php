@@ -327,6 +327,50 @@ class CPT_Miembro {
 	}
 
 	/**
+	 * Claves de plan guardadas en instalaciones antiguas que valen por una clave del catálogo.
+	 *
+	 * 96 fichas del censo tienen `plata`/`oro`: el editor no las reconocía y guardar vaciaba el plan
+	 * (members#231). El alias hace que editor, listado y ficha hablen el mismo idioma desde el primer
+	 * render; la migración 2.16.62 deja el censo con las claves nuevas.
+	 *
+	 * @var array<string, string>
+	 */
+	public const PLANES_LEGADOS = array(
+		'plata' => 'silver',
+		'oro'   => 'gold',
+	);
+
+	/**
+	 * Traduce una clave legada de plan a la del catálogo (o la devuelve tal cual).
+	 *
+	 * @param string $key Clave guardada.
+	 * @return string Clave del catálogo o la original.
+	 */
+	public static function normalizar_clave_plan( string $key ): string {
+		$key = trim( $key );
+		return self::PLANES_LEGADOS[ strtolower( $key ) ] ?? $key;
+	}
+
+	/**
+	 * Etiqueta legible de un plan: la del catálogo (con alias legados) o la clave con mayúscula inicial.
+	 * Listado, ficha y editor salen de aquí para no llamar al mismo plan de tres formas distintas.
+	 *
+	 * @param string $key Clave guardada.
+	 * @return string
+	 */
+	public static function etiqueta_plan( string $key ): string {
+		$key = trim( $key );
+		if ( '' === $key ) {
+			return '—';
+		}
+		$plan = self::get_plan( $key );
+		if ( $plan && isset( $plan['label'] ) ) {
+			return (string) $plan['label'];
+		}
+		return ucfirst( $key );
+	}
+
+	/**
 	 * Get default plan definitions.
 	 *
 	 * @return array Default plan data.
@@ -449,6 +493,7 @@ class CPT_Miembro {
 	public static function get_plan( string $key ): ?array {
 		$plans = self::get_plans();
 
+		$key = self::normalizar_clave_plan( $key );
 		if ( isset( $plans[ $key ] ) ) {
 			return $plans[ $key ];
 		}

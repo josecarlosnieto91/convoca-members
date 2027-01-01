@@ -738,8 +738,7 @@ class Admin_List extends \WP_List_Table {
 		$plan = get_post_meta( $item->ID, '_convoca_plan', true );
 		$sub  = get_post_meta( $item->ID, '_convoca_sub_plan', true );
 		$key  = $sub ?: $plan;
-		$data = CPT_Miembro::get_plan( $key );
-		return esc_html( ( $data && isset( $data['label'] ) ) ? $data['label'] : ucfirst( $key ?: '—' ) );
+		return esc_html( CPT_Miembro::etiqueta_plan( (string) $key ) );
 	}
 
 	public function column_cuota( mixed $item ): string {

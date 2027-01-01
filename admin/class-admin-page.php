@@ -415,7 +415,7 @@ class Admin_Page extends \Convoca\Core\Admin\Pantalla_Admin {
 						<tr>
 							<th><?php esc_html_e( 'Plan', 'convoca-members' ); ?></th>
 							<td>
-								<?php echo esc_html( $meta( 'plan' ) . ( $meta( 'sub_plan' ) ? ' / ' . $meta( 'sub_plan' ) : '' ) ); ?>
+								<?php echo esc_html( CPT_Miembro::etiqueta_plan( (string) ( $meta( 'sub_plan' ) ?: $meta( 'plan' ) ) ) ); ?>
 							</td>
 						</tr>
 						<tr>
