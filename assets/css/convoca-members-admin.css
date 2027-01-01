@@ -351,6 +351,21 @@ body.conv-modal-open {
 	border-color: #6f5200;
 }
 
+/* El botón de «Exportar PDF (PRO)» llevaba `opacity:0.6` en el HTML y el par resultante daba
+   2,5:1 (members#233). Va atenuado por color, no por opacidad: #50575e sobre blanco y sobre
+   #f0f0f0 pasa AA y el borde mantiene 3:1 de componente. */
+.convoca-btn.convoca-btn-outline.convoca-btn--pro {
+	color: #50575e;
+	border-color: #50575e;
+}
+
+.convoca-btn.convoca-btn-outline.convoca-btn--pro:hover,
+.convoca-btn.convoca-btn-outline.convoca-btn--pro:focus {
+	background: #50575e;
+	border-color: #50575e;
+	color: #ffffff;
+}
+
 /* Listado de socios a 1440 (members#240): las cabeceras no parten palabras a la mitad, el
    consentimiento va en una linea y el correo ya se trunca con su title. */
 .conv-members-page .wp-list-table thead th {

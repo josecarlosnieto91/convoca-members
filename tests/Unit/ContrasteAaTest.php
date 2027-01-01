@@ -103,4 +103,55 @@ final class ContrasteAaTest extends TestCase {
 		preg_match( '/\.convoca-error-msg\s*\{[^}]*color:\s*(#[0-9a-fA-F]{6})/s', $css, $m );
 		$this->assertGreaterThanOrEqual( 4.5, $this->contraste( $m[1], '#ffffff' ) );
 	}
+
+	/**
+	 * El listado no puede usar grises ni verdes por debajo de AA en estilos en línea (members#233).
+	 *
+	 * «Sin asignar» y «No» iban a #999 (2,65:1) y «Aprobar alta» a #00a32a (3,11:1); medido en el
+	 * listado y en Voluntarios. Van a #50575e y #0a7c3f, que pasan sobre el gris y el blanco.
+	 */
+	public function test_el_listado_no_usa_colores_por_debajo_de_aa(): void {
+		$lista = (string) file_get_contents( dirname( __DIR__, 2 ) . '/admin/class-admin-list.php' );
+
+		$this->assertStringNotContainsString( 'color:#999', $lista, 'el gris #999 da 2,65:1 sobre #f6f7f7' );
+		$this->assertStringNotContainsString( 'color:#00a32a', $lista, 'el verde #00a32a da 3,11:1 sobre blanco' );
+		$this->assertMatchesRegularExpression( '/color:#50575e/i', $lista, 'gris legible para «Sin asignar» y «No»' );
+		$this->assertMatchesRegularExpression( '/color:#0a7c3f/i', $lista, 'verde legible para «Aprobar alta»' );
+		foreach ( array( '#ffffff', '#f6f7f7' ) as $fondo ) {
+			$this->assertGreaterThanOrEqual( 4.5, $this->contraste( '#50575e', $fondo ), "#50575e sobre {$fondo}" );
+			$this->assertGreaterThanOrEqual( 4.5, $this->contraste( '#0a7c3f', $fondo ), "#0a7c3f sobre {$fondo}" );
+		}
+	}
+
+	/**
+	 * «Exportar PDF (PRO)» iba con `opacity:0.6` y dejaba el par en 2,5:1 (members#233).
+	 */
+	public function test_el_boton_pro_cumple_aa_sin_opacidad(): void {
+		$pagina = (string) file_get_contents( dirname( __DIR__, 2 ) . '/admin/class-admin-page.php' );
+		$css    = $this->adminCss();
+
+		$this->assertStringNotContainsString( 'opacity:0.6', $pagina, 'la opacidad sobre un botón no puede usarse para atenuarlo' );
+		$this->assertStringContainsString( 'convoca-btn--pro', $pagina );
+
+		list( $texto ) = $this->parDeRegla( $css, '.convoca-btn.convoca-btn-outline.convoca-btn--pro' );
+		foreach ( array( '#ffffff', '#f0f0f0' ) as $fondo ) {
+			$this->assertGreaterThanOrEqual( 4.5, $this->contraste( $texto, $fondo ), "botón PRO {$texto} sobre {$fondo}" );
+		}
+	}
+
+	/**
+	 * La hoja del plugin tiene que encolarse también en la pantalla de importar CSV (members#233/#235).
+	 *
+	 * Su hook es `miembros_page_conv-import-csv` y no contiene «conv-members»: el botón «Descargar
+	 * plantilla CSV» salía con el par de Core (1,05:1) porque la hoja de Miembros no se cargaba.
+	 */
+	public function test_la_hoja_de_admin_se_encola_en_la_pantalla_de_importar(): void {
+		$pagina = (string) file_get_contents( dirname( __DIR__, 2 ) . '/admin/class-admin-page.php' );
+
+		$this->assertMatchesRegularExpression(
+			'/function enqueue_assets[\s\S]{0,700}conv-import-csv/',
+			$pagina,
+			'enqueue_assets() tiene que reconocer el hook de Importar CSV'
+		);
+	}
 }

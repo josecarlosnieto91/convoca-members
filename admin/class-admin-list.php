@@ -489,7 +489,7 @@ class Admin_List extends \WP_List_Table {
 		}
 
 		$status = get_post_meta( $item->ID, '_convoca_estado_miembro', true );
-		$html   = '<span style="color:#999;font-style:italic">' . __( 'Sin asignar', 'convoca-members' ) . '</span>';
+		$html   = '<span style="color:#50575e;font-style:italic">' . __( 'Sin asignar', 'convoca-members' ) . '</span>';
 
 		if ( $status === 'activo' && current_user_can( 'convoca_export_members' ) ) {
 			$repair_url = wp_nonce_url(
@@ -528,7 +528,7 @@ class Admin_List extends \WP_List_Table {
 			$confirmar          = in_array( $status, array( 'suspendido', 'baja_solicitada' ), true )
 				? ' onclick="return confirm(\'' . esc_js( __( '¿Reactivar esta ficha como socio activo?', 'convoca-members' ) ) . '\');"'
 				: '';
-			$actions['approve'] = '<a href="' . esc_url( $approve_url ) . '" style="color:#00a32a"' . $confirmar . ' aria-label="' . esc_attr(
+			$actions['approve'] = '<a href="' . esc_url( $approve_url ) . '" style="color:#0a7c3f"' . $confirmar . ' aria-label="' . esc_attr(
 				sprintf(
 				/* translators: %s: member name */
 					__( 'Aprobar alta de %s', 'convoca-members' ),
@@ -611,7 +611,7 @@ class Admin_List extends \WP_List_Table {
 	public function column_whatsapp( mixed $item ): string {
 		$has_wa = get_post_meta( $item->ID, '_convoca_whatsapp', true );
 		if ( $has_wa === 'no' ) {
-			return '<span style="color:#999">' . esc_html__( 'No', 'convoca-members' ) . '</span>';
+			return '<span style="color:#50575e">' . esc_html__( 'No', 'convoca-members' ) . '</span>';
 		}
 
 		$wa_url = CPT_Miembro::whatsapp_link( $item->ID, self::WA_MSG );

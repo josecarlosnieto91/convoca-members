@@ -149,7 +149,10 @@ class Admin_Page extends \Convoca\Core\Admin\Pantalla_Admin {
 	/* ── Assets ────────────────────────────────── */
 
 	public function enqueue_assets( string $hook ): void {
-		if ( ! str_contains( $hook, 'conv-members' ) ) {
+		// La pantalla de importar CSV tiene el hook `miembros_page_conv-import-csv` (no lleva
+		// «conv-members» en el nombre) y se quedaba sin la hoja del plugin: el botón «Descargar
+		// plantilla CSV» salía con el par de Core (1,05:1) (members#233, members#235).
+		if ( ! str_contains( $hook, 'conv-members' ) && ! str_contains( $hook, 'conv-import-csv' ) ) {
 			return;
 		}
 		wp_enqueue_style(
