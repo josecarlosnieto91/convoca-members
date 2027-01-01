@@ -554,8 +554,11 @@ class Admin_List extends \WP_List_Table {
 			) . '">' . esc_html__( '⚠ Reconciliar', 'convoca-members' ) . '</a>';
 		}
 
-		// PDF Card action.
-		$actions['card'] = '<a href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=convoca_pdf_card&member_id=' . $item->ID ), 'convoca_pdf_card_' . $item->ID ) ) . '" target="_blank" aria-label="' . esc_attr(
+		// PDF Card action. La clave de la acción es `tarjeta` y no `card`: WordPress pinta cada
+		// acción como `<span class="clave">` y `forms.css` da a `.card` 255 px de ancho mínimo con
+		// borde y margen, así que la acción «🪪 Tarjeta» ocupaba media fila y la estiraba a 3
+		// líneas (members#240).
+		$actions['tarjeta'] = '<a href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=convoca_pdf_card&member_id=' . $item->ID ), 'convoca_pdf_card_' . $item->ID ) ) . '" target="_blank" aria-label="' . esc_attr(
 			sprintf(
 			/* translators: %s: member name */
 				__( 'Ver tarjeta de %s', 'convoca-members' ),

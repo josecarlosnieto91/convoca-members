@@ -375,7 +375,111 @@ body.conv-modal-open {
 	hyphens: none;
 }
 
-.conv-members-page .wp-list-table td.column-consentimiento {
-	white-space: nowrap;
-	font-size: 12px;
+/* Las 13 columnas repartidas a partes iguales por `table-layout:fixed` dejaban cada celda en
+   ~93 px: nombre en 2-3 lineas y acciones en 5, filas de 148-191 px frente a los 73 px de
+   `edit.php` (members#240). Aqui cada columna tiene el ancho de su dato, las secundarias
+   (Tipo, Renueva por horas, Renov. Pago) se ocultan por debajo de 1600 px —el criterio que pide
+   el issue: columnas prioritarias en pantallas medianas— y la fila queda como en el resto de
+   listados de WordPress. */
+.conv-members-page .wp-list-table {
+	table-layout: fixed;
+}
+
+.conv-members-page .wp-list-table .column-cb {
+	width: 2.2em;
+}
+
+.conv-members-page .wp-list-table .column-numero {
+	width: 45px;
+}
+
+.conv-members-page .wp-list-table .column-email {
+	width: 150px;
+}
+
+.conv-members-page .wp-list-table .column-telefono {
+	width: 88px;
+}
+
+.conv-members-page .wp-list-table .column-whatsapp {
+	width: 80px;
+}
+
+.conv-members-page .wp-list-table .column-tipo {
+	width: 85px;
+}
+
+.conv-members-page .wp-list-table .column-estado {
+	width: 130px;
+}
+
+.conv-members-page .wp-list-table .column-consentimiento {
+	width: 185px;
+	white-space: normal;
+}
+
+.conv-members-page .wp-list-table .column-consentimiento a {
+	text-decoration: underline;
+}
+
+.conv-members-page .wp-list-table .column-renueva_horas {
+	width: 105px;
+}
+
+.conv-members-page .wp-list-table .column-plan {
+	width: 72px;
+}
+
+.conv-members-page .wp-list-table .column-cuota {
+	width: 105px;
+}
+
+.conv-members-page .wp-list-table .column-recurrente {
+	width: 70px;
+}
+
+.conv-members-page .wp-list-table .column-fecha {
+	width: 82px;
+}
+
+.conv-members-page .wp-list-table .column-email a {
+	max-width: 100%;
+}
+
+/* Las acciones de fila (6 enlaces) ocupaban 4-5 lineas a 11 px con `gap: 4px 12px`; con el
+   interlineado y el hueco justos caben en dos y la fila baja a la altura de `edit.php`. */
+.conv-members-page .wp-list-table .column-nombre .row-actions {
+	gap: 2px 8px;
+	margin-top: 2px !important;
+	font-size: 11px;
+	line-height: 1.3;
+}
+
+.conv-members-page .wp-list-table .column-nombre .row-actions span a {
+	line-height: 1.3;
+}
+
+@media (max-width: 1600px) {
+	.conv-members-page .wp-list-table .column-tipo,
+	.conv-members-page .wp-list-table .column-renueva_horas,
+	.conv-members-page .wp-list-table .column-recurrente {
+		display: none;
+	}
+}
+
+/* Por debajo de 1400 no caben ni las secundarias que quedaban: fuera WhatsApp y Plan. */
+@media (max-width: 1400px) {
+	.conv-members-page .wp-list-table .column-whatsapp,
+	.conv-members-page .wp-list-table .column-plan {
+		display: none;
+	}
+}
+
+/* En tablet (<=1150) quedan las columnas que identifican y sitúan a la ficha. */
+@media (max-width: 1150px) {
+	.conv-members-page .wp-list-table .column-telefono,
+	.conv-members-page .wp-list-table .column-cuota,
+	.conv-members-page .wp-list-table .column-consentimiento {
+		display: none;
+	}
 }

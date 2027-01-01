@@ -69,4 +69,42 @@ final class ListadoCompactoTest extends TestCase {
 		$this->assertStringContainsString( 'texto v2.1', $html );
 		$this->assertStringContainsString( ' · ', $html );
 	}
+
+	/**
+	 * Las columnas tienen el ancho de su dato y las secundarias se ocultan en pantallas medianas.
+	 *
+	 * Con `table-layout:fixed` y 13 columnas sin anchos, WordPress repartía 93 px por celda: el
+	 * nombre en 2-3 líneas, las acciones en 5 y la fila en 148-191 px frente a los 73 px de
+	 * `edit.php` a 1440 (members#240). Medido en navegador tras el arreglo: 70 px por fila.
+	 */
+	public function test_las_columnas_tienen_ancho_de_su_dato(): void {
+		$css = $this->css();
+
+		$this->assertMatchesRegularExpression( '/\.conv-members-page\s+\.wp-list-table\s*\{[^}]*table-layout:\s*fixed/s', $css );
+		foreach ( array( 'numero', 'email', 'telefono', 'whatsapp', 'estado', 'consentimiento', 'plan', 'cuota', 'fecha' ) as $columna ) {
+			$this->assertMatchesRegularExpression(
+				'/\.conv-members-page\s+\.wp-list-table\s+\.column-' . $columna . '\s*\{[^}]*width:\s*\d+px/s',
+				$css,
+				"la columna {$columna} tiene que llevar su ancho"
+			);
+		}
+		foreach ( array( 'tipo', 'renueva_horas', 'recurrente' ) as $secundaria ) {
+			$this->assertMatchesRegularExpression(
+				'/@media\s*\(max-width:\s*1600px\)\s*\{[^}]*\.column-' . $secundaria . '/s',
+				$css,
+				"la columna secundaria {$secundaria} se oculta por debajo de 1600 px"
+			);
+		}
+	}
+
+	/**
+	 * La acción «🪪 Tarjeta» es `tarjeta`, no `card`: `forms.css` de WordPress da a `.card` 255 px
+	 * de ancho mínimo, y WordPress pinta cada acción como `<span class="clave">`.
+	 */
+	public function test_la_accion_tarjeta_no_colisiona_con_la_clase_card(): void {
+		$fuente = (string) file_get_contents( dirname( __DIR__, 2 ) . '/admin/class-admin-list.php' );
+
+		$this->assertStringNotContainsString( "\$actions['card']", $fuente, 'la clave card hereda el estilo de tarjeta de WordPress' );
+		$this->assertStringContainsString( "\$actions['tarjeta']", $fuente );
+	}
 }
