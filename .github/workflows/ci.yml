@@ -73,7 +73,8 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        php: ['8.2', '8.3']
+        # 8.4 y 8.5: es lo que corre convoca-dev y lo que usa el job `calidad`; no corrían la suite (members#227).
+        php: ['8.2', '8.3', '8.4', '8.5']
     steps:
       - uses: actions/checkout@v4
       - name: Setup PHP ${{ matrix.php }}
