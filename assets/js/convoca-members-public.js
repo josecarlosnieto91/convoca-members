@@ -503,28 +503,44 @@
       e.preventDefault();
 
       let ok = true;
+      let casillasOk = true;
+      let primerFallo = null;
+      const marcarFallo = (el) => {
+        el.setAttribute('aria-invalid', 'true');
+        const field = el.closest('.convoca-field') || el.closest('.convoca-check-group');
+        if (field) field.classList.add('has-error');
+        if (!primerFallo) primerFallo = el;
+      };
+
       conv.$$('input[required], textarea[required]', form).forEach(f => {
         const field = f.closest('.convoca-field');
         if (f.type === 'checkbox') {
-          if (!f.checked) ok = false;
+          if (!f.checked) { ok = false; marcarFallo(f); }
+          else { f.removeAttribute('aria-invalid'); }
         } else if (!f.value) {
-          if (field) field.classList.add('has-error');
           ok = false;
+          marcarFallo(f);
+          if (field) conv.showFieldError(field, 'Este campo es obligatorio.');
         } else {
-          if (field) field.classList.remove('has-error');
+          if (field) conv.clearFieldError(field);
+          f.removeAttribute('aria-invalid');
         }
       });
 
-      if (!conv.$('#conv-vol-codigo').checked ||
-        !conv.$('#conv-vol-protocolo').checked ||
-        !conv.$('#conv-vol-rgpd').checked ||
-        !conv.$('#conv-vol-declaracion').checked) {
-        conv.showAlert(alert, 'Debes aceptar todos los compromisos obligatorios.');
-        return;
-      }
+      ['#conv-vol-codigo', '#conv-vol-protocolo', '#conv-vol-rgpd', '#conv-vol-declaracion'].forEach(sel => {
+        const c = conv.$(sel);
+        if (!c) return;
+        const grupo = c.closest('.convoca-check-group');
+        if (!c.checked) { casillasOk = false; marcarFallo(c); }
+        else {
+          c.removeAttribute('aria-invalid');
+          if (grupo) grupo.classList.remove('has-error');
+        }
+      });
 
-      if (!ok) {
-        conv.showAlert(alert, 'Rellena todos los campos obligatorios.');
+      if (!casillasOk || !ok) {
+        conv.showAlert(alert, !casillasOk ? 'Debes aceptar todos los compromisos obligatorios.' : 'Rellena todos los campos obligatorios.');
+        if (primerFallo) primerFallo.focus();
         return;
       }
 
