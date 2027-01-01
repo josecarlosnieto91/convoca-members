@@ -464,7 +464,7 @@ class Admin_Page extends \Convoca\Core\Admin\Pantalla_Admin {
 							?>
 						</p>
 					<?php endif; ?>
-					<form id="conv-state-form">
+					<form id="conv-members-state-form">
 						<input type="hidden" name="post_id" value="<?php echo (int) $post_id; ?>">
 						<select name="nuevo_estado">
 							<?php foreach ( $transiciones as $target ) : ?>
