@@ -290,8 +290,17 @@ class Admin_Import_CSV {
 		$headers = array_map( static fn( $valor ): string => trim( (string) $valor ), $headers );
 
 		// Al menos una cabecera tiene que ser de socio: un texto con comas no es un censo.
-		$normalizar = static function ( string $cabecera ): string {
-			$texto = strtolower( strtr( $cabecera, array( 'á' => 'a', 'é' => 'e', 'í' => 'i', 'ó' => 'o', 'ú' => 'u', 'ü' => 'u', 'ñ' => 'n' ) ) );
+		$acentos    = array(
+			'á' => 'a',
+			'é' => 'e',
+			'í' => 'i',
+			'ó' => 'o',
+			'ú' => 'u',
+			'ü' => 'u',
+			'ñ' => 'n',
+		);
+		$normalizar = static function ( string $cabecera ) use ( $acentos ): string {
+			$texto = strtolower( strtr( $cabecera, $acentos ) );
 			return trim( (string) preg_replace( '/[^a-z0-9]+/', '_', $texto ), '_' );
 		};
 		$conocidas  = array( 'nombre', 'nombres', 'apellidos', 'email', 'e_mail', 'correo', 'dni', 'nie', 'plan', 'telefono', 'direccion', 'municipio' );

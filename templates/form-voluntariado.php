@@ -274,7 +274,8 @@ endif;
 				<?php
 				echo \Convoca\Members\Identidad::enlace_documento( 'Programa de Voluntariado', \Convoca\Members\Identidad::OPCION_DOC_VOLUNTARIADO ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ya viene escapado del ayudante.
 				echo '. *';
-				?></label>
+				?>
+				</label>
 		</div>
 		<div class="convoca-check-group">
 			<input type="checkbox" id="conv-vol-protocolo" name="acepto_protocolo" required>
@@ -282,7 +283,8 @@ endif;
 				<?php
 				echo \Convoca\Members\Identidad::enlace_documento( 'Protocolo para la prevención del acoso', \Convoca\Members\Identidad::OPCION_DOC_PROTOCOLO ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ya viene escapado del ayudante.
 				echo '. *';
-				?></label>
+				?>
+				</label>
 		</div>
 		<div class="convoca-check-group">
 			<input type="checkbox" id="conv-vol-rgpd" name="rgpd" required>
