@@ -12,6 +12,7 @@
 - **#232** — La barra de contadores dice «Pendientes 0» con 14 fichas en estado «pendiente»
 - **#229** — Colisión del id #conv-state-form con convoca-enroll: dos peticiones y un alert falso de «sesión caducada»
 - **#230** — Formularios de admin sin etiqueta asociada en Planes, Plantillas de Email, Voluntarios, Campos Voluntariado, ficha e Importar CSV
+- **#234** — Voluntarios: reflujo a 1624 px (CSS dentro de un @media sin cerrar), activos en dos tablas y tres estados vacíos
 
 ## [2.16.61] — 2026-12-22
 

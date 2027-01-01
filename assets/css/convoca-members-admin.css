@@ -83,7 +83,6 @@
     margin-top: 0;
     color: var(--conv-accent-strong);
 }
-}
 
 /* ── WP List Table Row Actions Fix ───────────── */
 /* Always visible, flex layout to avoid overlap */
@@ -264,6 +263,11 @@ body.conv-modal-open {
         width: 100%;
         text-align: center;
     }
+}
+
+/* Todo lo que va debajo es de primer nivel: antes quedaba dentro del @media de 600 px (faltaba esta
+   llave) y a 1440 no se aplicaba — por eso la columna Acciones de Voluntarios volvía a desbordar
+   (members#234, regresión de #217). */
 /* ── Table row height fix ─────────────────────── */
 .conv-members-page .wp-list-table td {
     max-height: 60px;

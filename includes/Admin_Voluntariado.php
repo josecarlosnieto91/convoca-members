@@ -173,12 +173,33 @@ class Admin_Voluntariado {
 		echo '<hr style="margin: 40px 0;">';
 
 		// ── ACTIVE ──.
+		// La misma persona no se pinta dos veces (members#234): quien ya está en el tablero del
+		// circuito no se repite en esta tabla. Solo quedan aquí los usuarios con rol de voluntario
+		// que aún no tienen ficha en el circuito.
+		$en_circuito = array();
+		foreach ( \Convoca\Members\Circuito_Voluntariado::personas() as $persona ) {
+			$email = strtolower( trim( (string) $persona['email'] ) );
+			if ( '' !== $email ) {
+				$en_circuito[ $email ] = true;
+			}
+		}
+		$sueltos = array();
+		foreach ( $active_users as $user ) {
+			$email = strtolower( trim( (string) $user->user_email ) );
+			if ( isset( $en_circuito[ $email ] ) ) {
+				continue;
+			}
+			$sueltos[] = $user;
+		}
+
 		echo '<h2 class="title">' . esc_html__( 'Voluntarios Activos', 'convoca-members' ) . '</h2>';
-		if ( ! empty( $active_users ) ) {
+		if ( ! empty( $active_users ) && empty( $sueltos ) ) {
+			echo '<p>' . esc_html__( 'Todos los voluntarios activos están ya en el tablero del circuito, en «Voluntariado en activo».', 'convoca-members' ) . '</p>';
+		} elseif ( ! empty( $sueltos ) ) {
 			echo '<div class="convoca-tabla-scroll">';
 			echo '<table class="wp-list-table widefat fixed striped table-view-list users">';
 			echo '<thead><tr><th>' . esc_html__( 'Nombre', 'convoca-members' ) . '</th><th>' . esc_html__( 'Email', 'convoca-members' ) . '</th><th>' . esc_html__( 'Teléfono', 'convoca-members' ) . '</th><th>' . esc_html__( 'Ficha', 'convoca-members' ) . '</th><th>' . esc_html__( 'Acciones', 'convoca-members' ) . '</th></tr></thead><tbody>';
-			foreach ( $active_users as $user ) {
+			foreach ( $sueltos as $user ) {
 				$telefono = get_user_meta( $user->ID, '_convoca_telefono', true );
 				$member   = (int) get_user_meta( $user->ID, '_convoca_member_id', true );
 				$edit     = $member ? admin_url( 'post.php?post=' . $member . '&action=edit' ) : '';
@@ -221,18 +242,22 @@ class Admin_Voluntariado {
 		echo '<h2 class="title">' . esc_html__( 'El circuito del voluntariado', 'convoca-members' ) . '</h2>';
 		echo '<p>' . esc_html__( 'En qué punto está cada persona: solicitud, entrevista inicial, voluntariado en activo y desvinculación. Lo que queda pendiente sale marcado con ⚠.', 'convoca-members' ) . '</p>';
 
+		$vacios = array();
+
 		foreach ( $pasos as $estado => $etiqueta ) {
 			$gente = $por_paso[ $estado ] ?? array();
+			if ( empty( $gente ) ) {
+				// Las etapas vacías se resumen después en una sola línea (members#234): encadenar un
+				// bloque «Nadie en este paso.» por etapa llenaba la pantalla de huecos.
+				$vacios[] = $etiqueta;
+				continue;
+			}
+
 			printf(
 				'<h3>%s <span class="count">(%d)</span></h3>',
 				esc_html( $etiqueta ),
 				count( $gente )
 			);
-
-			if ( empty( $gente ) ) {
-				echo '<p>' . esc_html__( 'Nadie en este paso.', 'convoca-members' ) . '</p>';
-				continue;
-			}
 
 			echo '<div class="convoca-tabla-scroll">';
 			echo '<table class="wp-list-table widefat fixed striped">';
@@ -249,6 +274,19 @@ class Admin_Voluntariado {
 
 			echo '</tbody></table>';
 			echo '</div>';
+		}
+
+		if ( ! empty( $vacios ) ) {
+			printf(
+				'<p>%s</p>',
+				esc_html(
+					sprintf(
+						/* translators: %s: list of stages with nobody in them. */
+						__( 'Nadie en este paso: %s.', 'convoca-members' ),
+						implode( ', ', $vacios )
+					)
+				)
+			);
 		}
 	}
 
