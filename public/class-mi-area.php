@@ -581,31 +581,43 @@ class Mi_Area {
 	public function render_perfil(): string {
 		self::enqueue_front_assets();
 
-		if ( ! is_user_logged_in() ) {
+		// Una sola entrada (members#238): con sesión de socio (cookie) o con la de WordPress y la
+		// ficha vinculada, se ve el perfil; sin ninguna, el enlace lleva al acceso de Mi área y no
+		// a wp-login.php, que era un segundo formulario distinto.
+		$member_id = Member_Auth::get_current_member_id();
+		$email     = '';
+
+		if ( $member_id > 0 ) {
+			$ficha   = get_post( $member_id );
+			$members = $ficha ? array( $ficha ) : array();
+			if ( $ficha ) {
+				$email = (string) get_post_meta( $member_id, '_convoca_email', true );
+			}
+		} elseif ( is_user_logged_in() ) {
+			$current_user = wp_get_current_user();
+			$email        = $current_user->user_email;
+
+			// 1. Get member record.
+			$members = get_posts(
+				array(
+					'post_type'      => 'miembro',
+					'posts_per_page' => 1,
+					'meta_query'     => array(
+						array(
+							'key'   => '_convoca_email',
+							'value' => $email,
+						),
+					),
+				)
+			);
+		} else {
 			return sprintf(
 				'<div class="conv-profile-login">%s <a href="%s" class="button">%s</a></div>',
 				__( 'Inicia sesión para ver tu perfil.', 'convoca-members' ),
-				wp_login_url( (string) get_permalink() ),
+				esc_url( self::url_area() ),
 				__( 'Iniciar sesión', 'convoca-members' )
 			);
 		}
-
-		$current_user = wp_get_current_user();
-		$email        = $current_user->user_email;
-
-		// 1. Get member record.
-		$members = get_posts(
-			array(
-				'post_type'      => 'miembro',
-				'posts_per_page' => 1,
-				'meta_query'     => array(
-					array(
-						'key'   => '_convoca_email',
-						'value' => $email,
-					),
-				),
-			)
-		);
 
 		$member_html = '';
 		if ( ! empty( $members ) ) {

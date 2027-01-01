@@ -223,12 +223,14 @@ class Member_Auth {
 	public static function get_current_member_id( bool $permitir_baja = false ): int {
 		$token = self::get_current_token();
 		if ( ! $token ) {
-			return 0;
+			// Sin cookie de socio, pero con la sesión de WordPress abierta y la ficha vinculada: se
+			// entra igual. Antes había dos puertas con credenciales distintas (members#238).
+			return self::get_member_id_de_sesion_wp( $permitir_baja );
 		}
 
 		$session = get_transient( self::TRANSIENT_PREFIX . $token );
 		if ( ! $session || ! is_array( $session ) ) {
-			return 0;
+			return self::get_member_id_de_sesion_wp( $permitir_baja );
 		}
 
 		$member_id      = (int) ( $session['id'] ?? 0 );
@@ -236,7 +238,7 @@ class Member_Auth {
 		$pending_cookie = ! empty( $session['pending_cookie'] );
 
 		if ( ! $member_id ) {
-			return 0;
+			return self::get_member_id_de_sesion_wp( $permitir_baja );
 		}
 
 		// A member marked as 'baja' has no valid session, even if a stale
@@ -288,6 +290,38 @@ class Member_Auth {
 				),
 				self::SESSION_EXPIRATION
 			);
+		}
+
+		return $member_id;
+	}
+
+	/**
+	 * Ficha del socio vinculada al usuario de WordPress que tiene la sesión abierta.
+	 *
+	 * Es el puente que faltaba (members#238): `login()` abría la sesión de WordPress, pero el camino
+	 * contrario no existía y con la sesión de WordPress el panel seguía pidiendo las credenciales de
+	 * socio. Se exige el vínculo explícito (`_convoca_member_id`) y que la ficha no esté de baja.
+	 *
+	 * @param bool $permitir_baja Devolver el id aunque esté de baja (para explicarlo).
+	 * @return int
+	 */
+	public static function get_member_id_de_sesion_wp( bool $permitir_baja = false ): int {
+		if ( ! is_user_logged_in() ) {
+			return 0;
+		}
+
+		$member_id = (int) get_user_meta( get_current_user_id(), '_convoca_member_id', true );
+		if ( $member_id <= 0 ) {
+			return 0;
+		}
+
+		$member = get_post( $member_id );
+		if ( ! $member || CPT_Miembro::SLUG !== $member->post_type ) {
+			return 0;
+		}
+
+		if ( get_post_meta( $member_id, '_convoca_estado_miembro', true ) === 'baja' ) {
+			return $permitir_baja ? $member_id : 0;
 		}
 
 		return $member_id;

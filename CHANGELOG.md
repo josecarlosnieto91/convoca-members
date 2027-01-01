@@ -17,6 +17,7 @@
 - **#235** — Importar CSV acepta un fichero que no es CSV, dice «0 filas detectadas» sin aviso y el botón de plantilla parece deshabilitado
 - **#236** — Alta de socio: «600 000 001» se marca en rojo como inválido al salir del campo aunque el paso avanza
 - **#237** — Voluntariado: la Declaración Responsable obligatoria no tiene texto ni enlace y la validación no marca aria-invalid ni mueve el foco
+- **#238** — Dos puertas de acceso: con la sesión de WordPress abierta, /mi-area/ sigue pidiendo credenciales y /mi-perfil/ manda a wp-login.php
 
 ## [2.16.61] — 2026-12-22
 
