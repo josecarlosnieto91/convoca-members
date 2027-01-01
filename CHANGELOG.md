@@ -11,6 +11,7 @@
 - **#231** — 96 fichas con plan legacy «plata»/«oro» abren el editor en «— Seleccionar —» y guardar borra el plan
 - **#232** — La barra de contadores dice «Pendientes 0» con 14 fichas en estado «pendiente»
 - **#229** — Colisión del id #conv-state-form con convoca-enroll: dos peticiones y un alert falso de «sesión caducada»
+- **#230** — Formularios de admin sin etiqueta asociada en Planes, Plantillas de Email, Voluntarios, Campos Voluntariado, ficha e Importar CSV
 
 ## [2.16.61] — 2026-12-22
 

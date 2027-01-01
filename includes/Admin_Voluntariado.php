@@ -286,8 +286,8 @@ class Admin_Voluntariado {
 				. '<input type="hidden" name="action" value="citar">'
 				. '<input type="hidden" name="ficha" value="' . esc_attr( (string) $ficha ) . '">'
 				. wp_nonce_field( 'convoca_circuito_citar_' . $ficha, '_wpnonce', true, false )
-				. '<input type="date" name="fecha" value="' . esc_attr( $hoy ) . '" required>'
-				. '<input type="time" name="hora" value="">'
+				. '<input type="date" name="fecha" value="' . esc_attr( $hoy ) . '" required aria-label="' . esc_attr( sprintf( /* translators: %s: name of the volunteer. */ __( 'Fecha de la entrevista de %s', 'convoca-members' ), (string) $persona['nombre'] ) ) . '">'
+				. '<input type="time" name="hora" aria-label="' . esc_attr( sprintf( /* translators: %s: name of the volunteer. */ __( 'Hora de la entrevista de %s', 'convoca-members' ), (string) $persona['nombre'] ) ) . '">'
 				. '<button class="button">' . esc_html__( 'Citar entrevista', 'convoca-members' ) . '</button>'
 				. '</form> ';
 			$html[] = self::boton_post( 'entrevista_hecha', __( 'Entrevista hecha', 'convoca-members' ), $ficha, 'button-primary' );
@@ -303,11 +303,11 @@ class Admin_Voluntariado {
 				. '<input type="hidden" name="action" value="desvincular">'
 				. '<input type="hidden" name="ficha" value="' . esc_attr( (string) $ficha ) . '">'
 				. wp_nonce_field( 'convoca_circuito_desvincular_' . $ficha, '_wpnonce', true, false )
-				. '<select name="causa">';
+				. '<select name="causa" aria-label="' . esc_attr( sprintf( /* translators: %s: name of the volunteer. */ __( 'Causa de la baja de %s', 'convoca-members' ), (string) $persona['nombre'] ) ) . '">';
 			foreach ( $causas as $clave => $nombre ) {
 				$html[] = '<option value="' . esc_attr( $clave ) . '">' . esc_html( $nombre ) . '</option>';
 			}
-			$html[] = '</select><input type="text" name="motivo" placeholder="' . esc_attr__( 'Motivo (opcional)', 'convoca-members' ) . '">'
+			$html[] = '</select><input type="text" name="motivo" placeholder="' . esc_attr__( 'Motivo (opcional)', 'convoca-members' ) . '" aria-label="' . esc_attr( sprintf( /* translators: %s: name of the volunteer. */ __( 'Motivo de la baja de %s (opcional)', 'convoca-members' ), (string) $persona['nombre'] ) ) . '">'
 				. '<button class="button">' . esc_html__( 'Desvincular', 'convoca-members' ) . '</button></form>';
 		}
 

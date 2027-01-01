@@ -466,14 +466,16 @@ class Admin_Page extends \Convoca\Core\Admin\Pantalla_Admin {
 					<?php endif; ?>
 					<form id="conv-members-state-form">
 						<input type="hidden" name="post_id" value="<?php echo (int) $post_id; ?>">
-						<select name="nuevo_estado">
+						<label for="conv-new-state"><?php esc_html_e( 'Nuevo estado', 'convoca-members' ); ?></label>
+						<select id="conv-new-state" name="nuevo_estado">
 							<?php foreach ( $transiciones as $target ) : ?>
 								<option value="<?php echo esc_attr( $target ); ?>">
 									<?php echo esc_html( Estados::labels()[ $target ] ); ?>
 								</option>
 							<?php endforeach; ?>
 						</select>
-						<input type="text" name="nota" placeholder="<?php esc_attr_e( 'Nota (opcional)', 'convoca-members' ); ?>" style="margin-top:.5rem;width:100%">
+						<label for="conv-state-nota"><?php esc_html_e( 'Nota (opcional)', 'convoca-members' ); ?></label>
+						<input type="text" id="conv-state-nota" name="nota" placeholder="<?php esc_attr_e( 'Nota (opcional)', 'convoca-members' ); ?>" style="margin-top:.5rem;width:100%">
 						<button type="submit" class="button button-primary" style="margin-top:.5rem"><?php esc_html_e( 'Cambiar estado', 'convoca-members' ); ?></button>
 					</form>
 

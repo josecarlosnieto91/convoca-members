@@ -828,7 +828,7 @@ class Admin_Settings {
 				<h3><?php esc_html_e( 'Añadir Nuevo Plan', 'convoca-members' ); ?></h3>
 				<p><?php esc_html_e( 'Para añadir un plan, guarda primero los cambios actuales.', 'convoca-members' ); ?></p>
 				<div style="text-align: left; max_width: 600px; margin: 0 auto; display: inline-block;">
-					<label><?php esc_html_e( 'ID del Plan (ej: <code>socio-colaborador</code>):', 'convoca-members' ); ?> </label>
+					<label for="new_plan_key"><?php esc_html_e( 'ID del Plan (ej: <code>socio-colaborador</code>):', 'convoca-members' ); ?> </label>
 					<input type="text" id="new_plan_key" placeholder="<?php esc_attr_e( 'slug-unico', 'convoca-members' ); ?>">
 					<button type="button" class="button" onclick="convAddNewPlan()"><?php esc_html_e( 'Añadir', 'convoca-members' ); ?></button>
 				</div>
@@ -885,6 +885,8 @@ class Admin_Settings {
 
 	private function render_single_plan_card( mixed $key, mixed $plan ): void {
 		$active = isset( $plan['active'] ) ? (bool) $plan['active'] : true; // Default active if not set.
+		// Ids únicos por plan para que cada campo tenga su etiqueta asociada (members#230).
+		$id = 'conv-plan-' . (string) preg_replace( '/[^A-Za-z0-9_-]/', '-', (string) $key );
 		?>
 		<div class="conv-plan-card postbox" style="margin-bottom: 20px;">
 			<div class="postbox-header"
@@ -909,43 +911,43 @@ class Admin_Settings {
 				<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
 					<div>
 						<p>
-							<label><strong><?php esc_html_e( 'Nombre visible:', 'convoca-members' ); ?></strong></label>
-							<input type="text" name="convoca_members_plans[<?php echo esc_attr( $key ); ?>][label]"
+							<label for="<?php echo esc_attr( $id ); ?>-label"><strong><?php esc_html_e( 'Nombre visible:', 'convoca-members' ); ?></strong></label>
+							<input type="text" id="<?php echo esc_attr( $id ); ?>-label" name="convoca_members_plans[<?php echo esc_attr( $key ); ?>][label]"
 								value="<?php echo esc_attr( $plan['label'] ); ?>" class="large-text">
 						</p>
 						<div style="display: flex; gap: 10px;">
 							<p style="flex:1;">
-								<label><strong><?php esc_html_e( 'Emoji:', 'convoca-members' ); ?></strong></label>
-								<input type="text" name="convoca_members_plans[<?php echo esc_attr( $key ); ?>][emoji]"
+								<label for="<?php echo esc_attr( $id ); ?>-emoji"><strong><?php esc_html_e( 'Emoji:', 'convoca-members' ); ?></strong></label>
+								<input type="text" id="<?php echo esc_attr( $id ); ?>-emoji" name="convoca_members_plans[<?php echo esc_attr( $key ); ?>][emoji]"
 									value="<?php echo esc_attr( $plan['emoji'] ?? '' ); ?>" class="small-text">
 							</p>
 							<p style="flex:1;">
-								<label><strong><?php esc_html_e( 'Orden:', 'convoca-members' ); ?></strong></label>
-								<input type="number" name="convoca_members_plans[<?php echo esc_attr( $key ); ?>][order]"
+								<label for="<?php echo esc_attr( $id ); ?>-order"><strong><?php esc_html_e( 'Orden:', 'convoca-members' ); ?></strong></label>
+								<input type="number" id="<?php echo esc_attr( $id ); ?>-order" name="convoca_members_plans[<?php echo esc_attr( $key ); ?>][order]"
 									value="<?php echo esc_attr( $plan['order'] ?? 0 ); ?>" class="small-text">
 							</p>
 						</div>
 						<p>
-							<label><strong><?php esc_html_e( 'Descripción:', 'convoca-members' ); ?></strong></label>
-							<textarea name="convoca_members_plans[<?php echo esc_attr( $key ); ?>][description]" rows="2"
+							<label for="<?php echo esc_attr( $id ); ?>-description"><strong><?php esc_html_e( 'Descripción:', 'convoca-members' ); ?></strong></label>
+							<textarea id="<?php echo esc_attr( $id ); ?>-description" name="convoca_members_plans[<?php echo esc_attr( $key ); ?>][description]" rows="2"
 								class="large-text"><?php echo esc_textarea( $plan['description'] ?? '' ); ?></textarea>
 						</p>
 					</div>
 					<div>
 						<div style="display: flex; gap: 10px;">
 							<p style="flex:1;">
-								<label><strong><?php esc_html_e( 'Precio (€):', 'convoca-members' ); ?></strong></label>
-								<input type="number" step="0.01" name="convoca_members_plans[<?php echo esc_attr( $key ); ?>][price]"
+								<label for="<?php echo esc_attr( $id ); ?>-price"><strong><?php esc_html_e( 'Precio (€):', 'convoca-members' ); ?></strong></label>
+								<input type="number" id="<?php echo esc_attr( $id ); ?>-price" step="0.01" name="convoca_members_plans[<?php echo esc_attr( $key ); ?>][price]"
 									value="<?php echo esc_attr( $plan['price'] ); ?>" class="small-text">
 							</p>
 							<p style="flex:1;">
-								<label><strong><?php esc_html_e( 'Horas Voluntariado:', 'convoca-members' ); ?></strong></label>
-								<input type="number" step="0.5" name="convoca_members_plans[<?php echo esc_attr( $key ); ?>][hours]"
+								<label for="<?php echo esc_attr( $id ); ?>-hours"><strong><?php esc_html_e( 'Horas Voluntariado:', 'convoca-members' ); ?></strong></label>
+								<input type="number" id="<?php echo esc_attr( $id ); ?>-hours" step="0.5" name="convoca_members_plans[<?php echo esc_attr( $key ); ?>][hours]"
 									value="<?php echo esc_attr( $plan['hours'] ); ?>" class="small-text">
 							</p>
 							<p style="flex:1;">
-								<label><strong><?php esc_html_e( 'Modalidad:', 'convoca-members' ); ?></strong></label><br>
-								<select name="convoca_members_plans[<?php echo esc_attr( $key ); ?>][modalidad]">
+								<label for="<?php echo esc_attr( $id ); ?>-modalidad"><strong><?php esc_html_e( 'Modalidad:', 'convoca-members' ); ?></strong></label><br>
+								<select id="<?php echo esc_attr( $id ); ?>-modalidad" name="convoca_members_plans[<?php echo esc_attr( $key ); ?>][modalidad]">
 									<?php foreach ( array( 'Numerario', 'Familiar', 'Juvenil' ) as $m ) : ?>
 										<option value="<?php echo esc_attr( $m ); ?>" <?php selected( $plan['modalidad'], $m ); ?>>
 											<?php echo esc_html( $m ); ?>
@@ -973,8 +975,8 @@ class Admin_Settings {
 				</div>
 
 				<p>
-					<label><strong><?php esc_html_e( 'Ventajas (una por línea):', 'convoca-members' ); ?></strong></label>
-					<textarea name="convoca_members_plans[<?php echo esc_attr( $key ); ?>][advantages_raw]" rows="4"
+					<label for="<?php echo esc_attr( $id ); ?>-advantages"><strong><?php esc_html_e( 'Ventajas (una por línea):', 'convoca-members' ); ?></strong></label>
+					<textarea id="<?php echo esc_attr( $id ); ?>-advantages" name="convoca_members_plans[<?php echo esc_attr( $key ); ?>][advantages_raw]" rows="4"
 						class="large-text">
 						<?php
 						$adv = $plan['advantages'] ?? array();
@@ -1062,13 +1064,13 @@ class Admin_Settings {
 					</div>
 					<div class="inside">
 						<p>
-							<label><strong><?php esc_html_e( 'Asunto:', 'convoca-members' ); ?></strong></label>
-							<input type="text" name="tpl_<?php echo esc_attr( $slug ); ?>_subject"
+							<label for="conv-tpl-<?php echo esc_attr( $slug ); ?>-subject"><strong><?php esc_html_e( 'Asunto:', 'convoca-members' ); ?></strong></label>
+							<input type="text" id="conv-tpl-<?php echo esc_attr( $slug ); ?>-subject" name="tpl_<?php echo esc_attr( $slug ); ?>_subject"
 								value="<?php echo esc_attr( $tpl['subject'] ); ?>" class="large-text">
 						</p>
 						<p>
-							<label><strong><?php esc_html_e( 'Cuerpo (HTML permitido):', 'convoca-members' ); ?></strong></label>
-							<textarea name="tpl_<?php echo esc_attr( $slug ); ?>_body" rows="12"><?php echo esc_textarea( $tpl['body'] ); ?></textarea>
+							<label for="conv-tpl-<?php echo esc_attr( $slug ); ?>-body"><strong><?php esc_html_e( 'Cuerpo (HTML permitido):', 'convoca-members' ); ?></strong></label>
+							<textarea id="conv-tpl-<?php echo esc_attr( $slug ); ?>-body" name="tpl_<?php echo esc_attr( $slug ); ?>_body" rows="12"><?php echo esc_textarea( $tpl['body'] ); ?></textarea>
 						</p>
 						<details class="conv-tpl-preview">
 							<summary style="cursor:pointer;font-weight:600;"><?php esc_html_e( '👁️ Ver ejemplo con datos de prueba', 'convoca-members' ); ?></summary>
@@ -1096,7 +1098,8 @@ class Admin_Settings {
 
 			<h2><?php esc_html_e( 'Texto Legal (Declaración Responsable)', 'convoca-members' ); ?></h2>
 			<p class="description"><?php esc_html_e( 'Este texto se mostrará junto a un checkbox obligatorio al final del formulario de voluntariado.', 'convoca-members' ); ?></p>
-			<textarea name="convoca_volunteer_legal_text" rows="10"><?php echo esc_textarea( $legal_text ); ?></textarea>
+			<label for="convoca_volunteer_legal_text" class="screen-reader-text"><?php esc_html_e( 'Texto legal de la Declaración Responsable', 'convoca-members' ); ?></label>
+			<textarea id="convoca_volunteer_legal_text" name="convoca_volunteer_legal_text" rows="10"><?php echo esc_textarea( $legal_text ); ?></textarea>
 
 			<h2 style="margin-top: 40px;"><?php esc_html_e( 'Campos Personalizados', 'convoca-members' ); ?></h2>
 			<p class="description"><?php esc_html_e( 'Estos campos se solicitarán en el formulario de registro de voluntarios. Los campos base (Nombre, DNI, Email, Teléfono) ya están incluidos y no necesitan añadirse aquí.', 'convoca-members' ); ?></p>
@@ -1111,7 +1114,7 @@ class Admin_Settings {
 				<h3><?php esc_html_e( 'Añadir Nuevo Campo', 'convoca-members' ); ?></h3>
 				<p><?php esc_html_e( 'Para añadir un campo, guarda primero los cambios actuales.', 'convoca-members' ); ?></p>
 				<div style="text-align: left; max_width: 600px; margin: 0 auto; display: inline-block;">
-					<label><?php esc_html_e( 'ID del Campo (solo minúsculas y guiones, ej: alergias):', 'convoca-members' ); ?> </label>
+					<label for="new_field_name"><?php esc_html_e( 'ID del Campo (solo minúsculas y guiones, ej: alergias):', 'convoca-members' ); ?> </label>
 					<input type="text" id="new_field_name" placeholder="<?php esc_attr_e( 'id-del-campo', 'convoca-members' ); ?>">
 					<button type="button" class="button" onclick="convAddNewField()"><?php esc_html_e( 'Añadir', 'convoca-members' ); ?></button>
 				</div>
@@ -1172,6 +1175,7 @@ class Admin_Settings {
 
 	private function render_single_field_card( mixed $index, mixed $field ): void {
 		$name = esc_attr( $field['name'] ?? $index );
+		$fid  = 'conv-field-' . (string) preg_replace( '/[^A-Za-z0-9_-]/', '-', (string) $index );
 		?>
 		<div class="conv-field-card postbox" style="margin-bottom: 15px;">
 			<div class="postbox-header" style="padding: 10px; display: flex; justify-content: space-between; align-items: center;">
@@ -1190,12 +1194,12 @@ class Admin_Settings {
 				<div style="display: flex; gap: 20px; align-items: flex-start;">
 					<div style="flex: 1;">
 						<p>
-							<label><strong><?php esc_html_e( 'Etiqueta (Label):', 'convoca-members' ); ?></strong></label><br>
-							<input type="text" name="convoca_volunteer_fields[<?php echo esc_attr( $index ); ?>][label]" value="<?php echo esc_attr( $field['label'] ?? '' ); ?>" class="large-text">
+							<label for="<?php echo esc_attr( $fid ); ?>-label"><strong><?php esc_html_e( 'Etiqueta (Label):', 'convoca-members' ); ?></strong></label><br>
+							<input type="text" id="<?php echo esc_attr( $fid ); ?>-label" name="convoca_volunteer_fields[<?php echo esc_attr( $index ); ?>][label]" value="<?php echo esc_attr( $field['label'] ?? '' ); ?>" class="large-text">
 						</p>
 						<p>
-							<label><strong><?php esc_html_e( 'Tipo de campo:', 'convoca-members' ); ?></strong></label><br>
-							<select name="convoca_volunteer_fields[<?php echo esc_attr( $index ); ?>][type]">
+							<label for="<?php echo esc_attr( $fid ); ?>-type"><strong><?php esc_html_e( 'Tipo de campo:', 'convoca-members' ); ?></strong></label><br>
+							<select id="<?php echo esc_attr( $fid ); ?>-type" name="convoca_volunteer_fields[<?php echo esc_attr( $index ); ?>][type]">
 								<?php
 								$types = array(
 									'text'     => 'Texto corto',
@@ -1222,9 +1226,9 @@ class Admin_Settings {
 					</div>
 					<div style="flex: 1;">
 						<p>
-							<label><strong><?php esc_html_e( 'Opciones (solo para Select):', 'convoca-members' ); ?></strong></label><br>
+							<label for="<?php echo esc_attr( $fid ); ?>-options"><strong><?php esc_html_e( 'Opciones (solo para Select):', 'convoca-members' ); ?></strong></label><br>
 							<span class="description"><?php esc_html_e( 'Una opción por línea. Ej: Sí \\n No \\n Tal vez', 'convoca-members' ); ?></span><br>
-							<textarea name="convoca_volunteer_fields[<?php echo esc_attr( $index ); ?>][options]" rows="4" class="large-text"><?php echo esc_textarea( $field['options'] ?? '' ); ?></textarea>
+							<textarea id="<?php echo esc_attr( $fid ); ?>-options" name="convoca_volunteer_fields[<?php echo esc_attr( $index ); ?>][options]" rows="4" class="large-text"><?php echo esc_textarea( $field['options'] ?? '' ); ?></textarea>
 						</p>
 					</div>
 				</div>

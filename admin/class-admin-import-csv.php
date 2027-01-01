@@ -94,7 +94,8 @@ class Admin_Import_CSV {
 					<?php wp_nonce_field( 'convoca_import_csv' ); ?>
 					<input type="hidden" name="action" value="convoca_import_csv_preview">
 					<div class="convoca-field">
-						<input type="file" name="csv_file" accept=".csv,.xlsx" required>
+						<label for="conv-csv-file"><?php esc_html_e( 'Archivo CSV o XLSX', 'convoca-members' ); ?></label>
+						<input type="file" id="conv-csv-file" name="csv_file" accept=".csv,.xlsx" required>
 					</div>
 					<button type="submit" class="convoca-btn convoca-btn-primary"><?php esc_html_e( 'Previsualizar', 'convoca-members' ); ?></button>
 				</form>
@@ -150,23 +151,25 @@ class Admin_Import_CSV {
 							<label><?php esc_html_e( 'Mapeo de columnas', 'convoca-members' ); ?></label>
 							<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
 								<?php
-								foreach ( array(
-									'nombre'    => 'Nombre',
-									// Los apellidos tienen su propio campo en la ficha (`_convoca_apellidos`) y el carnet y los
-									// documentos los usan: el importador no los ofrecía, así que un censo con la columna
-									// «apellidos» no tenía dónde meterlos (issue #44).
-									'apellidos' => 'Apellidos',
-									'email'     => 'Email',
-									'dni'       => 'DNI',
-									'plan'      => 'Plan',
-									'telefono'  => 'Teléfono',
-									'direccion' => 'Dirección',
-									'municipio' => 'Municipio',
-								) as $field => $label ) :
+								foreach (
+									array(
+										'nombre'    => 'Nombre',
+										// Los apellidos tienen su propio campo en la ficha (`_convoca_apellidos`) y el carnet y los
+										// documentos los usan: el importador no los ofrecía, así que un censo con la columna
+										// «apellidos» no tenía dónde meterlos (issue #44).
+										'apellidos' => 'Apellidos',
+										'email'     => 'Email',
+										'dni'       => 'DNI',
+										'plan'      => 'Plan',
+										'telefono'  => 'Teléfono',
+										'direccion' => 'Dirección',
+										'municipio' => 'Municipio',
+									) as $field => $label
+								) :
 									?>
 									<div>
-										<label style="font-size:12px;">→ <?php echo esc_html( $label ); ?></label>
-										<select name="map[<?php echo esc_attr( $field ); ?>]" style="width:100%;">
+										<label for="conv-map-<?php echo esc_attr( $field ); ?>" style="font-size:12px;">→ <?php echo esc_html( $label ); ?></label>
+										<select id="conv-map-<?php echo esc_attr( $field ); ?>" name="map[<?php echo esc_attr( $field ); ?>]" style="width:100%;">
 											<option value="">— <?php esc_html_e( 'Ignorar', 'convoca-members' ); ?> —</option>
 											<?php foreach ( $preview['headers'] as $h ) : ?>
 												<option value="<?php echo esc_attr( $h ); ?>" <?php selected( strtolower( $h ), $field ); ?>><?php echo esc_html( $h ); ?></option>

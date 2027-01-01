@@ -113,3 +113,9 @@ if (!function_exists('wp_enqueue_media')) {
         $GLOBALS['_cm_media_encolada'] = true;
     }
 }
+// settings_fields() lo usan las pestañas de Ajustes al pintarse (Campos Voluntariado, Planes).
+if (!function_exists('settings_fields')) {
+    function settings_fields($grupo) {
+        echo '<input type="hidden" name="option_page" value="' . esc_attr($grupo) . '">';
+    }
+}
