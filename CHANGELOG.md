@@ -1,3 +1,27 @@
+## [2.16.62] — 2027-01-01
+
+### Corregido
+
+- **#223** — Desinstalar deja huérfanos los CPT proyecto, registro_hora y convoca_documento y la carpeta uploads/convoca-documentos
+- **#224** — uninstall.php no borra convoca_email_templates_locale ni convoca_email_templates_version
+- **#225** — La tabla convoca_cifrado_previo sobrevive a la desinstalación
+- **#226** — La suite de integración no prueba WordPress y ABSPATH se define dos veces
+- **#227** — La matriz de PHPUnit en CI no cubre PHP 8.4/8.5
+- **#228** — 14 fichas con estado legacy «pendiente»: «Cambiar estado» sale vacío
+- **#231** — 96 fichas con plan legacy «plata»/«oro» abren el editor en «— Seleccionar —» y guardar borra el plan
+- **#232** — La barra de contadores dice «Pendientes 0» con 14 fichas en estado «pendiente»
+- **#229** — Colisión del id #conv-state-form con convoca-enroll: dos peticiones y un alert falso de «sesión caducada»
+- **#230** — Formularios de admin sin etiqueta asociada en Planes, Plantillas de Email, Voluntarios, Campos Voluntariado, ficha e Importar CSV
+- **#234** — Voluntarios: reflujo a 1624 px (CSS dentro de un @media sin cerrar), activos en dos tablas y tres estados vacíos
+- **#233** — Contraste por debajo de AA en la lista, badges, botón de plantilla CSV, Escritorio y errores del alta
+- **#235** — Importar CSV acepta un fichero que no es CSV, dice «0 filas detectadas» sin aviso y el botón de plantilla parece deshabilitado
+- **#236** — Alta de socio: «600 000 001» se marca en rojo como inválido al salir del campo aunque el paso avanza
+- **#237** — Voluntariado: la Declaración Responsable obligatoria no tiene texto ni enlace y la validación no marca aria-invalid ni mueve el foco
+- **#238** — Dos puertas de acceso: con la sesión de WordPress abierta, /mi-area/ sigue pidiendo credenciales y /mi-perfil/ manda a wp-login.php
+- **#239** — Jerarquía de encabezados en admin y Mi área: botones dentro del h1, saltos h1→h3 y dos h1
+- **#240** — El listado de socios aprieta 13 columnas a 1440: «Consentimi ento», correos en tres líneas y acciones apiladas
+- **#241** — Coherencia: h1 de Voluntarios con el nombre del sitio, logo de cliente en Ajustes y «Añadir horas»/«Añadir proyecto» en el submenú
+
 ## [2.16.61] — 2026-12-22
 
 ### Corregido

@@ -163,8 +163,8 @@ class Mi_Area {
 		<div class="convoca-renovar card glass">
 			<h2><?php esc_html_e( 'Renovación de membresía', 'convoca-members' ); ?></h2>
 			<p><strong><?php esc_html_e( 'Socio/a:', 'convoca-members' ); ?></strong> <?php echo esc_html( isset( $miembro->post_title ) ? (string) $miembro->post_title : '' ); ?></p>
-			<p><strong><?php esc_html_e( 'Plan:', 'convoca-members' ); ?></strong> <?php echo esc_html( ucfirst( $plan_key ) ); ?></p>
-			<p><strong><?php esc_html_e( 'Estado:', 'convoca-members' ); ?></strong> <span class="badge state-<?php echo esc_attr( $estado ); ?>"><?php echo esc_html( ucfirst( $estado ) ); ?></span></p>
+			<p><strong><?php esc_html_e( 'Plan:', 'convoca-members' ); ?></strong> <?php echo esc_html( CPT_Miembro::etiqueta_plan( (string) $plan_key ) ); ?></p>
+			<p><strong><?php esc_html_e( 'Estado:', 'convoca-members' ); ?></strong> <span class="badge state-<?php echo esc_attr( Estados::normalizar( (string) $estado ) ); ?>"><?php echo esc_html( Estados::etiqueta( (string) $estado ) ); ?></span></p>
 			<?php if ( $renovacion ) : ?>
 				<p><strong><?php esc_html_e( 'Próxima renovación:', 'convoca-members' ); ?></strong> <?php echo esc_html( $renovacion ); ?></p>
 			<?php endif; ?>
@@ -459,7 +459,7 @@ class Mi_Area {
 		?>
 		<header class="conv-panel-header">
 			<div>
-				<h1><?php /* translators: %s es el nombre de la persona socia. */ printf( esc_html__( '¡Hola, %s!', 'convoca-members' ), '<span>' . esc_html( (string) $post->post_title ) . '</span>' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- el nombre va escapado y el span es literal. ?></h1>
+				<h2><?php /* translators: %s es el nombre de la persona socia. */ printf( esc_html__( '¡Hola, %s!', 'convoca-members' ), '<span>' . esc_html( (string) $post->post_title ) . '</span>' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- el nombre va escapado y el span es literal. ?></h2>
 				<p class="subtitle"><?php esc_html_e( 'Bienvenido a tu panel de socio de Convoca.', 'convoca-members' ); ?></p>
 				<?php $this->render_condiciones( $member_id ); ?>
 			</div>
@@ -566,8 +566,11 @@ class Mi_Area {
 				<?php $this->render_navegacion_panel(); ?>
 
 				<!-- Content -->
-				<main class="conv-panel-content card-glass" id="conv-main-content" role="tabpanel" aria-labelledby="conv-tab-profile">
-					<div class="conv-spinner"></div>
+				<?php // `role="tabpanel"` va en el div, no en `<main>`: axe lo marca como aria-allowed-role (members#239). ?>
+				<main class="conv-panel-content card-glass">
+					<div id="conv-main-content" role="tabpanel" aria-labelledby="conv-tab-profile">
+						<div class="conv-spinner"></div>
+					</div>
 				</main>
 			</div>
 		</div>
@@ -581,31 +584,43 @@ class Mi_Area {
 	public function render_perfil(): string {
 		self::enqueue_front_assets();
 
-		if ( ! is_user_logged_in() ) {
+		// Una sola entrada (members#238): con sesión de socio (cookie) o con la de WordPress y la
+		// ficha vinculada, se ve el perfil; sin ninguna, el enlace lleva al acceso de Mi área y no
+		// a wp-login.php, que era un segundo formulario distinto.
+		$member_id = Member_Auth::get_current_member_id();
+		$email     = '';
+
+		if ( $member_id > 0 ) {
+			$ficha   = get_post( $member_id );
+			$members = $ficha ? array( $ficha ) : array();
+			if ( $ficha ) {
+				$email = (string) get_post_meta( $member_id, '_convoca_email', true );
+			}
+		} elseif ( is_user_logged_in() ) {
+			$current_user = wp_get_current_user();
+			$email        = $current_user->user_email;
+
+			// 1. Get member record.
+			$members = get_posts(
+				array(
+					'post_type'      => 'miembro',
+					'posts_per_page' => 1,
+					'meta_query'     => array(
+						array(
+							'key'   => '_convoca_email',
+							'value' => $email,
+						),
+					),
+				)
+			);
+		} else {
 			return sprintf(
 				'<div class="conv-profile-login">%s <a href="%s" class="button">%s</a></div>',
 				__( 'Inicia sesión para ver tu perfil.', 'convoca-members' ),
-				wp_login_url( (string) get_permalink() ),
+				esc_url( self::url_area() ),
 				__( 'Iniciar sesión', 'convoca-members' )
 			);
 		}
-
-		$current_user = wp_get_current_user();
-		$email        = $current_user->user_email;
-
-		// 1. Get member record.
-		$members = get_posts(
-			array(
-				'post_type'      => 'miembro',
-				'posts_per_page' => 1,
-				'meta_query'     => array(
-					array(
-						'key'   => '_convoca_email',
-						'value' => $email,
-					),
-				),
-			)
-		);
 
 		$member_html = '';
 		if ( ! empty( $members ) ) {
@@ -623,10 +638,10 @@ class Mi_Area {
 				</div>',
 				__( 'Tu condición de socio/a', 'convoca-members' ),
 				__( 'Estado', 'convoca-members' ),
-				esc_attr( $estado ),
-				esc_html( ucfirst( $estado ) ),
+				esc_attr( Estados::normalizar( (string) $estado ) ),
+				esc_html( Estados::etiqueta( (string) $estado ) ),
 				__( 'Plan', 'convoca-members' ),
-				esc_html( ucfirst( $plan ) ),
+				esc_html( CPT_Miembro::etiqueta_plan( (string) $plan ) ),
 				__( 'Próxima renovación', 'convoca-members' ),
 				esc_html( $renovacion )
 			);

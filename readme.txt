@@ -4,7 +4,7 @@ Tags: members, volunteers, membership, certificates, associations
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 2.16.61
+Stable tag: 2.16.62
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -49,6 +49,10 @@ This plugin may contact getconvoca.app to validate PRO licenses, only when a key
 3. Activate the plugin from the Plugins menu
 
 == Changelog ==
+
+= 2.16.62 =
+
+* Correcciones del banco convoca-2027: desinstalacion (CPT propios, carpeta de documentos, opciones de plantillas y tabla de copia), integracion real con WordPress, PHP 8.4/8.5 en CI y fichas con estado legado «pendiente».
 
 = 2.16.61 =
 

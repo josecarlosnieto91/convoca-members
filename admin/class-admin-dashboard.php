@@ -77,7 +77,7 @@ class Admin_Dashboard {
 		// Alerts section.
 		if ( ! empty( $alerts ) ) {
 			echo '<div class="conv-dash-alerts">';
-			echo '<h4>' . esc_html__( '⚡ Requiere atención', 'convoca-members' ) . '</h4>';
+			echo '<h3>' . esc_html__( '⚡ Requiere atención', 'convoca-members' ) . '</h3>';
 			echo '<ul>';
 			foreach ( $alerts as $alert ) {
 				printf(
@@ -97,7 +97,7 @@ class Admin_Dashboard {
 		// Recent events.
 		if ( ! empty( $recent ) ) {
 			echo '<div class="conv-dash-recent">';
-			echo '<h4>' . esc_html__( '📋 Actividad reciente', 'convoca-members' ) . '</h4>';
+			echo '<h3>' . esc_html__( '📋 Actividad reciente', 'convoca-members' ) . '</h3>';
 			echo '<table class="conv-dash-table">';
 			foreach ( $recent as $event ) {
 				printf(
@@ -149,14 +149,25 @@ class Admin_Dashboard {
 	private static function contar_por_estado( string $estado ): int {
 		global $wpdb;
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- contador de panel, se refresca al abrirlo.
+		// El valor legado (`pendiente`) también es `pendiente_documentacion` (members#232): si no se
+		// suma aquí, el aviso del Escritorio y la barra del listado se contradicen con la tabla.
+		$valores = array( $estado );
+		foreach ( \Convoca\Members\Estados::ESTADOS_LEGADOS as $legado => $valido ) {
+			if ( $valido === $estado ) {
+				$valores[] = $legado;
+			}
+		}
+		$marcadores = implode( ', ', array_fill( 0, count( $valores ), '%s' ) );
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- marcadores generados, no datos.
 		return (int) $wpdb->get_var(
 			$wpdb->prepare(
+				// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- marcadores generados, no datos.
 				"SELECT COUNT(*) FROM {$wpdb->posts} p
                  JOIN {$wpdb->postmeta} pm ON p.ID = pm.post_id
                  WHERE p.post_type = 'miembro' AND p.post_status = 'publish'
-                 AND pm.meta_key = '_convoca_estado_miembro' AND pm.meta_value = %s",
-				$estado
+                 AND pm.meta_key = '_convoca_estado_miembro' AND pm.meta_value IN ( {$marcadores} )",
+				$valores
 			)
 		);
 	}
@@ -420,10 +431,10 @@ class Admin_Dashboard {
         }
         .conv-dash-stat__icon { display: block; font-size: 20px; margin-bottom: 4px; }
         .conv-dash-stat__value { display: block; font-size: 22px; font-weight: 700; color: #2c5e3e; }
-        .conv-dash-stat__label { display: block; font-size: 11px; color: #6c757d; margin-top: 2px; }
+        .conv-dash-stat__label { display: block; font-size: 11px; color: #50575e; margin-top: 2px; }
 
         .conv-dash-alerts { margin-bottom: 15px; }
-        .conv-dash-alerts h4 { margin: 0 0 8px; font-size: 14px; }
+        .conv-dash-alerts h3 { margin: 0 0 8px; font-size: 14px; }
         .conv-dash-alerts ul { margin: 0; padding: 0; list-style: none; }
         .conv-dash-alerts li {
             padding: 8px 12px;
@@ -437,6 +448,8 @@ class Admin_Dashboard {
         .conv-dash-alerts li a { margin-left: auto; font-size: 12px; text-decoration: none; }
         .conv-alert--warning { background: #fff3cd; border: 1px solid #ffc107; }
         .conv-alert--error { background: #f8d7da; border: 1px solid #f5c6cb; }
+        /* El enlace del aviso heredaba el azul de marca sobre rosa (4,2:1, members#233). */
+        .conv-alert--error a { color: #1e40af; }
         .conv-alert--info { background: #d1ecf1; border: 1px solid #bee5eb; }
 
         .conv-dash-ok {
@@ -449,11 +462,11 @@ class Admin_Dashboard {
         }
 
         .conv-dash-recent { margin-bottom: 15px; }
-        .conv-dash-recent h4 { margin: 0 0 8px; font-size: 14px; }
+        .conv-dash-recent h3 { margin: 0 0 8px; font-size: 14px; }
         .conv-dash-table { width: 100%; border-collapse: collapse; font-size: 12px; }
         .conv-dash-table tr { border-bottom: 1px solid #f0f0f0; }
         .conv-dash-table td { padding: 5px 0; }
-        .conv-dash-time { color: #6c757d; white-space: nowrap; width: 80px; }
+        .conv-dash-time { color: #50575e; white-space: nowrap; width: 80px; }
 
         .conv-dash-links { padding-top: 10px; border-top: 1px solid #e9ecef; }
         .conv-dash-links .button { font-size: 12px; }

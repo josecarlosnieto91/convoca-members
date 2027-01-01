@@ -8,7 +8,9 @@
     if (!convAdmin) return;
 
     /* ── Quick state change ──────────────────────── */
-    const stateForm = document.getElementById('conv-state-form');
+    // Id propio de Members (`conv-members-state-form`): el de antes lo busca convoca-enroll en todo el
+    // admin, así que un clic disparaba dos peticiones y un alert falso de sesión caducada (members#229).
+    const stateForm = document.getElementById('conv-members-state-form');
     if (stateForm) {
         stateForm.addEventListener('submit', function (e) {
             e.preventDefault();
@@ -25,7 +27,17 @@
             convAdmin.ajaxPost('convoca_change_state', fd, nonce,
                 (res) => { location.reload(); },
                 (res) => {
-                    alert(res.data?.message || res.data || 'Error al cambiar el estado.');
+                    // Aviso dentro de la página (members#229): el alert() nativo no dice qué hacer.
+                    let aviso = document.getElementById('conv-members-state-error');
+                    if (!aviso) {
+                        aviso = document.createElement('p');
+                        aviso.id = 'conv-members-state-error';
+                        aviso.className = 'convoca-alert convoca-alert--danger';
+                        aviso.setAttribute('role', 'alert');
+                        stateForm.parentNode.insertBefore(aviso, stateForm);
+                    }
+                    aviso.textContent = res.data?.message || res.data || 'No se ha podido cambiar el estado. Recarga la página e inténtalo de nuevo.';
+                    aviso.style.display = 'block';
                     if (submitBtn) {
                         submitBtn.disabled = false;
                         submitBtn.textContent = 'Cambiar estado';

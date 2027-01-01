@@ -225,12 +225,31 @@ class Admin_List extends \WP_List_Table {
 		$get_data      = wp_unslash( $_GET );
 		$estado_filter = sanitize_text_field( $get_data['estado_filter'] ?? '' );
 		if ( $estado_filter ) {
-			$mq_filtros[] = array(
-				array(
-					'key'   => '_convoca_estado_miembro',
-					'value' => $estado_filter,
-				),
-			);
+			// El estado legado `pendiente` cuenta como `pendiente_documentacion` en la barra y en el
+			// widget (members#232); el filtro tiene que encontrarlo igual.
+			$valores = array( $estado_filter );
+			foreach ( Estados::ESTADOS_LEGADOS as $legado => $vigente ) {
+				if ( $vigente === $estado_filter ) {
+					$valores[] = $legado;
+				}
+			}
+			if ( count( $valores ) > 1 ) {
+				$clausula = array( 'relation' => 'OR' );
+				foreach ( $valores as $valor ) {
+					$clausula[] = array(
+						'key'   => '_convoca_estado_miembro',
+						'value' => $valor,
+					);
+				}
+				$mq_filtros[] = $clausula;
+			} else {
+				$mq_filtros[] = array(
+					array(
+						'key'   => '_convoca_estado_miembro',
+						'value' => $estado_filter,
+					),
+				);
+			}
 		}
 
 		// Filter by tipo.
@@ -489,7 +508,7 @@ class Admin_List extends \WP_List_Table {
 		}
 
 		$status = get_post_meta( $item->ID, '_convoca_estado_miembro', true );
-		$html   = '<span style="color:#999;font-style:italic">' . __( 'Sin asignar', 'convoca-members' ) . '</span>';
+		$html   = '<span style="color:#50575e;font-style:italic">' . __( 'Sin asignar', 'convoca-members' ) . '</span>';
 
 		if ( $status === 'activo' && current_user_can( 'convoca_export_members' ) ) {
 			$repair_url = wp_nonce_url(
@@ -528,7 +547,7 @@ class Admin_List extends \WP_List_Table {
 			$confirmar          = in_array( $status, array( 'suspendido', 'baja_solicitada' ), true )
 				? ' onclick="return confirm(\'' . esc_js( __( '¿Reactivar esta ficha como socio activo?', 'convoca-members' ) ) . '\');"'
 				: '';
-			$actions['approve'] = '<a href="' . esc_url( $approve_url ) . '" style="color:#00a32a"' . $confirmar . ' aria-label="' . esc_attr(
+			$actions['approve'] = '<a href="' . esc_url( $approve_url ) . '" style="color:#0a7c3f"' . $confirmar . ' aria-label="' . esc_attr(
 				sprintf(
 				/* translators: %s: member name */
 					__( 'Aprobar alta de %s', 'convoca-members' ),
@@ -554,8 +573,11 @@ class Admin_List extends \WP_List_Table {
 			) . '">' . esc_html__( '⚠ Reconciliar', 'convoca-members' ) . '</a>';
 		}
 
-		// PDF Card action.
-		$actions['card'] = '<a href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=convoca_pdf_card&member_id=' . $item->ID ), 'convoca_pdf_card_' . $item->ID ) ) . '" target="_blank" aria-label="' . esc_attr(
+		// PDF Card action. La clave de la acción es `tarjeta` y no `card`: WordPress pinta cada
+		// acción como `<span class="clave">` y `forms.css` da a `.card` 255 px de ancho mínimo con
+		// borde y margen, así que la acción «🪪 Tarjeta» ocupaba media fila y la estiraba a 3
+		// líneas (members#240).
+		$actions['tarjeta'] = '<a href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=convoca_pdf_card&member_id=' . $item->ID ), 'convoca_pdf_card_' . $item->ID ) ) . '" target="_blank" aria-label="' . esc_attr(
 			sprintf(
 			/* translators: %s: member name */
 				__( 'Ver tarjeta de %s', 'convoca-members' ),
@@ -597,7 +619,7 @@ class Admin_List extends \WP_List_Table {
 		if ( ! $email ) {
 			return '—';
 		}
-		return '<a href="mailto:' . esc_attr( $email ) . '">' . esc_html( $email ) . '</a>';
+		return '<a href="mailto:' . esc_attr( $email ) . '" title="' . esc_attr( $email ) . '">' . esc_html( $email ) . '</a>';
 	}
 
 	public function column_telefono( mixed $item ): string {
@@ -611,13 +633,13 @@ class Admin_List extends \WP_List_Table {
 	public function column_whatsapp( mixed $item ): string {
 		$has_wa = get_post_meta( $item->ID, '_convoca_whatsapp', true );
 		if ( $has_wa === 'no' ) {
-			return '<span style="color:#999">' . esc_html__( 'No', 'convoca-members' ) . '</span>';
+			return '<span style="color:#50575e">' . esc_html__( 'No', 'convoca-members' ) . '</span>';
 		}
 
 		$wa_url = CPT_Miembro::whatsapp_link( $item->ID, self::WA_MSG );
 		if ( $wa_url ) {
 			return '<a href="' . esc_url( $wa_url ) . '" target="_blank" rel="noopener" '
-				. 'style="color:#25D366;font-weight:600" title="Abrir chat en WhatsApp">📱 Enviar</a>';
+				. 'style="color:#0a6b32;font-weight:600" title="Abrir chat en WhatsApp">📱 Enviar</a>';
 		}
 
 		return $has_wa === 'si' ? '✅' : '—';
@@ -728,7 +750,8 @@ class Admin_List extends \WP_List_Table {
 
 		$texto = esc_html( $consentimiento['fecha'] );
 		if ( '' !== $consentimiento['version'] ) {
-			$texto .= '<br><small>' . esc_html( sprintf( /* translators: %s: version of the accepted text. */ __( 'texto v%s', 'convoca-members' ), $consentimiento['version'] ) ) . '</small>';
+			// En una línea (members#240): antes fecha, versión y enlace se apilaban en tres renglones.
+			$texto .= ' · <small>' . esc_html( sprintf( /* translators: %s: version of the accepted text. */ __( 'texto v%s', 'convoca-members' ), $consentimiento['version'] ) ) . '</small>';
 		}
 
 		return $texto . $this->enlace_consentimiento( (int) $item->ID );
@@ -738,8 +761,7 @@ class Admin_List extends \WP_List_Table {
 		$plan = get_post_meta( $item->ID, '_convoca_plan', true );
 		$sub  = get_post_meta( $item->ID, '_convoca_sub_plan', true );
 		$key  = $sub ?: $plan;
-		$data = CPT_Miembro::get_plan( $key );
-		return esc_html( ( $data && isset( $data['label'] ) ) ? $data['label'] : ucfirst( $key ?: '—' ) );
+		return esc_html( CPT_Miembro::etiqueta_plan( (string) $key ) );
 	}
 
 	public function column_cuota( mixed $item ): string {
@@ -800,7 +822,7 @@ class Admin_List extends \WP_List_Table {
 		$registrado = GDPR_Tools::etiqueta_consentimiento( $miembro )['registrado'];
 
 		return sprintf(
-			'<br><a href="%s">%s</a>',
+			' · <a href="%s">%s</a>',
 			esc_url(
 				wp_nonce_url(
 					admin_url( 'admin-post.php?action=convoca_registrar_consentimiento&miembro=' . $miembro ),

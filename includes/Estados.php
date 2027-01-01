@@ -40,6 +40,51 @@ class Estados {
 		'baja',
 	);
 
+	/**
+	 * Valores guardados en instalaciones antiguas que se leen como un estado válido.
+	 *
+	 * El censo de producción trae fichas con `pendiente` a secas, que no está en la máquina de estados:
+	 * el desplegable «Cambiar estado» salía vacío y el cambio respondía «Estado no válido.» (members#228).
+	 * Se normaliza al leer (ficha, insignia, transiciones) y la migración 2.16.62 deja el censo limpio.
+	 *
+	 * @var array<string, string>
+	 */
+	public const ESTADOS_LEGADOS = array(
+		'pendiente' => 'pendiente_documentacion',
+	);
+
+	/**
+	 * Traduce un valor guardado a su estado válido (o lo devuelve tal cual si ya lo es).
+	 *
+	 * @param string $estado Valor guardado.
+	 * @return string Estado de `Estados::STATES` o el valor original si es desconocido.
+	 */
+	public static function normalizar( string $estado ): string {
+		$estado = trim( $estado );
+		return self::ESTADOS_LEGADOS[ $estado ] ?? $estado;
+	}
+
+	/**
+	 * Categoría de marcador a la que va un estado (barra de contadores y widget del Escritorio).
+	 *
+	 * @param string $estado Valor guardado.
+	 * @return string `activo`, `pendiente`, `baja` u `otro`.
+	 */
+	public static function categoria( string $estado ): string {
+		$estado = self::normalizar( $estado );
+
+		if ( 'activo' === $estado ) {
+			return 'activo';
+		}
+		if ( in_array( $estado, array( 'pendiente_documentacion', 'pendiente_pago' ), true ) ) {
+			return 'pendiente';
+		}
+		if ( 'baja' === $estado ) {
+			return 'baja';
+		}
+		return 'otro';
+	}
+
 	/** Allowed transitions: from => [ to, to, … ] */
 	public const TRANSITIONS = array(
 		'pendiente_documentacion' => array( 'pendiente_pago', 'activo', 'baja' ),
@@ -59,6 +104,7 @@ class Estados {
 	 * @return bool
 	 */
 	public static function permite( string $desde, string $hasta ): bool {
+		$desde = self::normalizar( $desde );
 		return in_array( $hasta, self::TRANSITIONS[ $desde ] ?? array(), true );
 	}
 
@@ -76,6 +122,11 @@ class Estados {
 			'baja_solicitada'         => __( 'Baja solicitada', 'convoca-members' ),
 			'baja'                    => __( 'Baja', 'convoca-members' ),
 		);
+	}
+
+	public static function etiqueta( string $estado ): string {
+		$estado = self::normalizar( $estado );
+		return self::labels()[ $estado ] ?? $estado;
 	}
 
 	/** Badge CSS classes (matching theme). */
@@ -122,28 +173,19 @@ class Estados {
 			return new \WP_Error( 'invalid_state', __( 'Estado no válido.', 'convoca-members' ) );
 		}
 
-		$old = get_post_meta( $post_id, '_convoca_estado_miembro', true );
+		$old_raw = get_post_meta( $post_id, '_convoca_estado_miembro', true );
+		$old     = self::normalizar( (string) $old_raw );
 
 		if ( $old === $nuevo ) {
+			self::limpiar_legado( $post_id, $old, (string) $old_raw );
 			$release();
 			return true; // No-op if already in that state and state was set.
 		}
 
-		// Validate transition if not first state.
-		if ( ! empty( $old ) ) {
-			$allowed = self::TRANSITIONS[ $old ] ?? array();
-			if ( ! in_array( $nuevo, $allowed, true ) ) {
-				$release();
-				return new \WP_Error(
-					'invalid_transition',
-					sprintf(
-						/* translators: %1$s: current state, %2$s: target state */
-						__( 'Transición no permitida: %1$s → %2$s', 'convoca-members' ),
-						self::labels()[ $old ] ?? $old,
-						self::labels()[ $nuevo ] ?? $nuevo
-					)
-				);
-			}
+		$error = self::error_de_transicion( $old, $nuevo );
+		if ( null !== $error ) {
+			$release();
+			return $error;
 		}
 
 		$old_log = ! empty( $old ) ? $old : 'NUEVO';
@@ -175,6 +217,44 @@ class Estados {
 		}
 
 		return true;
+	}
+
+	/**
+	 * Mismo estado, pero guardado con un valor legado: se deja el censo limpio al pasar por aquí.
+	 *
+	 * @param int    $post_id  Miembro post ID.
+	 * @param string $old      Estado normalizado.
+	 * @param string $old_raw  Valor tal cual estaba guardado.
+	 */
+	private static function limpiar_legado( int $post_id, string $old, string $old_raw ): void {
+		if ( $old_raw !== $old && '' !== $old_raw ) {
+			update_post_meta( $post_id, '_convoca_estado_miembro', $old );
+		}
+	}
+
+	/**
+	 * Error de transición no permitida, o null si la transición se permite (o es el primer estado).
+	 *
+	 * @param string $old   Estado actual normalizado.
+	 * @param string $nuevo Estado destino.
+	 */
+	private static function error_de_transicion( string $old, string $nuevo ): ?\WP_Error {
+		if ( empty( $old ) ) {
+			return null;
+		}
+		$allowed = self::TRANSITIONS[ $old ] ?? array();
+		if ( in_array( $nuevo, $allowed, true ) ) {
+			return null;
+		}
+		return new \WP_Error(
+			'invalid_transition',
+			sprintf(
+				/* translators: %1$s: current state, %2$s: target state */
+				__( 'Transición no permitida: %1$s → %2$s', 'convoca-members' ),
+				self::labels()[ $old ] ?? $old,
+				self::labels()[ $nuevo ] ?? $nuevo
+			)
+		);
 	}
 
 	private static function log( int $post_id, string $old, string $nuevo, string $note ): void {
@@ -259,6 +339,7 @@ class Estados {
 	 * Get badge HTML for a state.
 	 */
 	public static function badge_html( string $state ): string {
+		$state = self::normalizar( $state );
 		$class = self::BADGE_CLASSES[ $state ] ?? 'convoca-badge';
 		$label = self::labels()[ $state ] ?? $state;
 		return '<span class="' . esc_attr( $class ) . '">' . esc_html( $label ) . '</span>';

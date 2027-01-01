@@ -149,7 +149,10 @@ class Admin_Page extends \Convoca\Core\Admin\Pantalla_Admin {
 	/* ── Assets ────────────────────────────────── */
 
 	public function enqueue_assets( string $hook ): void {
-		if ( ! str_contains( $hook, 'conv-members' ) ) {
+		// La pantalla de importar CSV tiene el hook `miembros_page_conv-import-csv` (no lleva
+		// «conv-members» en el nombre) y se quedaba sin la hoja del plugin: el botón «Descargar
+		// plantilla CSV» salía con el par de Core (1,05:1) (members#233, members#235).
+		if ( ! str_contains( $hook, 'conv-members' ) && ! str_contains( $hook, 'conv-import-csv' ) ) {
 			return;
 		}
 		wp_enqueue_style(
@@ -201,15 +204,22 @@ class Admin_Page extends \Convoca\Core\Admin\Pantalla_Admin {
 			echo '<div class="notice notice-error is-dismissible"><p>' . esc_html__( 'Error al procesar la acción. Inténtalo de nuevo.', 'convoca-members' ) . '</p></div>';
 		}
 
-		$list = new Admin_List();
-		$list->prepare_items();
 		$is_voluntarios = ! empty( $_GET['voluntarios'] ) || ( isset( $_GET['page'] ) && $_GET['page'] === 'conv-members-voluntarios' );
+		// La pantalla de Voluntarios ya pinta el circuito con todas las personas voluntarias
+		// (`Circuito_Voluntariado::personas()`); el listado de socios del pie filtra por
+		// `_convoca_es_voluntario=1` y repetía a las mismas 20 personas (members#234). En esa
+		// pantalla no se imprime el listado filtrado.
+		$list = null;
+		if ( ! $is_voluntarios ) {
+			$list = new Admin_List();
+			$list->prepare_items();
+		}
 		?>
 		<div class="wrap conv-members-page">
 			<h1 class="wp-heading-inline">
 				<?php
 				if ( $is_voluntarios ) :
-					echo esc_html( get_bloginfo( 'name' ) ) . ' — '; esc_html_e( 'Voluntarios', 'convoca-members' ); else :
+					esc_html_e( 'Voluntarios', 'convoca-members' ); else :
 						esc_html_e( 'Miembros Convoca', 'convoca-members' ); endif;
 					?>
 			</h1>
@@ -220,44 +230,43 @@ class Admin_Page extends \Convoca\Core\Admin\Pantalla_Admin {
 
 			<?php if ( $is_voluntarios ) : ?>
 				<?php
-				// Gestión de voluntariado (solicitudes + activos) en la misma página
-				// que el listado: antes eran dos entradas de menú distintas.
+				// Gestión de voluntariado (solicitudes, circuito y activos) en la misma página. Aquí
+				// no se pinta además el listado de socios filtrado: repetía a los mismos voluntarios.
 				Admin_Voluntariado::render_management();
 				?>
-				<hr style="margin:32px 0;">
+			<?php else : ?>
+				<!-- Stats bar -->
+				<?php $this->render_stats_bar(); ?>
+
+				<!-- Filters -->
+				<form method="get">
+					<input type="hidden" name="page" value="conv-members">
+					<?php wp_nonce_field( 'bulk-members', '_convoca_nonce', true, false ); ?>
+					<?php $list->search_box( __( 'Buscar', 'convoca-members' ), 'conv-search' ); ?>
+					<?php $list->display(); ?>
+				</form>
+
+				<!-- CSV / PDF export -->
+				<p style="margin-top:1rem">
+					<button type="button" id="conv-csv-export-btn"
+						class="convoca-btn convoca-btn-outline">📥
+						<?php esc_html_e( 'Exportar CSV', 'convoca-members' ); ?>
+					</button>
+					<?php if ( \Convoca\Core\License_Manager::has_pro( 'pdf_memories' ) && current_user_can( 'convoca_export_members' ) ) : ?>
+					<a href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=convoca_export_members_pdf' ), 'convoca_export_members_pdf' ) ); ?>"
+						class="convoca-btn convoca-btn-outline" style="margin-left:5px;">📄
+						<?php esc_html_e( 'Exportar PDF', 'convoca-members' ); ?>
+					</a>
+					<?php else : ?>
+					<a href="<?php echo esc_url( admin_url( 'admin.php?page=convoca-license' ) ); ?>"
+						class="convoca-btn convoca-btn-outline convoca-btn--pro" style="margin-left:5px;" title="<?php esc_attr_e( 'Disponible en PRO', 'convoca-members' ); ?>">🔒
+						<?php esc_html_e( 'Exportar PDF (PRO)', 'convoca-members' ); ?>
+					</a>
+					<?php endif; ?>
+				</p>
+
+				<?php $this->render_csv_modal(); ?>
 			<?php endif; ?>
-
-			<!-- Stats bar -->
-			<?php $this->render_stats_bar(); ?>
-
-			<!-- Filters -->
-			<form method="get">
-				<input type="hidden" name="page" value="conv-members">
-				<?php wp_nonce_field( 'bulk-members', '_convoca_nonce', true, false ); ?>
-				<?php $list->search_box( __( 'Buscar', 'convoca-members' ), 'conv-search' ); ?>
-				<?php $list->display(); ?>
-			</form>
-
-			<!-- CSV / PDF export -->
-			<p style="margin-top:1rem">
-				<button type="button" id="conv-csv-export-btn"
-					class="convoca-btn convoca-btn-outline">📥
-					<?php esc_html_e( 'Exportar CSV', 'convoca-members' ); ?>
-				</button>
-				<?php if ( \Convoca\Core\License_Manager::has_pro( 'pdf_memories' ) && current_user_can( 'convoca_export_members' ) ) : ?>
-				<a href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=convoca_export_members_pdf' ), 'convoca_export_members_pdf' ) ); ?>"
-					class="convoca-btn convoca-btn-outline" style="margin-left:5px;">📄
-					<?php esc_html_e( 'Exportar PDF', 'convoca-members' ); ?>
-				</a>
-				<?php else : ?>
-				<a href="<?php echo esc_url( admin_url( 'admin.php?page=convoca-license' ) ); ?>"
-					class="convoca-btn convoca-btn-outline" style="margin-left:5px;opacity:0.6;" title="<?php esc_attr_e( 'Disponible en PRO', 'convoca-members' ); ?>">🔒
-					<?php esc_html_e( 'Exportar PDF (PRO)', 'convoca-members' ); ?>
-				</a>
-				<?php endif; ?>
-			</p>
-
-			<?php $this->render_csv_modal(); ?>
 		</div>
 		<?php
 	}
@@ -271,18 +280,30 @@ class Admin_Page extends \Convoca\Core\Admin\Pantalla_Admin {
 		// `pending` salía en la tabla y no sumaba en ningún marcador (Total 0 con una fila).
 		$estados_sql = implode( ', ', array_fill( 0, count( Admin_List::ESTADOS_LISTADOS ), '%s' ) );
 
-		$counts = array();
-		foreach ( Estados::STATES as $state ) {
-			$counts[ $state ] = (int) $wpdb->get_var(
-				$wpdb->prepare(
-					// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- placeholders generados, no datos.
-					"SELECT COUNT(*) FROM {$wpdb->postmeta} pm
+		// Una consulta agrupada por el valor guardado y la categoría se decide en PHP con
+		// `Estados::categoria()`: el estado legado `pendiente` cuenta en Pendientes y no queda en 0
+		// (members#232).
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- placeholders generados, no datos.
+		$filas = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT pm.meta_value AS estado, COUNT(*) AS total FROM {$wpdb->postmeta} pm
 				 JOIN {$wpdb->posts} p ON p.ID = pm.post_id
-				 WHERE pm.meta_key = '_convoca_estado_miembro' AND pm.meta_value = %s
-				   AND p.post_type = 'miembro' AND p.post_status IN ( {$estados_sql} )",
-					array_merge( array( $state ), Admin_List::ESTADOS_LISTADOS )
-				)
-			);
+				 WHERE pm.meta_key = '_convoca_estado_miembro'
+				   AND p.post_type = 'miembro' AND p.post_status IN ( {$estados_sql} )
+				 GROUP BY pm.meta_value",
+				Admin_List::ESTADOS_LISTADOS
+			)
+		);
+
+		$por_categoria = array(
+			'activo'    => 0,
+			'pendiente' => 0,
+			'baja'      => 0,
+			'otro'      => 0,
+		);
+		foreach ( (array) $filas as $fila ) {
+			$categoria                    = Estados::categoria( (string) ( $fila->estado ?? '' ) );
+			$por_categoria[ $categoria ] += (int) ( $fila->total ?? 0 );
 		}
 
 		// Members without any estado meta are treated as "pendiente_documentacion".
@@ -299,27 +320,20 @@ class Admin_Page extends \Convoca\Core\Admin\Pantalla_Admin {
 				Admin_List::ESTADOS_LISTADOS
 			)
 		);
-		$counts['pendiente_documentacion'] += $sin_estado;
+		$por_categoria['pendiente'] += $sin_estado;
 
-		// Total = all published members.
-		$total = (int) $wpdb->get_var(
-			$wpdb->prepare(
-				// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- placeholders generados, no datos.
-				"SELECT COUNT(*) FROM {$wpdb->posts}
-				 WHERE post_type = 'miembro' AND post_status IN ( {$estados_sql} )",
-				Admin_List::ESTADOS_LISTADOS
-			)
-		);
+		// Total = todas las fichas listadas (lo mismo que suma la tabla).
+		$total = array_sum( $por_categoria );
 		?>
 		<div class="conv-stats-bar">
 			<div class="conv-stat"><span class="conv-stat-num">
-					<?php echo (int) $counts['activo']; ?>
+					<?php echo (int) $por_categoria['activo']; ?>
 				</span> <?php esc_html_e( 'Activos', 'convoca-members' ); ?></div>
 			<div class="conv-stat"><span class="conv-stat-num">
-					<?php echo (int) $counts['pendiente_pago'] + (int) $counts['pendiente_documentacion']; ?>
+					<?php echo (int) $por_categoria['pendiente']; ?>
 				</span> <?php esc_html_e( 'Pendientes', 'convoca-members' ); ?></div>
 			<div class="conv-stat"><span class="conv-stat-num">
-					<?php echo (int) $counts['baja']; ?>
+					<?php echo (int) $por_categoria['baja']; ?>
 				</span> <?php esc_html_e( 'Bajas', 'convoca-members' ); ?></div>
 			<div class="conv-stat"><span class="conv-stat-num">
 					<?php echo (int) $total; ?>
@@ -337,34 +351,38 @@ class Admin_Page extends \Convoca\Core\Admin\Pantalla_Admin {
 			return;
 		}
 
-		$meta    = fn( string $key ) => get_post_meta( $post_id, '_convoca_' . $key, true );
-		$estado  = $meta( 'estado_miembro' ) ?: 'pendiente_documentacion';
-		$history = Estados::get_history( $post_id );
+		$meta = fn( string $key ) => get_post_meta( $post_id, '_convoca_' . $key, true );
+		// Normaliza valores legados (`pendiente` → `pendiente_documentacion`, members#228): sin esto el
+		// desplegable «Cambiar estado» salía vacío y el cambio respondía «Estado no válido.».
+		$estado             = Estados::normalizar( (string) ( $meta( 'estado_miembro' ) ?: 'pendiente_documentacion' ) );
+		$estado_desconocido = ! in_array( $estado, Estados::STATES, true );
+		$transiciones       = Estados::TRANSITIONS[ $estado ] ?? Estados::TRANSITIONS['pendiente_documentacion'];
+		$history            = Estados::get_history( $post_id );
 		// El mismo origen que el listado: si no, la ficha y la lista se contradicen (members#28).
 		$tipo_miembro = \Convoca\Members\Roles_Miembro::etiqueta_tipo_miembro( (int) $post_id );
 		?>
 		<div class="wrap conv-members-page">
-			<h1>
+			<p>
 				<a href="<?php echo esc_url( admin_url( 'admin.php?page=conv-members' ) ); ?>">← <?php esc_html_e( 'Listado', 'convoca-members' ); ?></a>
-				&nbsp;
+			</p>
+			<h1>
 				<?php echo esc_html( $post->post_title ); ?>
 				<?php echo wp_kses_post( Estados::badge_html( $estado ) ); ?>
-				&nbsp;
-				<?php
-				// El carnet digital va en el plan gratuito —es uno de sus ganchos y así lo anuncia la web— así
-				// que se sirve sin licencia. Estaba detrás de `pdf_memories`, que es la clave de las memorias
-				// PDF: la puerta equivocada (issue core#17).
-				?>
-				<a href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=convoca_pdf_card&member_id=' . $post_id ), 'convoca_pdf_card_' . $post_id ) ); ?>"
-					class="convoca-btn convoca-btn-outline" target="_blank">🪪 <?php esc_html_e( 'Ver Tarjeta', 'convoca-members' ); ?></a>
-				<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . Admin_Member_Editor::SLUG . '&id=' . $post_id ) ); ?>"
-					class="convoca-btn convoca-btn-primary"><?php esc_html_e( '✏️ Editar', 'convoca-members' ); ?></a>
 			</h1>
+			<?php
+			// El carnet digital va en el plan gratuito —es uno de sus ganchos y así lo anuncia la web— así
+			// que se sirve sin licencia. Estaba detrás de `pdf_memories`, que es la clave de las memorias
+			// PDF: la puerta equivocada (issue core#17).
+			?>
+			<a href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=convoca_pdf_card&member_id=' . $post_id ), 'convoca_pdf_card_' . $post_id ) ); ?>"
+				class="page-title-action" target="_blank">🪪 <?php esc_html_e( 'Ver Tarjeta', 'convoca-members' ); ?></a>
+			<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . Admin_Member_Editor::SLUG . '&id=' . $post_id ) ); ?>"
+				class="page-title-action"><?php esc_html_e( '✏️ Editar', 'convoca-members' ); ?></a>
 			<hr class="wp-header-end">
 
 			<div class="conv-detail-grid">
 				<div class="conv-detail-card">
-					<h3><?php esc_html_e( 'Datos personales', 'convoca-members' ); ?></h3>
+					<h2><?php esc_html_e( 'Datos personales', 'convoca-members' ); ?></h2>
 					<table class="widefat striped">
 						<tr>
 							<th><?php esc_html_e( 'Email', 'convoca-members' ); ?></th>
@@ -411,7 +429,7 @@ class Admin_Page extends \Convoca\Core\Admin\Pantalla_Admin {
 						<tr>
 							<th><?php esc_html_e( 'Plan', 'convoca-members' ); ?></th>
 							<td>
-								<?php echo esc_html( $meta( 'plan' ) . ( $meta( 'sub_plan' ) ? ' / ' . $meta( 'sub_plan' ) : '' ) ); ?>
+								<?php echo esc_html( CPT_Miembro::etiqueta_plan( (string) ( $meta( 'sub_plan' ) ?: $meta( 'plan' ) ) ) ); ?>
 							</td>
 						</tr>
 						<tr>
@@ -443,21 +461,34 @@ class Admin_Page extends \Convoca\Core\Admin\Pantalla_Admin {
 				</div>
 
 				<div class="conv-detail-card">
-					<h3><?php esc_html_e( 'Cambiar estado', 'convoca-members' ); ?></h3>
-					<form id="conv-state-form">
+					<h2><?php esc_html_e( 'Cambiar estado', 'convoca-members' ); ?></h2>
+					<?php if ( $estado_desconocido ) : ?>
+						<p class="description">
+							<?php
+							printf(
+								/* translators: %s: valor guardado del estado. */
+								esc_html__( 'El estado guardado («%s») no es un estado de la máquina actual. Se ofrecen las transiciones del estado pendiente de documentación; al guardar el cambio quedará regularizado.', 'convoca-members' ),
+								esc_html( $estado )
+							);
+							?>
+						</p>
+					<?php endif; ?>
+					<form id="conv-members-state-form">
 						<input type="hidden" name="post_id" value="<?php echo (int) $post_id; ?>">
-						<select name="nuevo_estado">
-							<?php foreach ( Estados::TRANSITIONS[ $estado ] ?? array() as $target ) : ?>
+						<label for="conv-new-state"><?php esc_html_e( 'Nuevo estado', 'convoca-members' ); ?></label>
+						<select id="conv-new-state" name="nuevo_estado">
+							<?php foreach ( $transiciones as $target ) : ?>
 								<option value="<?php echo esc_attr( $target ); ?>">
 									<?php echo esc_html( Estados::labels()[ $target ] ); ?>
 								</option>
 							<?php endforeach; ?>
 						</select>
-						<input type="text" name="nota" placeholder="<?php esc_attr_e( 'Nota (opcional)', 'convoca-members' ); ?>" style="margin-top:.5rem;width:100%">
+						<label for="conv-state-nota"><?php esc_html_e( 'Nota (opcional)', 'convoca-members' ); ?></label>
+						<input type="text" id="conv-state-nota" name="nota" placeholder="<?php esc_attr_e( 'Nota (opcional)', 'convoca-members' ); ?>" style="margin-top:.5rem;width:100%">
 						<button type="submit" class="button button-primary" style="margin-top:.5rem"><?php esc_html_e( 'Cambiar estado', 'convoca-members' ); ?></button>
 					</form>
 
-					<h3 style="margin-top:1.5rem"><?php esc_html_e( 'Historial', 'convoca-members' ); ?></h3>
+					<h2 style="margin-top:1.5rem"><?php esc_html_e( 'Historial', 'convoca-members' ); ?></h2>
 					<?php if ( empty( $history ) ) : ?>
 						<p><?php esc_html_e( 'Sin historial todavía.', 'convoca-members' ); ?></p>
 					<?php else : ?>
@@ -495,7 +526,7 @@ class Admin_Page extends \Convoca\Core\Admin\Pantalla_Admin {
 
 			<!-- Logs Section -->
 			<div class="conv-detail-card" style="margin-top: 2rem;">
-				<h3><?php esc_html_e( 'Registros de actividad', 'convoca-members' ); ?></h3>
+				<h2><?php esc_html_e( 'Registros de actividad', 'convoca-members' ); ?></h2>
 				<?php
 				global $wpdb;
 				$table_logs = $wpdb->prefix . 'convoca_logs';

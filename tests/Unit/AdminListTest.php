@@ -277,7 +277,8 @@ final class AdminListTest extends TestCase {
 		$con = $this->ficha( 30, array( '_convoca_email' => 'ada@example.test', '_convoca_telefono' => '600000000' ) );
 		$sin = $this->ficha( 31 );
 
-		$this->assertSame( '<a href="mailto:ada@example.test">ada@example.test</a>', $this->listado->column_email( $con ) );
+		// El correo truncado por CSS conserva el valor completo en `title` (members#240).
+		$this->assertSame( '<a href="mailto:ada@example.test" title="ada@example.test">ada@example.test</a>', $this->listado->column_email( $con ) );
 		$this->assertSame( '<a href="tel:600000000">600000000</a>', $this->listado->column_telefono( $con ) );
 		$this->assertSame( '—', $this->listado->column_email( $sin ) );
 		$this->assertSame( '—', $this->listado->column_telefono( $sin ) );
@@ -378,5 +379,42 @@ final class AdminListTest extends TestCase {
 		$this->assertArrayNotHasKey( 'trash', $this->listado->sin_papelera( array( 'edit' => 'x', 'trash' => 'y' ), $socio ) );
 		$this->assertArrayHasKey( 'trash', $this->listado->sin_papelera( array( 'trash' => 'y' ), $otro ), 'en otros tipos se respeta' );
 		$this->assertSame( array(), $this->listado->sin_papelera_bulk( array( 'trash' => 'y' ) ) );
+	}
+
+	/**
+	 * El filtro `pendiente_documentacion` encuentra también las fichas legadas `pendiente`.
+	 *
+	 * La barra y el widget ya las contaban como pendientes (members#232), pero el desplegable
+	 * filtraba por igualdad literal y las dejaba fuera (members#232/#849d4064). Se piden 13
+	 * `pendiente_documentacion` y 14 `pendiente` en el censo de desarrollo: el filtro devolvía 13.
+	 */
+	public function test_el_filtro_pendiente_documentacion_encuentra_la_legada_pendiente(): void {
+		$GLOBALS['_wp_stores']['transients'] = array();
+		$this->ficha( 210, array( '_convoca_estado_miembro' => 'pendiente' ) );
+		$this->ficha( 211, array( '_convoca_estado_miembro' => 'pendiente_documentacion' ) );
+		$this->ficha( 212, array( '_convoca_estado_miembro' => 'activo' ) );
+		$_GET = $_REQUEST = array( 'estado_filter' => 'pendiente_documentacion' );
+
+		$listado = new Admin_List();
+		$listado->prepare_items();
+
+		$ids = array_map( static fn( $p ) => (int) $p->ID, $listado->items );
+		sort( $ids );
+		$this->assertSame( array( 210, 211 ), $ids, 'entra la legada pendiente y la vigente; el activo no' );
+	}
+
+	/**
+	 * El widget del Escritorio no salta de h2 (título del widget) a h4.
+	 *
+	 * `⚡ Requiere atención` y `📋 Actividad reciente` iban en h4 bajo el h2 del widget: axe lo
+	 * marcaba como `heading-order` (members#239).
+	 */
+	public function test_el_widget_del_escritorio_usa_h3_bajo_el_h2(): void {
+		$widget = (string) file_get_contents( dirname( __DIR__, 2 ) . '/admin/class-admin-dashboard.php' );
+
+		$this->assertStringNotContainsString( '<h4>', $widget );
+		$this->assertStringNotContainsString( '<h4 ', $widget );
+		$this->assertStringContainsString( "<h3>' . esc_html__( '⚡ Requiere atención'", $widget );
+		$this->assertStringContainsString( "<h3>' . esc_html__( '📋 Actividad reciente'", $widget );
 	}
 }

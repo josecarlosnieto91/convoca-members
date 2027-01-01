@@ -173,12 +173,51 @@ class Admin_Voluntariado {
 		echo '<hr style="margin: 40px 0;">';
 
 		// ── ACTIVE ──.
+		// La misma persona no se pinta dos veces (members#234): quien ya está en el tablero del
+		// circuito no se repite en esta tabla. Solo quedan aquí los usuarios con rol de voluntario
+		// que aún no tienen ficha en el circuito.
+		$en_circuito      = array();
+		$activos_circuito = 0;
+		foreach ( \Convoca\Members\Circuito_Voluntariado::personas() as $persona ) {
+			$email = strtolower( trim( (string) $persona['email'] ) );
+			if ( '' !== $email ) {
+				$en_circuito[ $email ] = true;
+			}
+			if ( \Convoca\Members\Circuito_Voluntariado::ESTADO_ACTIVO === $persona['estado'] ) {
+				++$activos_circuito;
+			}
+		}
+		$sueltos = array();
+		foreach ( $active_users as $user ) {
+			$email = strtolower( trim( (string) $user->user_email ) );
+			if ( isset( $en_circuito[ $email ] ) ) {
+				continue;
+			}
+			$sueltos[] = $user;
+		}
+
 		echo '<h2 class="title">' . esc_html__( 'Voluntarios Activos', 'convoca-members' ) . '</h2>';
-		if ( ! empty( $active_users ) ) {
+		if ( ! empty( $active_users ) && empty( $sueltos ) ) {
+			echo '<p>' . esc_html__( 'Todos los voluntarios activos están ya en el tablero del circuito, en «Voluntariado en activo».', 'convoca-members' ) . '</p>';
+		} elseif ( empty( $sueltos ) && $activos_circuito > 0 ) {
+			// Hay voluntariado en activo en el circuito pero sin cuenta de WordPress vinculada con
+			// el rol: decir «No hay voluntarios activos registrados» se contradecía con la tabla de
+			// arriba (members#234). Se dice lo que pasa de verdad.
+			printf(
+				'<p>%s</p>',
+				esc_html(
+					sprintf(
+						/* translators: %d: number of active volunteers in the circuit table. */
+						_n( '%d voluntario en activo está en «Voluntariado en activo», en el tablero del circuito.', '%d voluntarios en activo están en «Voluntariado en activo», en el tablero del circuito.', $activos_circuito, 'convoca-members' ),
+						$activos_circuito
+					)
+				)
+			);
+		} elseif ( ! empty( $sueltos ) ) {
 			echo '<div class="convoca-tabla-scroll">';
 			echo '<table class="wp-list-table widefat fixed striped table-view-list users">';
 			echo '<thead><tr><th>' . esc_html__( 'Nombre', 'convoca-members' ) . '</th><th>' . esc_html__( 'Email', 'convoca-members' ) . '</th><th>' . esc_html__( 'Teléfono', 'convoca-members' ) . '</th><th>' . esc_html__( 'Ficha', 'convoca-members' ) . '</th><th>' . esc_html__( 'Acciones', 'convoca-members' ) . '</th></tr></thead><tbody>';
-			foreach ( $active_users as $user ) {
+			foreach ( $sueltos as $user ) {
 				$telefono = get_user_meta( $user->ID, '_convoca_telefono', true );
 				$member   = (int) get_user_meta( $user->ID, '_convoca_member_id', true );
 				$edit     = $member ? admin_url( 'post.php?post=' . $member . '&action=edit' ) : '';
@@ -221,35 +260,63 @@ class Admin_Voluntariado {
 		echo '<h2 class="title">' . esc_html__( 'El circuito del voluntariado', 'convoca-members' ) . '</h2>';
 		echo '<p>' . esc_html__( 'En qué punto está cada persona: solicitud, entrevista inicial, voluntariado en activo y desvinculación. Lo que queda pendiente sale marcado con ⚠.', 'convoca-members' ) . '</p>';
 
+		$vacios = array();
+
 		foreach ( $pasos as $estado => $etiqueta ) {
 			$gente = $por_paso[ $estado ] ?? array();
+			if ( empty( $gente ) ) {
+				// Las etapas vacías se resumen después en una sola línea (members#234): encadenar un
+				// bloque «Nadie en este paso.» por etapa llenaba la pantalla de huecos.
+				$vacios[] = $etiqueta;
+				continue;
+			}
+
 			printf(
 				'<h3>%s <span class="count">(%d)</span></h3>',
 				esc_html( $etiqueta ),
 				count( $gente )
 			);
 
-			if ( empty( $gente ) ) {
-				echo '<p>' . esc_html__( 'Nadie en este paso.', 'convoca-members' ) . '</p>';
-				continue;
-			}
-
-			echo '<div class="convoca-tabla-scroll">';
-			echo '<table class="wp-list-table widefat fixed striped">';
-			echo '<thead><tr><th>' . esc_html__( 'Nombre', 'convoca-members' ) . '</th><th>' . esc_html__( 'Email', 'convoca-members' ) . '</th><th>' . esc_html__( 'Pendiente', 'convoca-members' ) . '</th><th>' . esc_html__( 'Acciones', 'convoca-members' ) . '</th></tr></thead><tbody>';
-
-			foreach ( $gente as $persona ) {
-				echo '<tr>';
-				echo '<td><strong>' . esc_html( $persona['nombre'] ) . '</strong>' . ( $persona['monitor'] ? ' <span class="convoca-badge">' . esc_html__( 'monitor', 'convoca-members' ) . '</span>' : '' ) . '</td>';
-				echo '<td>' . esc_html( $persona['email'] ) . '</td>';
-				echo '<td>' . ( $persona['pendiente'] ? '⚠ ' . esc_html( implode( ' · ', \Convoca\Members\Circuito_Voluntariado::faltantes( $persona['ficha'] ) ) ) : '—' ) . '</td>';
-				echo '<td>' . self::acciones_de( $persona, $causas ) . '</td>';
-				echo '</tr>';
-			}
-
-			echo '</tbody></table>';
-			echo '</div>';
+			self::tabla_del_paso( $gente, $causas );
 		}
+
+		if ( ! empty( $vacios ) ) {
+			printf(
+				'<p>%s</p>',
+				esc_html(
+					sprintf(
+						/* translators: %s: list of stages with nobody in them. */
+						__( 'Nadie en este paso: %s.', 'convoca-members' ),
+						implode( ', ', $vacios )
+					)
+				)
+			);
+		}
+	}
+
+	/**
+	 * La tabla con las personas de un paso del circuito (separada para que render_circuito no pase del
+	 * umbral de tamaño del ratchet de calidad).
+	 *
+	 * @param array<int,array<string,mixed>> $gente  Personas del paso.
+	 * @param array<string,string>           $causas Causas de desvinculación.
+	 */
+	private static function tabla_del_paso( array $gente, array $causas ): void {
+		echo '<div class="convoca-tabla-scroll">';
+		echo '<table class="wp-list-table widefat fixed striped">';
+		echo '<thead><tr><th>' . esc_html__( 'Nombre', 'convoca-members' ) . '</th><th>' . esc_html__( 'Email', 'convoca-members' ) . '</th><th>' . esc_html__( 'Pendiente', 'convoca-members' ) . '</th><th>' . esc_html__( 'Acciones', 'convoca-members' ) . '</th></tr></thead><tbody>';
+
+		foreach ( $gente as $persona ) {
+			echo '<tr>';
+			echo '<td><strong>' . esc_html( $persona['nombre'] ) . '</strong>' . ( $persona['monitor'] ? ' <span class="convoca-badge">' . esc_html__( 'monitor', 'convoca-members' ) . '</span>' : '' ) . '</td>';
+			echo '<td>' . esc_html( $persona['email'] ) . '</td>';
+			echo '<td>' . ( $persona['pendiente'] ? '⚠ ' . esc_html( implode( ' · ', \Convoca\Members\Circuito_Voluntariado::faltantes( $persona['ficha'] ) ) ) : '—' ) . '</td>';
+			echo '<td>' . self::acciones_de( $persona, $causas ) . '</td>';
+			echo '</tr>';
+		}
+
+		echo '</tbody></table>';
+		echo '</div>';
 	}
 
 	/**
@@ -286,8 +353,8 @@ class Admin_Voluntariado {
 				. '<input type="hidden" name="action" value="citar">'
 				. '<input type="hidden" name="ficha" value="' . esc_attr( (string) $ficha ) . '">'
 				. wp_nonce_field( 'convoca_circuito_citar_' . $ficha, '_wpnonce', true, false )
-				. '<input type="date" name="fecha" value="' . esc_attr( $hoy ) . '" required>'
-				. '<input type="time" name="hora" value="">'
+				. '<input type="date" name="fecha" value="' . esc_attr( $hoy ) . '" required aria-label="' . esc_attr( sprintf( /* translators: %s: name of the volunteer. */ __( 'Fecha de la entrevista de %s', 'convoca-members' ), (string) $persona['nombre'] ) ) . '">'
+				. '<input type="time" name="hora" aria-label="' . esc_attr( sprintf( /* translators: %s: name of the volunteer. */ __( 'Hora de la entrevista de %s', 'convoca-members' ), (string) $persona['nombre'] ) ) . '">'
 				. '<button class="button">' . esc_html__( 'Citar entrevista', 'convoca-members' ) . '</button>'
 				. '</form> ';
 			$html[] = self::boton_post( 'entrevista_hecha', __( 'Entrevista hecha', 'convoca-members' ), $ficha, 'button-primary' );
@@ -303,11 +370,11 @@ class Admin_Voluntariado {
 				. '<input type="hidden" name="action" value="desvincular">'
 				. '<input type="hidden" name="ficha" value="' . esc_attr( (string) $ficha ) . '">'
 				. wp_nonce_field( 'convoca_circuito_desvincular_' . $ficha, '_wpnonce', true, false )
-				. '<select name="causa">';
+				. '<select name="causa" aria-label="' . esc_attr( sprintf( /* translators: %s: name of the volunteer. */ __( 'Causa de la baja de %s', 'convoca-members' ), (string) $persona['nombre'] ) ) . '">';
 			foreach ( $causas as $clave => $nombre ) {
 				$html[] = '<option value="' . esc_attr( $clave ) . '">' . esc_html( $nombre ) . '</option>';
 			}
-			$html[] = '</select><input type="text" name="motivo" placeholder="' . esc_attr__( 'Motivo (opcional)', 'convoca-members' ) . '">'
+			$html[] = '</select><input type="text" name="motivo" placeholder="' . esc_attr__( 'Motivo (opcional)', 'convoca-members' ) . '" aria-label="' . esc_attr( sprintf( /* translators: %s: name of the volunteer. */ __( 'Motivo de la baja de %s (opcional)', 'convoca-members' ), (string) $persona['nombre'] ) ) . '">'
 				. '<button class="button">' . esc_html__( 'Desvincular', 'convoca-members' ) . '</button></form>';
 		}
 

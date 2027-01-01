@@ -273,16 +273,18 @@ endif;
 				y el
 				<?php
 				echo \Convoca\Members\Identidad::enlace_documento( 'Programa de Voluntariado', \Convoca\Members\Identidad::OPCION_DOC_VOLUNTARIADO ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ya viene escapado del ayudante.
+				echo '. *';
 				?>
-				. *</label>
+				</label>
 		</div>
 		<div class="convoca-check-group">
 			<input type="checkbox" id="conv-vol-protocolo" name="acepto_protocolo" required>
 			<label for="conv-vol-protocolo">He leído el
 				<?php
 				echo \Convoca\Members\Identidad::enlace_documento( 'Protocolo para la prevención del acoso', \Convoca\Members\Identidad::OPCION_DOC_PROTOCOLO ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ya viene escapado del ayudante.
+				echo '. *';
 				?>
-				. *</label>
+				</label>
 		</div>
 		<div class="convoca-check-group">
 			<input type="checkbox" id="conv-vol-rgpd" name="rgpd" required>
@@ -312,6 +314,24 @@ endif;
 			?>
 		<div style="margin-bottom: 10px; font-size: 0.9em; color: #555; padding: 15px; background: #f9f9f9; border-left: 4px solid #ff8700;">
 			<?php echo wp_kses_post( $legal_text ); ?>
+		</div>
+		<?php else : ?>
+			<?php
+			// Sin texto legal configurado, la casilla obligatoria tiene que remitir a algo legible
+			// (members#237): antes se aceptaba una declaración sin texto ni enlace que leer.
+			?>
+		<div style="margin-bottom: 10px; font-size: 0.9em; color: #3c434a; padding: 15px; background: #f9f9f9; border-left: 4px solid #ff8700;">
+			<p>
+				<?php
+				echo wp_kses_post(
+					sprintf(
+						/* translators: %s: enlace al Programa de Voluntariado. */
+						__( 'La Declaración Responsable recoge los compromisos del voluntariado: cumplir el %s, cuidar de las personas y del entorno y usar los datos solo para la actividad.', 'convoca-members' ),
+						\Convoca\Members\Identidad::enlace_documento( __( 'Programa de Voluntariado', 'convoca-members' ), \Convoca\Members\Identidad::OPCION_DOC_VOLUNTARIADO )
+					)
+				);
+				?>
+			</p>
 		</div>
 		<?php endif; ?>
 		<div class="convoca-check-group">

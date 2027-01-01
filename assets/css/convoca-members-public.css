@@ -588,3 +588,9 @@
 	cursor: progress;
 	opacity: 0.7;
 }
+
+/* Contraste AA (members#233): .convoca-error-msg de convoca-core usa el naranja de marca (2,41:1
+   sobre blanco); en los formularios de Miembros se lee con este rojo oscuro. */
+.convoca-error-msg {
+	color: #b32d2e;
+}

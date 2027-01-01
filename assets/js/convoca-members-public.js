@@ -81,12 +81,32 @@
     );
 
     /* ── Real‑time blur validation on critical fields ── */
+    /* El banner de error se va cuando ya no queda ningún campo marcado (members#236). */
+    function ocultarBannerSiLimpio() {
+      if (!alert) return;
+      if (!form.querySelector('.has-error, [aria-invalid="true"]')) conv.hideAlert(alert);
+    }
+
     const criticalSelectors = '#conv-dni, #conv-email, #conv-telefono, #conv-nombre, #conv-fechanac';
     conv.$$(criticalSelectors, form).forEach(function (input) {
       input.addEventListener('blur', function () {
         const field = input.closest('.convoca-field');
         if (!field) return;
-        const ok = conv.validateField(field);
+        let ok = conv.validateField(field);
+        if ('conv-telefono' === input.id && input.value.trim()) {
+          // El placeholder sugiere «600 000 000». El validador de core no normaliza espacios, así
+          // que marcaba en rojo un teléfono válido que el propio paso aceptaba (members#236).
+          if (telefonoValido(input.value)) {
+            conv.clearFieldError(field);
+            field.classList.remove('has-error');
+            input.removeAttribute('aria-invalid');
+            ok = true;
+          } else {
+            conv.showFieldError(field, 'Escribe un teléfono de 9 cifras; puedes usar +34, guiones o espacios.');
+            input.setAttribute('aria-invalid', 'true');
+            ok = false;
+          }
+        }
         // La fecha de nacimiento no puede ser futura: `validateField` solo mira que exista.
         if (ok && 'conv-fechanac' === input.id && input.value) {
           const fecha = new Date(input.value + 'T00:00:00');
@@ -94,10 +114,36 @@
         }
         vincularAviso(input, field);
         if (!field.classList.contains('has-error')) input.removeAttribute('aria-invalid');
+        ocultarBannerSiLimpio();
       });
       input.addEventListener('input', function () {
         const field = input.closest('.convoca-field');
         if (field) conv.clearFieldError(field);
+        input.removeAttribute('aria-invalid');
+        ocultarBannerSiLimpio();
+      });
+    });
+
+    // Los obligatorios que no son críticos (#conv-direccion, #conv-municipio) también se marcan
+    // al pulsar «Siguiente» y se quedaban con `.has-error` y «Este campo es obligatorio.» aunque
+    // se rellenasen: solo los críticos tenían listener (members#236). Con esto, al completarlos
+    // se limpia su aviso y, cuando no queda ninguno marcado, el banner desaparece.
+    const conAvisoCritico = Array.from(conv.$$(criticalSelectors, form));
+    Array.from(form.querySelectorAll('input[required], textarea[required]')).forEach(function (input) {
+      if (conAvisoCritico.includes(input)) return;
+      input.addEventListener('input', function () {
+        if (!input.value.trim()) return;
+        const field = input.closest('.convoca-field');
+        if (field) conv.clearFieldError(field);
+        input.removeAttribute('aria-invalid');
+        ocultarBannerSiLimpio();
+      });
+      input.addEventListener('blur', function () {
+        if (!input.value.trim()) return;
+        const field = input.closest('.convoca-field');
+        if (field) conv.clearFieldError(field);
+        input.removeAttribute('aria-invalid');
+        ocultarBannerSiLimpio();
       });
     });
 
@@ -481,28 +527,44 @@
       e.preventDefault();
 
       let ok = true;
+      let casillasOk = true;
+      let primerFallo = null;
+      const marcarFallo = (el) => {
+        el.setAttribute('aria-invalid', 'true');
+        const field = el.closest('.convoca-field') || el.closest('.convoca-check-group');
+        if (field) field.classList.add('has-error');
+        if (!primerFallo) primerFallo = el;
+      };
+
       conv.$$('input[required], textarea[required]', form).forEach(f => {
         const field = f.closest('.convoca-field');
         if (f.type === 'checkbox') {
-          if (!f.checked) ok = false;
+          if (!f.checked) { ok = false; marcarFallo(f); }
+          else { f.removeAttribute('aria-invalid'); }
         } else if (!f.value) {
-          if (field) field.classList.add('has-error');
           ok = false;
+          marcarFallo(f);
+          if (field) conv.showFieldError(field, 'Este campo es obligatorio.');
         } else {
-          if (field) field.classList.remove('has-error');
+          if (field) conv.clearFieldError(field);
+          f.removeAttribute('aria-invalid');
         }
       });
 
-      if (!conv.$('#conv-vol-codigo').checked ||
-        !conv.$('#conv-vol-protocolo').checked ||
-        !conv.$('#conv-vol-rgpd').checked ||
-        !conv.$('#conv-vol-declaracion').checked) {
-        conv.showAlert(alert, 'Debes aceptar todos los compromisos obligatorios.');
-        return;
-      }
+      ['#conv-vol-codigo', '#conv-vol-protocolo', '#conv-vol-rgpd', '#conv-vol-declaracion'].forEach(sel => {
+        const c = conv.$(sel);
+        if (!c) return;
+        const grupo = c.closest('.convoca-check-group');
+        if (!c.checked) { casillasOk = false; marcarFallo(c); }
+        else {
+          c.removeAttribute('aria-invalid');
+          if (grupo) grupo.classList.remove('has-error');
+        }
+      });
 
-      if (!ok) {
-        conv.showAlert(alert, 'Rellena todos los campos obligatorios.');
+      if (!casillasOk || !ok) {
+        conv.showAlert(alert, !casillasOk ? 'Debes aceptar todos los compromisos obligatorios.' : 'Rellena todos los campos obligatorios.');
+        if (primerFallo) primerFallo.focus();
         return;
       }
 

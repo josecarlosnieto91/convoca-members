@@ -13,7 +13,11 @@ if ( ! defined( 'CONVOCA_ENCRYPTION_KEY' ) ) {
  * los autoloaders de Core y Members para que las clases reales funcionen
  * sobre los mocks.
  */
-define('ABSPATH', dirname(__DIR__) . '/');
+// La de integración puede haberla definido ya (apuntando al WordPress de pruebas): sólo se define si falta.
+// Sin la guarda, PHP 8.5 emitía «Constant ABSPATH already defined» (members#226).
+if ( ! defined( 'ABSPATH' ) ) {
+	define( 'ABSPATH', dirname( __DIR__ ) . '/' );
+}
 
 // 0. Sin doble de Convoca\Core\Utils: el bootstrap del nucleo simula los bloqueos, asi
 //    que la clase real funciona y no hay que mantener un doble que se queda atras.
@@ -101,5 +105,26 @@ if (!function_exists('wp_register_style')) {
     function wp_register_style($handle, $src = '', $deps = [], $ver = false) {
         $GLOBALS['_cm_estilos'][$handle] = compact('src', 'deps', 'ver');
         return true;
+    }
+}
+// El editor de socio pide la biblioteca de medios al pintarse: sin doble, render() moría aquí.
+if (!function_exists('wp_enqueue_media')) {
+    function wp_enqueue_media($args = []) {
+        $GLOBALS['_cm_media_encolada'] = true;
+    }
+}
+// settings_fields() lo usan las pestañas de Ajustes al pintarse (Campos Voluntariado, Planes).
+if (!function_exists('settings_fields')) {
+    function settings_fields($grupo) {
+        echo '<input type="hidden" name="option_page" value="' . esc_attr($grupo) . '">';
+    }
+}
+// esc_textarea() lo pinta el editor de ficha y las pestañas de Ajustes (Planes, Plantillas de Email,
+// Campos Voluntariado). El bootstrap de core lo añadió en su rama del banco, pero members prueba
+// contra `convoca-core` main: sin el doble propio, la suite de members se cae en CI con
+// «Call to undefined function Convoca\Members\esc_textarea()» (members#230).
+if (!function_exists('esc_textarea')) {
+    function esc_textarea($texto) {
+        return htmlspecialchars((string) $texto, ENT_QUOTES, 'UTF-8');
     }
 }

@@ -1,4 +1,4 @@
-# Copyright (C) 2026 Jose Carlos Nieto Ramos
+# Copyright (C) 2027 Jose Carlos Nieto Ramos
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-10T23:08:16+00:00\n"
-"Project-Id-Version: Convoca Members 2.16.61\n"
+"POT-Creation-Date: 2027-01-01T17:10:49+00:00\n"
+"Project-Id-Version: Convoca Members 2.16.62\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/convoca-members\n"
 "X-Domain: convoca-members\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -36,149 +36,157 @@ msgstr ""
 msgid "Jose Carlos Nieto Ramos"
 msgstr ""
 
-#: admin/class-admin-dashboard.php:52
+#: admin/class-admin-dashboard.php:54
 msgid "Panel de control"
 msgstr ""
 
-#: admin/class-admin-dashboard.php:78
+#: admin/class-admin-dashboard.php:80
 msgid "⚡ Requiere atención"
 msgstr ""
 
-#: admin/class-admin-dashboard.php:98
+#: admin/class-admin-dashboard.php:100
 msgid "📋 Actividad reciente"
 msgstr ""
 
-#: admin/class-admin-dashboard.php:115
+#: admin/class-admin-dashboard.php:117
 #: admin/class-csv-exporter.php:70
 msgid "Horas voluntariado"
 msgstr ""
 
+#: admin/class-admin-dashboard.php:190
+msgid "socios pendientes de pago"
+msgstr ""
+
+#: admin/class-admin-dashboard.php:196
+msgid "socios pendientes de documentación"
+msgstr ""
+
 #: admin/class-admin-horas.php:71
-#: admin/class-admin-horas.php:423
+#: admin/class-admin-horas.php:425
 msgid "Horas de Voluntariado"
 msgstr ""
 
 #: admin/class-admin-horas.php:72
-#: admin/class-admin-horas.php:357
-#: admin/class-admin-horas.php:522
-#: admin/class-admin-horas.php:562
+#: admin/class-admin-horas.php:359
+#: admin/class-admin-horas.php:524
+#: admin/class-admin-horas.php:564
 #: includes/GDPR_Tools.php:290
 msgid "Horas"
 msgstr ""
 
-#: admin/class-admin-horas.php:80
+#: admin/class-admin-horas.php:82
 msgid "Añadir horas de voluntariado"
 msgstr ""
 
-#: admin/class-admin-horas.php:81
+#: admin/class-admin-horas.php:83
 msgid "Añadir horas"
 msgstr ""
 
-#: admin/class-admin-horas.php:136
-#: admin/class-admin-proyectos.php:437
+#: admin/class-admin-horas.php:138
+#: admin/class-admin-proyectos.php:439
 msgid "No tienes permisos para realizar esta acción."
 msgstr ""
 
-#: admin/class-admin-horas.php:178
+#: admin/class-admin-horas.php:180
 msgid "No se puede identificar al voluntario de este registro: no se aprueba a ciegas."
 msgstr ""
 
-#: admin/class-admin-horas.php:188
+#: admin/class-admin-horas.php:190
 msgid "No puedes aprobar o rechazar tus propias horas de voluntariado."
 msgstr ""
 
-#: admin/class-admin-horas.php:191
+#: admin/class-admin-horas.php:193
 msgid "Solo un administrador puede aprobar o rechazar las horas de los monitores."
 msgstr ""
 
-#: admin/class-admin-horas.php:295
+#: admin/class-admin-horas.php:297
 msgid "Editar Registro de Horas"
 msgstr ""
 
-#: admin/class-admin-horas.php:295
+#: admin/class-admin-horas.php:297
 msgid "Añadir Registro de Horas"
 msgstr ""
 
-#: admin/class-admin-horas.php:307
+#: admin/class-admin-horas.php:309
 msgid "Datos del Registro"
 msgstr ""
 
-#: admin/class-admin-horas.php:308
+#: admin/class-admin-horas.php:310
 msgid "Introduce la información del voluntariado realizado."
 msgstr ""
 
-#: admin/class-admin-horas.php:320
-#: admin/class-admin-horas.php:518
-#: admin/class-admin-horas.php:558
+#: admin/class-admin-horas.php:322
+#: admin/class-admin-horas.php:520
+#: admin/class-admin-horas.php:560
 #: includes/Roles_Miembro.php:202
 #: includes/Roles_Miembro.php:240
 msgid "Socio"
 msgstr ""
 
-#: admin/class-admin-horas.php:322
+#: admin/class-admin-horas.php:324
 msgid "— Seleccionar socio —"
 msgstr ""
 
-#: admin/class-admin-horas.php:331
-#: admin/class-admin-horas.php:517
-#: admin/class-admin-horas.php:557
+#: admin/class-admin-horas.php:333
+#: admin/class-admin-horas.php:519
+#: admin/class-admin-horas.php:559
 #: admin/class-admin-logs.php:153
-#: admin/class-admin-page.php:476
-#: admin/class-admin-page.php:521
+#: admin/class-admin-page.php:500
+#: admin/class-admin-page.php:545
 #: includes/GDPR_Tools.php:209
 #: includes/GDPR_Tools.php:286
 msgid "Fecha"
 msgstr ""
 
-#: admin/class-admin-horas.php:338
-#: admin/class-admin-horas.php:519
-#: admin/class-admin-horas.php:559
+#: admin/class-admin-horas.php:340
+#: admin/class-admin-horas.php:521
+#: admin/class-admin-horas.php:561
 #: includes/CPT_Proyecto.php:51
 #: includes/CPT_Proyecto.php:78
 #: includes/GDPR_Tools.php:294
 msgid "Proyecto"
 msgstr ""
 
-#: admin/class-admin-horas.php:342
+#: admin/class-admin-horas.php:344
 msgid "Todavía no hay ningún proyecto dado de alta, y una hora de la junta necesita uno."
 msgstr ""
 
-#: admin/class-admin-horas.php:343
+#: admin/class-admin-horas.php:345
 msgid "Crear el primero"
 msgstr ""
 
-#: admin/class-admin-horas.php:347
+#: admin/class-admin-horas.php:349
 msgid "— Seleccionar proyecto —"
 msgstr ""
 
-#: admin/class-admin-horas.php:363
+#: admin/class-admin-horas.php:365
 msgid "Actividad (Opcional)"
 msgstr ""
 
-#: admin/class-admin-horas.php:365
+#: admin/class-admin-horas.php:367
 msgid "— Ninguna actividad específica —"
 msgstr ""
 
-#: admin/class-admin-horas.php:375
+#: admin/class-admin-horas.php:377
 msgid "Tareas realizadas"
 msgstr ""
 
-#: admin/class-admin-horas.php:376
+#: admin/class-admin-horas.php:378
 msgid "Ej: Limpieza de sendero, Atención en mesa..."
 msgstr ""
 
-#: admin/class-admin-horas.php:380
+#: admin/class-admin-horas.php:382
 msgid "Descripción detallada"
 msgstr ""
 
-#: admin/class-admin-horas.php:386
-#: admin/class-admin-horas.php:524
-#: admin/class-admin-horas.php:564
+#: admin/class-admin-horas.php:388
+#: admin/class-admin-horas.php:526
+#: admin/class-admin-horas.php:566
 #: admin/class-admin-list.php:100
 #: admin/class-admin-member-editor.php:145
 #: admin/class-admin-metaboxes.php:337
-#: admin/class-admin-page.php:714
-#: admin/class-admin-settings.php:495
+#: admin/class-admin-page.php:738
+#: admin/class-admin-settings.php:491
 #: admin/class-admin-webhooks.php:318
 #: admin/class-csv-exporter.php:56
 #: includes/Email_Manager.php:202
@@ -187,147 +195,147 @@ msgstr ""
 #: includes/GDPR_Tools.php:201
 #: includes/GDPR_Tools.php:249
 #: includes/GDPR_Tools.php:302
-#: public/class-mi-area.php:625
+#: public/class-mi-area.php:640
 msgid "Estado"
 msgstr ""
 
-#: admin/class-admin-horas.php:388
-#: includes/Admin_Voluntariado.php:239
+#: admin/class-admin-horas.php:390
+#: includes/Admin_Voluntariado.php:307
 msgid "Pendiente"
 msgstr ""
 
-#: admin/class-admin-horas.php:389
+#: admin/class-admin-horas.php:391
 msgid "Aprobada"
 msgstr ""
 
-#: admin/class-admin-horas.php:390
+#: admin/class-admin-horas.php:392
 msgid "Rechazada"
 msgstr ""
 
-#: admin/class-admin-horas.php:394
+#: admin/class-admin-horas.php:396
 msgid "Nota interna (Admin)"
 msgstr ""
 
-#: admin/class-admin-horas.php:401
+#: admin/class-admin-horas.php:403
 msgid "Guardar Cambios"
 msgstr ""
 
-#: admin/class-admin-horas.php:401
+#: admin/class-admin-horas.php:403
 msgid "Crear Registro"
 msgstr ""
 
-#: admin/class-admin-horas.php:404
-#: admin/class-admin-proyectos.php:423
+#: admin/class-admin-horas.php:406
+#: admin/class-admin-proyectos.php:425
 msgid "Cancelar"
 msgstr ""
 
-#: admin/class-admin-horas.php:425
+#: admin/class-admin-horas.php:427
 msgid "Añadir Registro"
 msgstr ""
 
-#: admin/class-admin-horas.php:428
-#: admin/class-admin-page.php:252
-#: admin/class-admin-proyectos.php:137
+#: admin/class-admin-horas.php:430
+#: admin/class-admin-page.php:253
+#: admin/class-admin-proyectos.php:139
 msgid "Exportar CSV"
 msgstr ""
 
-#: admin/class-admin-horas.php:438
+#: admin/class-admin-horas.php:440
 msgid "Registro guardado."
 msgstr ""
 
-#: admin/class-admin-horas.php:451
+#: admin/class-admin-horas.php:453
 msgid "Todos los proyectos"
 msgstr ""
 
-#: admin/class-admin-horas.php:458
-#: admin/class-admin-list.php:420
+#: admin/class-admin-horas.php:460
+#: admin/class-admin-list.php:439
 msgid "Filtrar"
 msgstr ""
 
-#: admin/class-admin-horas.php:460
+#: admin/class-admin-horas.php:462
 msgid "Buscar registros"
 msgstr ""
 
-#: admin/class-admin-horas.php:480
+#: admin/class-admin-horas.php:482
 #: admin/class-admin-list.php:69
-#: admin/class-admin-member-editor.php:348
-#: admin/class-admin-member-editor.php:361
+#: admin/class-admin-member-editor.php:349
+#: admin/class-admin-member-editor.php:362
 #: admin/class-admin-metaboxes.php:568
-#: admin/class-admin-page.php:696
-#: admin/class-admin-proyectos.php:160
+#: admin/class-admin-page.php:720
+#: admin/class-admin-proyectos.php:162
 msgid "Nonce inválido."
 msgstr ""
 
-#: admin/class-admin-horas.php:483
-#: admin/class-admin-horas.php:803
+#: admin/class-admin-horas.php:485
+#: admin/class-admin-horas.php:805
 #: admin/class-admin-import-csv.php:53
-#: admin/class-admin-import-csv.php:226
-#: admin/class-admin-import-csv.php:307
-#: admin/class-admin-import-csv.php:393
-#: admin/class-admin-import-csv.php:536
+#: admin/class-admin-import-csv.php:246
+#: admin/class-admin-import-csv.php:367
+#: admin/class-admin-import-csv.php:453
+#: admin/class-admin-import-csv.php:596
 #: admin/class-admin-list.php:74
-#: admin/class-admin-member-editor.php:357
-#: admin/class-admin-member-editor.php:364
-#: admin/class-admin-member-editor.php:547
-#: admin/class-admin-member-editor.php:574
-#: admin/class-admin-page.php:639
-#: admin/class-admin-page.php:701
-#: admin/class-admin-proyectos.php:163
+#: admin/class-admin-member-editor.php:358
+#: admin/class-admin-member-editor.php:365
+#: admin/class-admin-member-editor.php:562
+#: admin/class-admin-member-editor.php:589
+#: admin/class-admin-page.php:663
+#: admin/class-admin-page.php:725
+#: admin/class-admin-proyectos.php:165
 #: admin/class-admin-settings.php:52
-#: convoca-members.php:344
+#: convoca-members.php:340
 msgid "No tienes permisos."
 msgstr ""
 
-#: admin/class-admin-horas.php:520
-#: admin/class-admin-horas.php:560
+#: admin/class-admin-horas.php:522
+#: admin/class-admin-horas.php:562
 msgid "Tareas"
-msgstr ""
-
-#: admin/class-admin-horas.php:521
-#: admin/class-admin-horas.php:561
-#: includes/GDPR_Tools.php:245
-msgid "Actividad"
 msgstr ""
 
 #: admin/class-admin-horas.php:523
 #: admin/class-admin-horas.php:563
-#: admin/class-admin-proyectos.php:192
+#: includes/GDPR_Tools.php:245
+msgid "Actividad"
+msgstr ""
+
+#: admin/class-admin-horas.php:525
+#: admin/class-admin-horas.php:565
+#: admin/class-admin-proyectos.php:194
 #: admin/class-admin-settings.php:1304
 #: includes/GDPR_Tools.php:298
 msgid "Descripción"
 msgstr ""
 
-#: admin/class-admin-horas.php:556
-#: admin/class-admin-proyectos.php:217
+#: admin/class-admin-horas.php:558
+#: admin/class-admin-proyectos.php:219
 msgid "<input type=\"checkbox\" />"
 msgstr ""
 
-#: admin/class-admin-horas.php:565
+#: admin/class-admin-horas.php:567
 #: includes/Admin_Voluntariado.php:146
-#: includes/Admin_Voluntariado.php:180
-#: includes/Admin_Voluntariado.php:239
+#: includes/Admin_Voluntariado.php:219
+#: includes/Admin_Voluntariado.php:307
 msgid "Acciones"
 msgstr ""
 
-#: admin/class-admin-horas.php:789
+#: admin/class-admin-horas.php:791
 msgid "Aprobar"
 msgstr ""
 
-#: admin/class-admin-horas.php:795
+#: admin/class-admin-horas.php:797
 msgid "Rechazar"
 msgstr ""
 
-#: admin/class-admin-horas.php:843
+#: admin/class-admin-horas.php:845
 msgid "No se puede identificar al voluntario de este registro: enlaza la ficha con su cuenta antes de aprobar."
 msgstr ""
 
-#: admin/class-admin-horas.php:852
-#: admin/class-admin-horas.php:866
+#: admin/class-admin-horas.php:854
+#: admin/class-admin-horas.php:868
 msgid "No puedes aprobar tus propias horas de voluntariado."
 msgstr ""
 
-#: admin/class-admin-horas.php:861
-#: admin/class-admin-horas.php:869
+#: admin/class-admin-horas.php:863
+#: admin/class-admin-horas.php:871
 msgid "Solo un administrador puede aprobar las horas de los monitores."
 msgstr ""
 
@@ -343,106 +351,122 @@ msgstr ""
 msgid "Importar Socios desde CSV"
 msgstr ""
 
-#: admin/class-admin-import-csv.php:91
+#: admin/class-admin-import-csv.php:66
+msgid "El archivo no es un CSV ni un XLSX válido: sube un .csv o un .xlsx."
+msgstr ""
+
+#: admin/class-admin-import-csv.php:67
+msgid "No se reconocen las cabeceras del CSV. La primera fila debe traer al menos una columna de socio: nombre, apellidos, email, dni, plan, teléfono, dirección o municipio."
+msgstr ""
+
+#: admin/class-admin-import-csv.php:68
+msgid "El archivo no tiene filas de datos que importar."
+msgstr ""
+
+#: admin/class-admin-import-csv.php:69
+msgid "No se ha podido leer el archivo."
+msgstr ""
+
+#: admin/class-admin-import-csv.php:73
+msgid "El archivo no se ha podido previsualizar."
+msgstr ""
+
+#: admin/class-admin-import-csv.php:108
 msgid "1. Sube el archivo CSV"
 msgstr ""
 
-#: admin/class-admin-import-csv.php:92
+#: admin/class-admin-import-csv.php:109
 msgid "El archivo debe incluir una fila de cabeceras. Columnas esperadas: nombre, apellidos, email, dni, plan, teléfono, dirección, municipio."
 msgstr ""
 
-#: admin/class-admin-import-csv.php:99
+#: admin/class-admin-import-csv.php:114
+msgid "Archivo CSV o XLSX"
+msgstr ""
+
+#: admin/class-admin-import-csv.php:117
 msgid "Previsualizar"
 msgstr ""
 
-#: admin/class-admin-import-csv.php:104
+#: admin/class-admin-import-csv.php:122
 msgid "📄 Descargar plantilla CSV"
 msgstr ""
 
-#: admin/class-admin-import-csv.php:116
+#: admin/class-admin-import-csv.php:134
 msgid "⏳ Importación en curso"
 msgstr ""
 
 #. translators: 1: imported count, 2: total count
-#: admin/class-admin-import-csv.php:120
+#: admin/class-admin-import-csv.php:138
 #, php-format
 msgid "Procesados %1$d de %2$d registros..."
 msgstr ""
 
-#: admin/class-admin-import-csv.php:134
+#: admin/class-admin-import-csv.php:152
 msgid "▶ Continuar importación"
 msgstr ""
 
 #. translators: %d: number of rows
-#: admin/class-admin-import-csv.php:142
+#: admin/class-admin-import-csv.php:160
 #, php-format
 msgid "2. Vista previa (%d filas detectadas)"
 msgstr ""
 
-#: admin/class-admin-import-csv.php:150
+#: admin/class-admin-import-csv.php:168
 msgid "Mapeo de columnas"
 msgstr ""
 
-#: admin/class-admin-import-csv.php:170
+#: admin/class-admin-import-csv.php:190
 msgid "Ignorar"
 msgstr ""
 
-#: admin/class-admin-import-csv.php:180
+#: admin/class-admin-import-csv.php:200
 msgid "Primeras filas:"
 msgstr ""
 
-#: admin/class-admin-import-csv.php:203
+#: admin/class-admin-import-csv.php:223
 msgid "Enviar email de bienvenida a cada socio"
 msgstr ""
 
-#: admin/class-admin-import-csv.php:207
+#: admin/class-admin-import-csv.php:227
 msgid "Actualizar datos si el socio ya existe (por email o DNI)"
 msgstr ""
 
-#: admin/class-admin-import-csv.php:212
+#: admin/class-admin-import-csv.php:232
 msgid "¿Importar todos los socios? Esta acción no se puede deshacer."
 msgstr ""
 
 #. translators: %d: number of members
-#: admin/class-admin-import-csv.php:213
+#: admin/class-admin-import-csv.php:233
 #, php-format
 msgid "Importar %d socios"
 msgstr ""
 
-#: admin/class-admin-import-csv.php:230
+#: admin/class-admin-import-csv.php:250
 msgid "No se ha subido ningún archivo."
 msgstr ""
 
-#: admin/class-admin-import-csv.php:244
+#: admin/class-admin-import-csv.php:273
 msgid "No se pudo leer el archivo XLSX: "
 msgstr ""
 
-#: admin/class-admin-import-csv.php:251
-msgid "No se pudo leer el archivo."
-msgstr ""
-
-#: admin/class-admin-import-csv.php:257
-msgid "CSV vacío o sin cabeceras."
-msgstr ""
-
-#: admin/class-admin-import-csv.php:276
+#: admin/class-admin-import-csv.php:336
 msgid "No se ha podido guardar el archivo para la importación."
 msgstr ""
 
-#: admin/class-admin-import-csv.php:399
+#: admin/class-admin-import-csv.php:459
 msgid "La importación ha caducado o no se ha podido comprobar el archivo. Vuelve a subir el CSV."
 msgstr ""
 
-#: admin/class-admin-import-csv.php:410
+#: admin/class-admin-import-csv.php:470
 msgid "No se pudo abrir el archivo para importar."
 msgstr ""
 
-#: admin/class-admin-import-csv.php:415
+#: admin/class-admin-import-csv.php:475
 msgid "Error al leer cabeceras."
 msgstr ""
 
 #. translators: %d: number of members
-#: admin/class-admin-import-csv.php:511
+#: admin/class-admin-import-csv.php:571
 #, php-format
 msgid "%d socio importado correctamente."
 msgid_plural "%d socios importados correctamente."
@@ -450,7 +474,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: error count
-#: admin/class-admin-import-csv.php:521
+#: admin/class-admin-import-csv.php:581
 #, php-format
 msgid "%d fila con errores:"
 msgid_plural "%d filas con errores:"
@@ -458,7 +482,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of members
-#: admin/class-admin-import-csv.php:605
+#: admin/class-admin-import-csv.php:665
 #, php-format
 msgid "🎉 Importación completada. %d socio importado."
 msgid_plural "🎉 Importación completada. %d socios importados."
@@ -466,7 +490,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: error count
-#: admin/class-admin-import-csv.php:611
+#: admin/class-admin-import-csv.php:671
 #, php-format
 msgid "%d error:"
 msgid_plural "%d errores:"
@@ -474,43 +498,43 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: line number
-#: admin/class-admin-import-csv.php:642
+#: admin/class-admin-import-csv.php:702
 #, php-format
 msgid "Fila %d: nombre y email obligatorios."
 msgstr ""
 
 #. translators: 1: line number, 2: email address
-#: admin/class-admin-import-csv.php:647
+#: admin/class-admin-import-csv.php:707
 #, php-format
 msgid "Fila %1$d: email inválido (%2$s)."
 msgstr ""
 
 #. translators: 1: line number, 2: DNI value
-#: admin/class-admin-import-csv.php:653
+#: admin/class-admin-import-csv.php:713
 #, php-format
 msgid "Fila %1$d: DNI inválido (%2$s)."
 msgstr ""
 
 #. translators: 1: line number, 2: email, 3: DNI
-#: admin/class-admin-import-csv.php:664
+#: admin/class-admin-import-csv.php:724
 #, php-format
 msgid "Fila %1$d: socio ya existe (email: %2$s, DNI: %3$s)."
 msgstr ""
 
 #. translators: 1: line number, 2: email
-#: admin/class-admin-import-csv.php:667
+#: admin/class-admin-import-csv.php:727
 #, php-format
 msgid "Fila %1$d: socio ya existe (email: %2$s)."
 msgstr ""
 
 #. translators: 1: line number, 2: error message
-#: admin/class-admin-import-csv.php:693
+#: admin/class-admin-import-csv.php:753
 #, php-format
 msgid "Fila %1$d: error al crear (%2$s)."
 msgstr ""
 
-#: admin/class-admin-import-csv.php:723
-#: admin/class-admin-import-csv.php:737
+#: admin/class-admin-import-csv.php:783
+#: admin/class-admin-import-csv.php:797
 msgid "Importación CSV"
 msgstr ""
 
@@ -523,25 +547,25 @@ msgid "Nº"
 msgstr ""
 
 #: admin/class-admin-list.php:95
-#: admin/class-admin-page.php:714
+#: admin/class-admin-page.php:738
 #: admin/class-admin-settings.php:1300
 #: admin/class-csv-exporter.php:46
 #: includes/Admin_Voluntariado.php:146
-#: includes/Admin_Voluntariado.php:180
-#: includes/Admin_Voluntariado.php:239
+#: includes/Admin_Voluntariado.php:219
+#: includes/Admin_Voluntariado.php:307
 #: includes/GDPR_Tools.php:123
 msgid "Nombre"
 msgstr ""
 
 #: admin/class-admin-list.php:96
-#: admin/class-admin-member-editor.php:209
+#: admin/class-admin-member-editor.php:210
 #: admin/class-admin-metaboxes.php:384
-#: admin/class-admin-page.php:377
-#: admin/class-admin-page.php:714
+#: admin/class-admin-page.php:388
+#: admin/class-admin-page.php:738
 #: admin/class-csv-exporter.php:47
 #: includes/Admin_Voluntariado.php:146
-#: includes/Admin_Voluntariado.php:180
-#: includes/Admin_Voluntariado.php:239
+#: includes/Admin_Voluntariado.php:219
+#: includes/Admin_Voluntariado.php:307
 #: includes/GDPR_Tools.php:125
 #: templates/form-alta.php:294
 #: templates/form-alta.php:494
@@ -550,13 +574,13 @@ msgid "Email"
 msgstr ""
 
 #: admin/class-admin-list.php:97
-#: admin/class-admin-member-editor.php:219
+#: admin/class-admin-member-editor.php:220
 #: admin/class-admin-metaboxes.php:394
-#: admin/class-admin-page.php:389
-#: admin/class-admin-page.php:714
+#: admin/class-admin-page.php:400
+#: admin/class-admin-page.php:738
 #: admin/class-csv-exporter.php:49
 #: includes/Admin_Voluntariado.php:146
-#: includes/Admin_Voluntariado.php:180
+#: includes/Admin_Voluntariado.php:219
 #: includes/GDPR_Tools.php:126
 #: templates/form-alta.php:295
 #: templates/form-alta.php:498
@@ -565,7 +589,7 @@ msgid "Teléfono"
 msgstr ""
 
 #: admin/class-admin-list.php:98
-#: admin/class-admin-page.php:395
+#: admin/class-admin-page.php:406
 #: admin/class-csv-exporter.php:50
 #: templates/form-alta.php:293
 #: templates/form-alta.php:502
@@ -574,7 +598,7 @@ msgid "WhatsApp"
 msgstr ""
 
 #: admin/class-admin-list.php:99
-#: admin/class-admin-page.php:413
+#: admin/class-admin-page.php:424
 #: admin/class-csv-exporter.php:55
 msgid "Tipo"
 msgstr ""
@@ -590,15 +614,15 @@ msgstr ""
 #: admin/class-admin-list.php:103
 #: admin/class-admin-member-editor.php:156
 #: admin/class-admin-metaboxes.php:348
-#: admin/class-admin-page.php:419
-#: admin/class-admin-page.php:714
+#: admin/class-admin-page.php:430
+#: admin/class-admin-page.php:738
 #: admin/class-csv-exporter.php:57
 #: includes/Email_Manager.php:194
 #: includes/Email_Manager.php:225
 #: includes/Email_Manager.php:245
 #: includes/Email_Manager.php:333
 #: includes/Email_Manager.php:414
-#: public/class-mi-area.php:628
+#: public/class-mi-area.php:643
 #: templates/form-alta.php:518
 msgid "Plan"
 msgstr ""
@@ -626,238 +650,238 @@ msgstr ""
 msgid "Baja en lote desde el listado"
 msgstr ""
 
-#: admin/class-admin-list.php:363
+#: admin/class-admin-list.php:382
 msgid "Todos los estados"
 msgstr ""
 
-#: admin/class-admin-list.php:377
+#: admin/class-admin-list.php:396
 msgid "Todos los tipos"
 msgstr ""
 
-#: admin/class-admin-list.php:379
+#: admin/class-admin-list.php:398
 #: includes/Email_Manager.php:905
 #: includes/PDF_Card.php:81
 msgid "Socio/a"
 msgstr ""
 
-#: admin/class-admin-list.php:380
+#: admin/class-admin-list.php:399
 #: includes/Email_Manager.php:901
 msgid "Voluntario/a"
 msgstr ""
 
-#: admin/class-admin-list.php:381
+#: admin/class-admin-list.php:400
 msgid "Socio + Vol."
 msgstr ""
 
-#: admin/class-admin-list.php:386
+#: admin/class-admin-list.php:405
 msgid "Todos los planes"
 msgstr ""
 
-#: admin/class-admin-list.php:397
+#: admin/class-admin-list.php:416
 msgid "Estado cuota"
 msgstr ""
 
-#: admin/class-admin-list.php:408
+#: admin/class-admin-list.php:427
 msgid "Privacidad (todas)"
 msgstr ""
 
-#: admin/class-admin-list.php:410
+#: admin/class-admin-list.php:429
 msgid "Con supresión pedida"
 msgstr ""
 
-#: admin/class-admin-list.php:415
+#: admin/class-admin-list.php:434
 msgid "Consentimiento (todos)"
 msgstr ""
 
-#: admin/class-admin-list.php:417
+#: admin/class-admin-list.php:436
 msgid "Con consentimiento"
 msgstr ""
 
-#: admin/class-admin-list.php:418
+#: admin/class-admin-list.php:437
 msgid "Sin consentimiento"
 msgstr ""
 
-#: admin/class-admin-list.php:426
+#: admin/class-admin-list.php:445
 msgid "Consentimiento registrado: queda la fecha y la versión del texto aceptado."
 msgstr ""
 
 #. translators: %d: number of members without registered consent.
-#: admin/class-admin-list.php:441
+#: admin/class-admin-list.php:460
 #, php-format
 msgid "%d socio activo sin consentimiento registrado."
 msgid_plural "%d socios activos sin consentimiento registrado."
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/class-admin-list.php:445
+#: admin/class-admin-list.php:464
 msgid "Ver cuáles"
 msgstr ""
 
 #. translators: %s: member name
-#: admin/class-admin-list.php:474
+#: admin/class-admin-list.php:493
 #, php-format
 msgid "Seleccionar %s"
 msgstr ""
 
-#: admin/class-admin-list.php:492
+#: admin/class-admin-list.php:511
 msgid "Sin asignar"
 msgstr ""
 
-#: admin/class-admin-list.php:499
+#: admin/class-admin-list.php:518
 msgid "Asignar número ahora"
 msgstr ""
 
 #. translators: %s: member name
-#: admin/class-admin-list.php:514
+#: admin/class-admin-list.php:533
 #, php-format
 msgid "Ver ficha de %s"
 msgstr ""
 
-#: admin/class-admin-list.php:517
-#: includes/Admin_Voluntariado.php:194
+#: admin/class-admin-list.php:536
+#: includes/Admin_Voluntariado.php:233
 msgid "Ver ficha"
 msgstr ""
 
-#: admin/class-admin-list.php:529
+#: admin/class-admin-list.php:548
 msgid "¿Reactivar esta ficha como socio activo?"
 msgstr ""
 
 #. translators: %s: member name
-#: admin/class-admin-list.php:534
+#: admin/class-admin-list.php:553
 #, php-format
 msgid "Aprobar alta de %s"
 msgstr ""
 
-#: admin/class-admin-list.php:537
+#: admin/class-admin-list.php:556
 msgid "Aprobar alta"
 msgstr ""
 
 #. translators: %s: member name
-#: admin/class-admin-list.php:551
+#: admin/class-admin-list.php:570
 #, php-format
 msgid "Reconciliar la ficha de %s"
 msgstr ""
 
-#: admin/class-admin-list.php:554
+#: admin/class-admin-list.php:573
 msgid "⚠ Reconciliar"
 msgstr ""
 
 #. translators: %s: member name
-#: admin/class-admin-list.php:561
+#: admin/class-admin-list.php:583
 #, php-format
 msgid "Ver tarjeta de %s"
 msgstr ""
 
-#: admin/class-admin-list.php:564
-#: admin/class-admin-settings.php:969
+#: admin/class-admin-list.php:586
+#: admin/class-admin-settings.php:967
 msgid "Tarjeta"
 msgstr ""
 
-#: admin/class-admin-list.php:571
+#: admin/class-admin-list.php:593
 msgid "¿Dar de baja a este socio? La ficha se conserva y deja de contar como socio activo."
 msgstr ""
 
 #. translators: %s: member name
-#: admin/class-admin-list.php:574
+#: admin/class-admin-list.php:596
 #, php-format
 msgid "Dar de baja a %s"
 msgstr ""
 
-#: admin/class-admin-list.php:577
+#: admin/class-admin-list.php:599
 msgid "Dar de baja"
 msgstr ""
 
-#: admin/class-admin-list.php:584
+#: admin/class-admin-list.php:606
 msgid "Se borran la ficha, sus cuotas, sus horas y sus inscripciones. No se puede deshacer. ¿Seguir?"
 msgstr ""
 
 #. translators: %s: member name
-#: admin/class-admin-list.php:587
+#: admin/class-admin-list.php:609
 #, php-format
 msgid "Eliminar definitivamente a %s"
 msgstr ""
 
-#: admin/class-admin-list.php:590
+#: admin/class-admin-list.php:612
 msgid "Eliminar definitivamente"
 msgstr ""
 
-#: admin/class-admin-list.php:614
-#: admin/class-admin-list.php:769
-#: admin/class-admin-proyectos.php:205
+#: admin/class-admin-list.php:636
+#: admin/class-admin-list.php:791
+#: admin/class-admin-proyectos.php:207
 #: templates/form-alta.php:272
 #: templates/form-voluntariado.php:131
 msgid "No"
 msgstr ""
 
-#: admin/class-admin-list.php:649
+#: admin/class-admin-list.php:671
 msgid "Tiene la cuota pagada y al día, pero a la ficha le falta la condición de socio. Se arregla con «Reconciliar»."
 msgstr ""
 
 #. translators: %s: date of the request.
-#: admin/class-admin-list.php:676
+#: admin/class-admin-list.php:698
 #, php-format
 msgid "Pidió la supresión de sus datos el %s"
 msgstr ""
 
 #. translators: %s: date of the request.
-#: admin/class-admin-list.php:676
+#: admin/class-admin-list.php:698
 msgid "Pide supresión"
 msgstr ""
 
-#: admin/class-admin-list.php:706
+#: admin/class-admin-list.php:728
 msgid "Su plan no pide horas: renueva pagando."
 msgstr ""
 
-#: admin/class-admin-list.php:713
+#: admin/class-admin-list.php:735
 msgid "Ya cumple: su próxima renovación es sin pago."
 msgstr ""
 
-#: admin/class-admin-list.php:716
+#: admin/class-admin-list.php:738
 msgid "Todavía no llega: le faltan horas para renovar sin pago."
 msgstr ""
 
 #. translators: %s: hours still missing.
-#: admin/class-admin-list.php:717
+#: admin/class-admin-list.php:739
 #, php-format
 msgid "faltan %s h"
 msgstr ""
 
-#: admin/class-admin-list.php:724
+#: admin/class-admin-list.php:746
 msgid "Sin constancia de consentimiento"
 msgstr ""
 
-#: admin/class-admin-list.php:725
+#: admin/class-admin-list.php:747
 msgid "Sin registrar"
 msgstr ""
 
 #. translators: %s: version of the accepted text.
-#: admin/class-admin-list.php:731
+#: admin/class-admin-list.php:754
 #, php-format
 msgid "texto v%s"
 msgstr ""
 
-#: admin/class-admin-list.php:767
-#: admin/class-admin-proyectos.php:205
-#: admin/class-admin-proyectos.php:330
+#: admin/class-admin-list.php:789
+#: admin/class-admin-proyectos.php:207
+#: admin/class-admin-proyectos.php:332
 #: templates/form-alta.php:271
 #: templates/form-voluntariado.php:130
 #: templates/form-voluntariado.php:247
 msgid "Sí"
 msgstr ""
 
-#: admin/class-admin-list.php:810
+#: admin/class-admin-list.php:832
 msgid "Volver a registrar"
 msgstr ""
 
-#: admin/class-admin-list.php:810
+#: admin/class-admin-list.php:832
 msgid "Registrar consentimiento"
 msgstr ""
 
-#: admin/class-admin-list.php:826
+#: admin/class-admin-list.php:848
 msgid "No tienes permiso para registrar el consentimiento de este socio."
 msgstr ""
 
-#: admin/class-admin-list.php:834
+#: admin/class-admin-list.php:856
 msgid "Consentimiento registrado por la junta desde el listado de socios (soporte: papel, correo o presencial)."
 msgstr ""
 
@@ -891,17 +915,17 @@ msgid "Mostrando %1$d–%2$d de %3$d registros"
 msgstr ""
 
 #: admin/class-admin-logs.php:154
-#: admin/class-admin-page.php:522
+#: admin/class-admin-page.php:546
 msgid "Nivel"
 msgstr ""
 
 #: admin/class-admin-logs.php:155
-#: admin/class-admin-page.php:523
+#: admin/class-admin-page.php:547
 msgid "Mensaje"
 msgstr ""
 
 #: admin/class-admin-logs.php:156
-#: admin/class-admin-page.php:524
+#: admin/class-admin-page.php:548
 msgid "Contexto"
 msgstr ""
 
@@ -922,7 +946,6 @@ msgid "Editar Miembro"
 msgstr ""
 
 #: admin/class-admin-member-editor.php:92
-#: admin/class-admin-page.php:104
 msgid "Añadir voluntario"
 msgstr ""
 
@@ -958,188 +981,188 @@ msgstr ""
 msgid "Estado y Plan"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:158
+#: admin/class-admin-member-editor.php:159
 msgid "Seleccionar"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:168
+#: admin/class-admin-member-editor.php:169
 msgid "Sub-plan"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:183
+#: admin/class-admin-member-editor.php:184
 msgid "Monitor de actividad"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:186
+#: admin/class-admin-member-editor.php:187
 msgid "Puede aprobar horas, impartir actividades y sumar horas sin estar inscrito. Se suma a las demás condiciones."
 msgstr ""
 
-#: admin/class-admin-member-editor.php:192
+#: admin/class-admin-member-editor.php:193
 #: admin/class-admin-metaboxes.php:366
-#: admin/class-admin-page.php:425
+#: admin/class-admin-page.php:436
 #: templates/form-alta.php:526
 msgid "Forma de pago"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:194
+#: admin/class-admin-member-editor.php:195
 #: admin/class-admin-metaboxes.php:368
 msgid "Cuota económica"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:195
-#: admin/class-admin-member-editor.php:240
+#: admin/class-admin-member-editor.php:196
+#: admin/class-admin-member-editor.php:241
 #: admin/class-admin-metaboxes.php:369
 #: admin/class-admin-metaboxes.php:425
 #: public/class-mi-area.php:483
 msgid "Voluntariado"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:202
+#: admin/class-admin-member-editor.php:203
 #: admin/class-admin-metaboxes.php:376
 msgid "Renovación automática anual"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:206
+#: admin/class-admin-member-editor.php:207
 #: admin/class-admin-metaboxes.php:381
 msgid "Datos Personales"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:214
+#: admin/class-admin-member-editor.php:215
 #: admin/class-admin-metaboxes.php:389
 #: templates/form-alta.php:478
 msgid "DNI / NIE"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:224
+#: admin/class-admin-member-editor.php:225
 #: admin/class-admin-metaboxes.php:399
 #: includes/GDPR_Tools.php:129
 #: templates/form-alta.php:482
 msgid "Fecha de nacimiento"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:228
-#: admin/class-admin-member-editor.php:231
+#: admin/class-admin-member-editor.php:229
+#: admin/class-admin-member-editor.php:232
 #: admin/class-admin-metaboxes.php:404
 #: admin/class-admin-metaboxes.php:407
-#: admin/class-admin-page.php:401
+#: admin/class-admin-page.php:412
 #: admin/class-csv-exporter.php:51
 #: includes/GDPR_Tools.php:128
 #: templates/form-alta.php:506
 msgid "Dirección"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:236
+#: admin/class-admin-member-editor.php:237
 #: admin/class-admin-metaboxes.php:412
 #: admin/class-csv-exporter.php:52
 #: templates/form-alta.php:510
 msgid "Municipio"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:245
+#: admin/class-admin-member-editor.php:246
 msgid "Es voluntario"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:250
+#: admin/class-admin-member-editor.php:251
 #: admin/class-admin-metaboxes.php:452
 msgid "Tipo de voluntariado"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:255
+#: admin/class-admin-member-editor.php:256
 #: admin/class-csv-exporter.php:72
 msgid "Intereses"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:260
+#: admin/class-admin-member-editor.php:261
 #: admin/class-admin-metaboxes.php:447
 #: admin/class-csv-exporter.php:73
 msgid "Disponibilidad"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:265
+#: admin/class-admin-member-editor.php:266
 msgid "Experiencia"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:270
+#: admin/class-admin-member-editor.php:271
 #: admin/class-admin-metaboxes.php:462
 #: includes/Admin_Voluntariado.php:146
 msgid "Motivación"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:274
+#: admin/class-admin-member-editor.php:275
 #: admin/class-admin-metaboxes.php:417
 msgid "Notas Internas"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:277
+#: admin/class-admin-member-editor.php:278
 #: admin/class-admin-metaboxes.php:420
 msgid "Observaciones"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:282
+#: admin/class-admin-member-editor.php:283
 msgid "Incidencias"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:290
+#: admin/class-admin-member-editor.php:291
 msgid "Volver al listado"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:293
+#: admin/class-admin-member-editor.php:294
 #: admin/class-admin-settings.php:1360
 msgid "Guardar cambios"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:293
+#: admin/class-admin-member-editor.php:294
 msgid "Crear miembro"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:306
+#: admin/class-admin-member-editor.php:307
 #: includes/PDF_Card.php:430
 msgid "Foto del socio"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:309
+#: admin/class-admin-member-editor.php:310
 msgid "Usar esta foto"
 msgstr ""
 
-#: admin/class-admin-member-editor.php:340
-#: admin/class-admin-member-editor.php:544
-#: admin/class-admin-member-editor.php:571
+#: admin/class-admin-member-editor.php:341
+#: admin/class-admin-member-editor.php:559
+#: admin/class-admin-member-editor.php:586
 msgid "Acceso denegado."
 msgstr ""
 
-#: admin/class-admin-member-editor.php:354
+#: admin/class-admin-member-editor.php:355
 msgid "Ese contenido no es una ficha de socio."
 msgstr ""
 
 #. translators: %1$s: current state, %2$s: target state
-#: admin/class-admin-member-editor.php:376
+#: admin/class-admin-member-editor.php:377
 #, php-format
 msgid "No se ha guardado: la transición de %1$s a %2$s no está permitida."
 msgstr ""
 
-#: admin/class-admin-member-editor.php:389
-#: includes/Process_Member.php:334
+#: admin/class-admin-member-editor.php:390
+#: includes/Process_Member.php:365
 #: public/class-form-voluntariado.php:150
 msgid "El nombre es obligatorio."
 msgstr ""
 
-#: admin/class-admin-member-editor.php:413
+#: admin/class-admin-member-editor.php:414
 msgid "Error al crear el miembro."
 msgstr ""
 
-#: admin/class-admin-member-editor.php:490
+#: admin/class-admin-member-editor.php:505
 msgid "Cambio manual desde editor de miembro."
 msgstr ""
 
-#: admin/class-admin-member-editor.php:523
+#: admin/class-admin-member-editor.php:538
 msgid "Miembro actualizado correctamente."
 msgstr ""
 
-#: admin/class-admin-member-editor.php:524
+#: admin/class-admin-member-editor.php:539
 msgid "Miembro creado correctamente."
 msgstr ""
 
-#: admin/class-admin-member-editor.php:550
+#: admin/class-admin-member-editor.php:565
 msgid "Baja manual desde el listado"
 msgstr ""
 
@@ -1188,7 +1211,7 @@ msgid "Enviar Recordatorio"
 msgstr ""
 
 #: admin/class-admin-metaboxes.php:174
-#: admin/class-admin-page.php:443
+#: admin/class-admin-page.php:454
 #: templates/form-alta.php:534
 msgid "RGPD"
 msgstr ""
@@ -1305,7 +1328,7 @@ msgstr ""
 
 #: admin/class-admin-metaboxes.php:666
 #: admin/class-admin-metaboxes.php:737
-#: includes/Certificate_Generator.php:87
+#: includes/Certificate_Generator.php:109
 msgid "Miembro no encontrado"
 msgstr ""
 
@@ -1314,7 +1337,7 @@ msgid "Todos los datos del miembro han sido eliminados."
 msgstr ""
 
 #: admin/class-admin-metaboxes.php:794
-#: includes/Rest_API.php:1450
+#: includes/Rest_API.php:1478
 msgid "Documento no encontrado."
 msgstr ""
 
@@ -1323,7 +1346,7 @@ msgid "No tienes permiso para cambiar la vigencia de los documentos."
 msgstr ""
 
 #: admin/class-admin-page.php:59
-#: admin/class-admin-page.php:220
+#: admin/class-admin-page.php:223
 msgid "Miembros Convoca"
 msgstr ""
 
@@ -1342,8 +1365,8 @@ msgid "Añadir nuevo Miembro"
 msgstr ""
 
 #: admin/class-admin-page.php:80
-#: admin/class-admin-page.php:224
-#: admin/class-admin-proyectos.php:134
+#: admin/class-admin-page.php:227
+#: admin/class-admin-proyectos.php:136
 #: includes/CPT_Documento.php:58
 #: includes/CPT_Miembro.php:297
 msgid "Añadir nuevo"
@@ -1351,188 +1374,195 @@ msgstr ""
 
 #: admin/class-admin-page.php:91
 #: admin/class-admin-page.php:92
-#: admin/class-admin-page.php:219
+#: admin/class-admin-page.php:222
 #: includes/Admin_Voluntariado.php:119
 msgid "Voluntarios"
 msgstr ""
 
-#: admin/class-admin-page.php:103
-msgid "Añadir nuevo Voluntario"
-msgstr ""
-
-#: admin/class-admin-page.php:125
-#: admin/class-admin-page.php:126
+#: admin/class-admin-page.php:118
+#: admin/class-admin-page.php:119
 msgid "Ajustes"
 msgstr ""
 
-#: admin/class-admin-page.php:202
+#: admin/class-admin-page.php:198
 msgid "Miembro aprobado correctamente."
 msgstr ""
 
-#: admin/class-admin-page.php:204
+#: admin/class-admin-page.php:200
 msgid "Socio dado de baja: la ficha se conserva y ya no cuenta como socio activo. Se puede reactivar."
 msgstr ""
 
-#: admin/class-admin-page.php:206
+#: admin/class-admin-page.php:202
 msgid "Ficha eliminada definitivamente, con sus cuotas, sus horas y sus inscripciones."
 msgstr ""
 
-#: admin/class-admin-page.php:208
+#: admin/class-admin-page.php:204
 msgid "Error al procesar la acción. Inténtalo de nuevo."
 msgstr ""
 
-#: admin/class-admin-page.php:244
+#: admin/class-admin-page.php:245
 #: public/class-mi-area.php:493
 msgid "Buscar"
 msgstr ""
 
-#: admin/class-admin-page.php:257
+#: admin/class-admin-page.php:258
 msgid "Exportar PDF"
 msgstr ""
 
-#: admin/class-admin-page.php:261
+#: admin/class-admin-page.php:262
 msgid "Disponible en PRO"
 msgstr ""
 
-#: admin/class-admin-page.php:262
+#: admin/class-admin-page.php:263
 msgid "Exportar PDF (PRO)"
 msgstr ""
 
-#: admin/class-admin-page.php:324
+#: admin/class-admin-page.php:331
 msgid "Activos"
 msgstr ""
 
-#: admin/class-admin-page.php:327
+#: admin/class-admin-page.php:334
 msgid "Pendientes"
 msgstr ""
 
-#: admin/class-admin-page.php:330
+#: admin/class-admin-page.php:337
 msgid "Bajas"
 msgstr ""
 
-#: admin/class-admin-page.php:333
+#: admin/class-admin-page.php:340
 msgid "Total"
 msgstr ""
 
-#: admin/class-admin-page.php:355
+#: admin/class-admin-page.php:366
 msgid "Listado"
 msgstr ""
 
-#: admin/class-admin-page.php:366
+#: admin/class-admin-page.php:378
 msgid "Ver Tarjeta"
 msgstr ""
 
-#: admin/class-admin-page.php:368
+#: admin/class-admin-page.php:380
 msgid "✏️ Editar"
 msgstr ""
 
-#: admin/class-admin-page.php:374
+#: admin/class-admin-page.php:385
 msgid "Datos personales"
 msgstr ""
 
-#: admin/class-admin-page.php:383
-#: admin/class-admin-page.php:714
+#: admin/class-admin-page.php:394
+#: admin/class-admin-page.php:738
 #: admin/class-csv-exporter.php:48
 msgid "DNI"
 msgstr ""
 
-#: admin/class-admin-page.php:407
+#: admin/class-admin-page.php:418
 msgid "F. Nacimiento"
 msgstr ""
 
-#: admin/class-admin-page.php:431
+#: admin/class-admin-page.php:442
 msgid "Alta"
 msgstr ""
 
-#: admin/class-admin-page.php:437
+#: admin/class-admin-page.php:448
 msgid "Renovación"
 msgstr ""
 
-#: admin/class-admin-page.php:453
 #: admin/class-admin-page.php:464
+#: admin/class-admin-page.php:488
 msgid "Cambiar estado"
 msgstr ""
 
-#: admin/class-admin-page.php:463
+#. translators: %s: valor guardado del estado.
+#: admin/class-admin-page.php:470
+#, php-format
+msgid "El estado guardado («%s») no es un estado de la máquina actual. Se ofrecen las transiciones del estado pendiente de documentación; al guardar el cambio quedará regularizado."
+msgstr ""
+
+#: admin/class-admin-page.php:478
+msgid "Nuevo estado"
+msgstr ""
+
+#: admin/class-admin-page.php:486
+#: admin/class-admin-page.php:487
 msgid "Nota (opcional)"
 msgstr ""
 
-#: admin/class-admin-page.php:467
+#: admin/class-admin-page.php:491
 msgid "Historial"
 msgstr ""
 
-#: admin/class-admin-page.php:469
+#: admin/class-admin-page.php:493
 msgid "Sin historial todavía."
 msgstr ""
 
-#: admin/class-admin-page.php:474
+#: admin/class-admin-page.php:498
 msgid "De"
 msgstr ""
 
-#: admin/class-admin-page.php:475
+#: admin/class-admin-page.php:499
 msgid "A"
 msgstr ""
 
-#: admin/class-admin-page.php:477
+#: admin/class-admin-page.php:501
 msgid "Nota"
 msgstr ""
 
-#: admin/class-admin-page.php:505
+#: admin/class-admin-page.php:529
 msgid "Registros de actividad"
 msgstr ""
 
-#: admin/class-admin-page.php:547
+#: admin/class-admin-page.php:571
 msgid "No hay registros de actividad para este miembro."
 msgstr ""
 
-#: admin/class-admin-page.php:570
+#: admin/class-admin-page.php:594
 msgid "🍁 Miembros Convoca"
 msgstr ""
 
 #. translators: 1: active count, 2: total count
-#: admin/class-admin-page.php:595
+#: admin/class-admin-page.php:619
 #, php-format
 msgid "<strong>%1$d</strong> activos de <strong>%2$d</strong> registrados."
 msgstr ""
 
-#: admin/class-admin-page.php:598
+#: admin/class-admin-page.php:622
 msgid "Ver listado completo"
 msgstr ""
 
-#: admin/class-admin-page.php:609
+#: admin/class-admin-page.php:633
 #: admin/class-csv-exporter.php:292
 msgid "Sin permisos."
 msgstr ""
 
-#: admin/class-admin-page.php:647
+#: admin/class-admin-page.php:671
 msgid "Se ha iniciado contacto por WhatsApp desde el panel de administración."
 msgstr ""
 
-#: admin/class-admin-page.php:663
+#: admin/class-admin-page.php:687
 msgid "📥 Exportar CSV — Seleccionar columnas"
 msgstr ""
 
-#: admin/class-admin-page.php:664
+#: admin/class-admin-page.php:688
 msgid "Cerrar"
 msgstr ""
 
-#: admin/class-admin-page.php:667
+#: admin/class-admin-page.php:691
 msgid "Selecciona las columnas que quieres incluir en la exportación."
 msgstr ""
 
-#: admin/class-admin-page.php:680
+#: admin/class-admin-page.php:704
 msgid "Exportar seleccionadas"
 msgstr ""
 
-#: admin/class-admin-page.php:683
+#: admin/class-admin-page.php:707
 msgid "Exportar todo"
 msgstr ""
 
-#: admin/class-admin-page.php:686
+#: admin/class-admin-page.php:710
 msgid "Restaurar defecto"
 msgstr ""
 
-#: admin/class-admin-page.php:729
+#: admin/class-admin-page.php:753
 msgid "Listado de Miembros"
 msgstr ""
 
@@ -1543,679 +1573,683 @@ msgstr ""
 msgid "Proyectos"
 msgstr ""
 
-#: admin/class-admin-proyectos.php:119
-#: admin/class-admin-proyectos.php:120
+#: admin/class-admin-proyectos.php:121
+#: admin/class-admin-proyectos.php:122
 msgid "Añadir proyecto"
 msgstr ""
 
-#: admin/class-admin-proyectos.php:132
+#: admin/class-admin-proyectos.php:134
 msgid "Proyectos de Voluntariado"
 msgstr ""
 
-#: admin/class-admin-proyectos.php:145
+#: admin/class-admin-proyectos.php:147
 msgid "Buscar proyectos"
-msgstr ""
-
-#: admin/class-admin-proyectos.php:187
-#: admin/class-admin-proyectos.php:218
-msgid "Título"
-msgstr ""
-
-#: admin/class-admin-proyectos.php:188
-#: admin/class-admin-proyectos.php:219
-msgid "Inicio"
 msgstr ""
 
 #: admin/class-admin-proyectos.php:189
 #: admin/class-admin-proyectos.php:220
-msgid "Fin"
+msgid "Título"
 msgstr ""
 
 #: admin/class-admin-proyectos.php:190
 #: admin/class-admin-proyectos.php:221
-#: admin/class-admin-proyectos.php:401
-msgid "Responsable"
+msgid "Inicio"
 msgstr ""
 
 #: admin/class-admin-proyectos.php:191
 #: admin/class-admin-proyectos.php:222
-#: admin/class-admin-settings.php:903
+msgid "Fin"
+msgstr ""
+
+#: admin/class-admin-proyectos.php:192
+#: admin/class-admin-proyectos.php:223
+#: admin/class-admin-proyectos.php:403
+msgid "Responsable"
+msgstr ""
+
+#: admin/class-admin-proyectos.php:193
+#: admin/class-admin-proyectos.php:224
+#: admin/class-admin-settings.php:901
 #: admin/class-admin-webhooks.php:319
 #: includes/Email_Manager.php:1192
-#: includes/Estados.php:74
+#: includes/Estados.php:120
 msgid "Activo"
 msgstr ""
 
-#: admin/class-admin-proyectos.php:339
+#: admin/class-admin-proyectos.php:341
 msgid "No se encontraron proyectos."
 msgstr ""
 
-#: admin/class-admin-proyectos.php:355
+#: admin/class-admin-proyectos.php:357
 #: includes/CPT_Proyecto.php:59
 msgid "Editar Proyecto"
 msgstr ""
 
-#: admin/class-admin-proyectos.php:355
+#: admin/class-admin-proyectos.php:357
 #: includes/CPT_Proyecto.php:58
 msgid "Nuevo Proyecto"
 msgstr ""
 
-#: admin/class-admin-proyectos.php:370
+#: admin/class-admin-proyectos.php:372
 msgid "Información General"
 msgstr ""
 
-#: admin/class-admin-proyectos.php:374
+#: admin/class-admin-proyectos.php:376
 msgid "Nombre del Proyecto"
 msgstr ""
 
-#: admin/class-admin-proyectos.php:379
+#: admin/class-admin-proyectos.php:381
 msgid "Descripción / Objetivos"
 msgstr ""
 
-#: admin/class-admin-proyectos.php:387
+#: admin/class-admin-proyectos.php:389
 msgid "Configuración y Fechas"
 msgstr ""
 
-#: admin/class-admin-proyectos.php:391
+#: admin/class-admin-proyectos.php:393
 msgid "Fecha de Inicio"
 msgstr ""
 
-#: admin/class-admin-proyectos.php:396
+#: admin/class-admin-proyectos.php:398
 msgid "Fecha de Fin (opcional)"
 msgstr ""
 
-#: admin/class-admin-proyectos.php:414
+#: admin/class-admin-proyectos.php:416
 msgid "Proyecto Activo"
 msgstr ""
 
-#: admin/class-admin-proyectos.php:422
+#: admin/class-admin-proyectos.php:424
 msgid "Guardar Proyecto"
 msgstr ""
 
-#: admin/class-admin-settings.php:385
+#: admin/class-admin-settings.php:382
 msgid "No tienes permiso para levantar bloqueos."
 msgstr ""
 
-#: admin/class-admin-settings.php:416
-#: admin/class-admin-settings.php:499
+#: admin/class-admin-settings.php:413
+#: admin/class-admin-settings.php:495
 msgid "Intentos bloqueados"
 msgstr ""
 
-#: admin/class-admin-settings.php:417
+#: admin/class-admin-settings.php:414
 msgid "La protección corta los intentos repetidos para que nadie inunde el formulario. Aquí ves quién está cortado ahora mismo y puedes levantarlo sin tocar la base de datos."
 msgstr ""
 
-#: admin/class-admin-settings.php:422
+#: admin/class-admin-settings.php:419
 msgid "Bloqueo levantado. Ya puede volver a intentarlo."
 msgstr ""
 
-#: admin/class-admin-settings.php:422
+#: admin/class-admin-settings.php:419
 msgid "No había nada que levantar (puede que ya hubiera caducado)."
 msgstr ""
 
-#: admin/class-admin-settings.php:428
+#: admin/class-admin-settings.php:425
 msgid "No hay ningún bloqueo activo."
 msgstr ""
 
-#: admin/class-admin-settings.php:434
+#: admin/class-admin-settings.php:431
 msgid "Quién"
 msgstr ""
 
-#: admin/class-admin-settings.php:434
+#: admin/class-admin-settings.php:431
 msgid "Formulario"
 msgstr ""
 
-#: admin/class-admin-settings.php:434
+#: admin/class-admin-settings.php:431
 msgid "Intentos"
 msgstr ""
 
-#: admin/class-admin-settings.php:434
+#: admin/class-admin-settings.php:431
 msgid "Bloqueado hasta"
 msgstr ""
 
-#: admin/class-admin-settings.php:446
+#: admin/class-admin-settings.php:443
 msgid "una persona"
 msgstr ""
 
-#: admin/class-admin-settings.php:446
+#: admin/class-admin-settings.php:443
 msgid "una conexión (puede afectar a varias personas)"
 msgstr ""
 
-#: admin/class-admin-settings.php:451
+#: admin/class-admin-settings.php:448
 msgid "Desbloquear"
 msgstr ""
 
-#: admin/class-admin-settings.php:465
+#: admin/class-admin-settings.php:461
 msgid "Ajustes — Miembros Convoca"
 msgstr ""
 
-#: admin/class-admin-settings.php:466
+#: admin/class-admin-settings.php:462
 msgid "Gestión de socios, planes y comunicaciones"
 msgstr ""
 
-#: admin/class-admin-settings.php:473
+#: admin/class-admin-settings.php:469
 msgid "General"
 msgstr ""
 
-#: admin/class-admin-settings.php:477
+#: admin/class-admin-settings.php:473
 msgid "Planes de Socio"
 msgstr ""
 
-#: admin/class-admin-settings.php:481
+#: admin/class-admin-settings.php:477
 msgid "Plantillas de Email"
 msgstr ""
 
-#: admin/class-admin-settings.php:485
+#: admin/class-admin-settings.php:481
 msgid "Campos Voluntariado"
 msgstr ""
 
-#: admin/class-admin-settings.php:490
-#: admin/class-admin-settings.php:528
-#: admin/class-admin-settings.php:752
+#: admin/class-admin-settings.php:486
+#: admin/class-admin-settings.php:524
+#: admin/class-admin-settings.php:748
 msgid "Gamificación"
 msgstr ""
 
-#: admin/class-admin-settings.php:528
+#: admin/class-admin-settings.php:524
 msgid "es una funcionalidad PRO."
 msgstr ""
 
-#: admin/class-admin-settings.php:528
-#: admin/class-admin-settings.php:786
+#: admin/class-admin-settings.php:524
+#: admin/class-admin-settings.php:782
 msgid "Activa tu licencia"
 msgstr ""
 
-#: admin/class-admin-settings.php:528
+#: admin/class-admin-settings.php:524
 msgid "para desbloquear badges, niveles y puntos de voluntariado."
 msgstr ""
 
-#: admin/class-admin-settings.php:557
+#: admin/class-admin-settings.php:553
 msgid "Email administrador"
 msgstr ""
 
-#: admin/class-admin-settings.php:560
+#: admin/class-admin-settings.php:556
 msgid "Recibe la copia de los correos que se envían a los interesados."
 msgstr ""
 
-#: admin/class-admin-settings.php:564
+#: admin/class-admin-settings.php:560
 msgid "Dominios de correo del equipo"
 msgstr ""
 
-#: admin/class-admin-settings.php:567
+#: admin/class-admin-settings.php:563
 msgid "Separados por «|». Las plantillas que nombran un correo de estos dominios lo sustituyen por el email configurado arriba. Vacío = el dominio de ese email."
 msgstr ""
 
-#: admin/class-admin-settings.php:571
+#: admin/class-admin-settings.php:567
 msgid "DNI/NIE en los formularios"
 msgstr ""
 
-#: admin/class-admin-settings.php:573
+#: admin/class-admin-settings.php:569
 msgid "Obligatorio"
 msgstr ""
 
-#: admin/class-admin-settings.php:574
+#: admin/class-admin-settings.php:570
 msgid "Opcional"
 msgstr ""
 
-#: admin/class-admin-settings.php:575
+#: admin/class-admin-settings.php:571
 msgid "No pedirlo"
 msgstr ""
 
-#: admin/class-admin-settings.php:577
+#: admin/class-admin-settings.php:573
 msgid "Se aplica al alta de socio y al formulario de voluntariado. Con «No pedirlo» el campo no se muestra ni se guarda; el DNI del tutor de un menor sigue siendo obligatorio."
 msgstr ""
 
-#: admin/class-admin-settings.php:584
+#: admin/class-admin-settings.php:580
 msgid "Enviar copia de los correos a la administración"
 msgstr ""
 
-#: admin/class-admin-settings.php:586
+#: admin/class-admin-settings.php:582
 msgid "Los correos de una actividad se copian a sus monitores; el resto, al email administrador."
 msgstr ""
 
-#: admin/class-admin-settings.php:590
+#: admin/class-admin-settings.php:586
 msgid "Nombre remitente emails"
 msgstr ""
 
-#: admin/class-admin-settings.php:596
+#: admin/class-admin-settings.php:592
 msgid "IBAN para transferencias"
 msgstr ""
 
-#: admin/class-admin-settings.php:601
+#: admin/class-admin-settings.php:597
 msgid "Proveedor de email (verificación y avisos)"
 msgstr ""
 
-#: admin/class-admin-settings.php:602
+#: admin/class-admin-settings.php:598
 msgid "El proveedor de email envía los correos de confirmación de email y las notificaciones a socios."
 msgstr ""
 
-#: admin/class-admin-settings.php:605
+#: admin/class-admin-settings.php:601
 msgid "Proveedor"
 msgstr ""
 
-#: admin/class-admin-settings.php:608
+#: admin/class-admin-settings.php:604
 #: includes/Providers/WPMail_Provider.php:37
 msgid "WordPress (wp_mail)"
 msgstr ""
 
-#: admin/class-admin-settings.php:611
+#: admin/class-admin-settings.php:607
 #: includes/Providers/Mailgun_Provider.php:37
 msgid "Mailgun"
 msgstr ""
 
-#: admin/class-admin-settings.php:614
+#: admin/class-admin-settings.php:610
 msgid "wp_mail usa el correo configurado en WordPress. Mailgun requiere API key y dominio."
 msgstr ""
 
-#: admin/class-admin-settings.php:618
+#: admin/class-admin-settings.php:614
 #: includes/Providers/Mailgun_Provider.php:54
 msgid "Mailgun API Key"
 msgstr ""
 
-#: admin/class-admin-settings.php:624
+#: admin/class-admin-settings.php:620
 #: includes/Providers/Mailgun_Provider.php:59
 msgid "Mailgun Domain"
 msgstr ""
 
-#: admin/class-admin-settings.php:630
+#: admin/class-admin-settings.php:626
 #: includes/Providers/Mailgun_Provider.php:63
 msgid "Mailgun Region"
 msgstr ""
 
-#: admin/class-admin-settings.php:638
+#: admin/class-admin-settings.php:634
 msgid "Versión texto legal RGPD"
 msgstr ""
 
-#: admin/class-admin-settings.php:644
+#: admin/class-admin-settings.php:640
 msgid "Nombre de la entidad"
 msgstr ""
 
-#: admin/class-admin-settings.php:647
+#: admin/class-admin-settings.php:643
 msgid "Es el nombre que ven los socios (tarjeta, consentimientos). Si se deja vacío se usa el nombre del sitio de WordPress."
 msgstr ""
 
-#: admin/class-admin-settings.php:651
+#: admin/class-admin-settings.php:647
 msgid "Código Ético (URL)"
 msgstr ""
 
-#: admin/class-admin-settings.php:657
+#: admin/class-admin-settings.php:653
 msgid "Programa de Voluntariado (URL)"
 msgstr ""
 
-#: admin/class-admin-settings.php:663
+#: admin/class-admin-settings.php:659
 msgid "Preguntas de la entrevista inicial"
 msgstr ""
 
-#: admin/class-admin-settings.php:665
+#: admin/class-admin-settings.php:661
 msgid "Una por línea. La persona voluntaria las contesta desde su panel y con eso queda hecha la entrevista. Si se deja vacío, la entrevista se marca como hecha desde aquí."
 msgstr ""
 
-#: admin/class-admin-settings.php:669
+#: admin/class-admin-settings.php:665
 msgid "Enlaces del panel de socio"
 msgstr ""
 
-#: admin/class-admin-settings.php:671
+#: admin/class-admin-settings.php:667
 msgid "Una por línea, con el formato «Etiqueta | URL». Salen en el panel de socio; sin límite. Si un enlace coincide con uno que ponga el tema o un mu-plugin, manda el del código."
 msgstr ""
 
-#: admin/class-admin-settings.php:675
+#: admin/class-admin-settings.php:671
 msgid "Correo del voluntariado"
 msgstr ""
 
-#: admin/class-admin-settings.php:678
+#: admin/class-admin-settings.php:674
 msgid "Recibe los avisos de horas apuntadas pendientes de aprobar. Vacío = se avisa al correo de administración."
 msgstr ""
 
-#: admin/class-admin-settings.php:682
+#: admin/class-admin-settings.php:678
 msgid "Protocolo de prevención del acoso (URL)"
 msgstr ""
 
-#: admin/class-admin-settings.php:685
+#: admin/class-admin-settings.php:681
 msgid "Si un documento no tiene URL, el formulario muestra su nombre sin enlace en vez de un enlace que no lleva a ninguna parte."
 msgstr ""
 
-#: admin/class-admin-settings.php:689
+#: admin/class-admin-settings.php:685
 msgid "Edad mínima de registro"
 msgstr ""
 
-#: admin/class-admin-settings.php:692
+#: admin/class-admin-settings.php:688
 msgid "Edad mínima permitida para el alta de socios (0 para desactivar)."
 msgstr ""
 
-#: admin/class-admin-settings.php:695
+#: admin/class-admin-settings.php:691
 msgid "Ciclo de vida de la membresía"
 msgstr ""
 
-#: admin/class-admin-settings.php:696
+#: admin/class-admin-settings.php:692
 msgid "Tras la fecha de renovación, el socio pierde beneficios (solo puede renovar) y, si no renueva, se da de baja automáticamente al agotar el periodo de gracia."
 msgstr ""
 
-#: admin/class-admin-settings.php:699
+#: admin/class-admin-settings.php:695
 msgid "Días hasta perder beneficios (suspensión)"
 msgstr ""
 
-#: admin/class-admin-settings.php:702
+#: admin/class-admin-settings.php:698
 msgid "Días tras el vencimiento antes de pasar a \"suspendido\" (pierde beneficios, conserva acceso solo para renovar). Por defecto: 1 (el día siguiente al vencimiento)."
 msgstr ""
 
-#: admin/class-admin-settings.php:706
+#: admin/class-admin-settings.php:702
 msgid "Días hasta la baja automática"
 msgstr ""
 
-#: admin/class-admin-settings.php:709
+#: admin/class-admin-settings.php:705
 msgid "Días tras el vencimiento antes de dar de baja al socio y cerrar su sesión. Por defecto: 30 (1 mes)."
 msgstr ""
 
-#: admin/class-admin-settings.php:713
+#: admin/class-admin-settings.php:709
 msgid "Reintentos de cobro automático (tarjeta)"
 msgstr ""
 
-#: admin/class-admin-settings.php:716
+#: admin/class-admin-settings.php:712
 msgid "Número de intentos de cargo automático por token antes de pasar al socio a pago manual. Mientras haya reintentos pendientes, el socio con pago recurrente conserva beneficios. Por defecto: 3."
 msgstr ""
 
-#: admin/class-admin-settings.php:720
+#: admin/class-admin-settings.php:716
 msgid "Días entre reintentos de cobro"
 msgstr ""
 
-#: admin/class-admin-settings.php:723
+#: admin/class-admin-settings.php:719
 msgid "Separación mínima entre intentos de cargo automático. Por defecto: 5 días."
 msgstr ""
 
-#: admin/class-admin-settings.php:726
+#: admin/class-admin-settings.php:722
 msgid "Tema de los documentos"
 msgstr ""
 
-#: admin/class-admin-settings.php:727
+#: admin/class-admin-settings.php:723
 msgid "Estilo por defecto de carnets de socio, certificados de voluntariado y emails transaccionales."
 msgstr ""
 
-#: admin/class-admin-settings.php:731
+#: admin/class-admin-settings.php:727
 msgid "Claro (por defecto)"
 msgstr ""
 
-#: admin/class-admin-settings.php:735
+#: admin/class-admin-settings.php:731
 msgid "Oscuro"
 msgstr ""
 
-#: admin/class-admin-settings.php:740
+#: admin/class-admin-settings.php:736
 msgid "Guardar ajustes"
 msgstr ""
 
-#: admin/class-admin-settings.php:753
+#: admin/class-admin-settings.php:749
 msgid "Badges, niveles y puntos de voluntariado"
 msgstr ""
 
-#: admin/class-admin-settings.php:758
+#: admin/class-admin-settings.php:754
 msgid "PDF Memories"
 msgstr ""
 
-#: admin/class-admin-settings.php:759
+#: admin/class-admin-settings.php:755
 msgid "Exportación PDF y tarjetas de socio"
 msgstr ""
 
-#: admin/class-admin-settings.php:764
+#: admin/class-admin-settings.php:760
 msgid "Webhooks salientes"
 msgstr ""
 
-#: admin/class-admin-settings.php:765
+#: admin/class-admin-settings.php:761
 msgid "Integración con sistemas externos"
 msgstr ""
 
-#: admin/class-admin-settings.php:778
+#: admin/class-admin-settings.php:774
 msgid "Funcionalidades PRO"
 msgstr ""
 
-#: admin/class-admin-settings.php:781
+#: admin/class-admin-settings.php:777
 msgid "Licencia PRO activa"
 msgstr ""
 
-#: admin/class-admin-settings.php:782
+#: admin/class-admin-settings.php:778
 msgid "estas funcionalidades están desbloqueadas."
 msgstr ""
 
-#: admin/class-admin-settings.php:783
+#: admin/class-admin-settings.php:779
 msgid "Ver licencia"
 msgstr ""
 
-#: admin/class-admin-settings.php:785
+#: admin/class-admin-settings.php:781
 msgid "Las siguientes funcionalidades están disponibles con una licencia PRO."
 msgstr ""
 
-#: admin/class-admin-settings.php:787
+#: admin/class-admin-settings.php:783
 msgid "para desbloquearlas."
 msgstr ""
 
-#: admin/class-admin-settings.php:797
+#: admin/class-admin-settings.php:793
 msgid "Activada"
 msgstr ""
 
-#: admin/class-admin-settings.php:797
+#: admin/class-admin-settings.php:793
 msgid "Bloqueada"
 msgstr ""
 
-#: admin/class-admin-settings.php:831
+#: admin/class-admin-settings.php:827
 msgid "Añadir Nuevo Plan"
 msgstr ""
 
-#: admin/class-admin-settings.php:832
+#: admin/class-admin-settings.php:828
 msgid "Para añadir un plan, guarda primero los cambios actuales."
 msgstr ""
 
-#: admin/class-admin-settings.php:834
+#: admin/class-admin-settings.php:830
 msgid "ID del Plan (ej: <code>socio-colaborador</code>):"
 msgstr ""
 
-#: admin/class-admin-settings.php:835
+#: admin/class-admin-settings.php:831
 msgid "slug-unico"
 msgstr ""
 
-#: admin/class-admin-settings.php:836
-#: admin/class-admin-settings.php:1119
+#: admin/class-admin-settings.php:832
+#: admin/class-admin-settings.php:1118
 msgid "Añadir"
 msgstr ""
 
-#: admin/class-admin-settings.php:843
+#: admin/class-admin-settings.php:839
 msgid "Nuevo Plan"
 msgstr ""
 
-#: admin/class-admin-settings.php:863
+#: admin/class-admin-settings.php:859
 msgid "Escribe un ID único para el plan"
 msgstr ""
 
-#: admin/class-admin-settings.php:868
+#: admin/class-admin-settings.php:864
 msgid "Este ID ya existe."
 msgstr ""
 
-#: admin/class-admin-settings.php:884
+#: admin/class-admin-settings.php:880
 msgid "Guardar Planes"
 msgstr ""
 
-#: admin/class-admin-settings.php:906
+#: admin/class-admin-settings.php:904
 msgid "¿Eliminar este plan al guardar? (Desmarca activo para ocultarlo)"
 msgstr ""
 
-#: admin/class-admin-settings.php:907
+#: admin/class-admin-settings.php:905
 #: admin/class-admin-settings.php:1187
 msgid "Eliminar"
 msgstr ""
 
-#: admin/class-admin-settings.php:915
+#: admin/class-admin-settings.php:913
 msgid "Nombre visible:"
 msgstr ""
 
-#: admin/class-admin-settings.php:921
+#: admin/class-admin-settings.php:919
 msgid "Emoji:"
 msgstr ""
 
-#: admin/class-admin-settings.php:926
+#: admin/class-admin-settings.php:924
 msgid "Orden:"
 msgstr ""
 
-#: admin/class-admin-settings.php:932
+#: admin/class-admin-settings.php:930
 msgid "Descripción:"
 msgstr ""
 
-#: admin/class-admin-settings.php:940
+#: admin/class-admin-settings.php:938
 msgid "Precio (€):"
 msgstr ""
 
-#: admin/class-admin-settings.php:945
+#: admin/class-admin-settings.php:943
 msgid "Horas Voluntariado:"
 msgstr ""
 
-#: admin/class-admin-settings.php:950
+#: admin/class-admin-settings.php:948
 msgid "Modalidad:"
 msgstr ""
 
-#: admin/class-admin-settings.php:962
+#: admin/class-admin-settings.php:960
 msgid "Pagos:"
 msgstr ""
 
-#: admin/class-admin-settings.php:966
+#: admin/class-admin-settings.php:964
 msgid "Bizum"
 msgstr ""
 
-#: admin/class-admin-settings.php:973
+#: admin/class-admin-settings.php:971
 msgid "Transferencia"
 msgstr ""
 
-#: admin/class-admin-settings.php:979
+#: admin/class-admin-settings.php:977
 msgid "Ventajas (una por línea):"
 msgstr ""
 
-#: admin/class-admin-settings.php:1012
+#: admin/class-admin-settings.php:1010
 msgid "Plantillas guardadas."
 msgstr ""
 
-#: admin/class-admin-settings.php:1026
+#: admin/class-admin-settings.php:1024
 msgid "Solicitud recibida"
 msgstr ""
 
-#: admin/class-admin-settings.php:1027
+#: admin/class-admin-settings.php:1025
 msgid "Bienvenida (activación)"
 msgstr ""
 
-#: admin/class-admin-settings.php:1028
+#: admin/class-admin-settings.php:1026
 msgid "Credenciales de acceso"
 msgstr ""
 
-#: admin/class-admin-settings.php:1029
+#: admin/class-admin-settings.php:1027
 msgid "Recordatorio de pago (1/3)"
 msgstr ""
 
-#: admin/class-admin-settings.php:1030
+#: admin/class-admin-settings.php:1028
 msgid "Segundo aviso de pago (2/3)"
 msgstr ""
 
-#: admin/class-admin-settings.php:1031
+#: admin/class-admin-settings.php:1029
 msgid "Último aviso de pago (3/3)"
 msgstr ""
 
-#: admin/class-admin-settings.php:1032
+#: admin/class-admin-settings.php:1030
 msgid "Renovación anual (30 días)"
 msgstr ""
 
-#: admin/class-admin-settings.php:1033
+#: admin/class-admin-settings.php:1031
 msgid "Renovación (15 días)"
 msgstr ""
 
-#: admin/class-admin-settings.php:1034
+#: admin/class-admin-settings.php:1032
 msgid "Renovación (última semana)"
 msgstr ""
 
-#: admin/class-admin-settings.php:1035
+#: admin/class-admin-settings.php:1033
 msgid "Aviso renovación automática"
 msgstr ""
 
-#: admin/class-admin-settings.php:1036
+#: admin/class-admin-settings.php:1034
 msgid "Renovación completada 🎉"
 msgstr ""
 
-#: admin/class-admin-settings.php:1037
+#: admin/class-admin-settings.php:1035
 msgid "Recordatorio de horas de voluntariado"
 msgstr ""
 
-#: admin/class-admin-settings.php:1038
+#: admin/class-admin-settings.php:1036
 msgid "Objetivo de voluntariado completado 🏅"
 msgstr ""
 
-#: admin/class-admin-settings.php:1039
+#: admin/class-admin-settings.php:1037
 msgid "Voluntariado: cita para la entrevista"
 msgstr ""
 
-#: admin/class-admin-settings.php:1040
+#: admin/class-admin-settings.php:1038
 msgid "Voluntariado: acuerdo para firmar"
 msgstr ""
 
-#: admin/class-admin-settings.php:1041
+#: admin/class-admin-settings.php:1039
 msgid "Voluntariado: baja pedida (aviso a la junta)"
 msgstr ""
 
-#: admin/class-admin-settings.php:1042
+#: admin/class-admin-settings.php:1040
 msgid "Voluntariado: desvinculación aplicada"
 msgstr ""
 
-#: admin/class-admin-settings.php:1043
+#: admin/class-admin-settings.php:1041
 msgid "Voluntariado: horas pendientes de aprobar (aviso a la junta)"
 msgstr ""
 
-#: admin/class-admin-settings.php:1050
+#: admin/class-admin-settings.php:1048
 msgid "Variables disponibles:"
 msgstr ""
 
-#: admin/class-admin-settings.php:1068
+#: admin/class-admin-settings.php:1066
 msgid "Asunto:"
 msgstr ""
 
-#: admin/class-admin-settings.php:1073
+#: admin/class-admin-settings.php:1071
 msgid "Cuerpo (HTML permitido):"
 msgstr ""
 
-#: admin/class-admin-settings.php:1077
+#: admin/class-admin-settings.php:1075
 msgid "👁️ Ver ejemplo con datos de prueba"
 msgstr ""
 
-#: admin/class-admin-settings.php:1089
+#: admin/class-admin-settings.php:1087
 msgid "Guardar Plantillas"
 msgstr ""
 
-#: admin/class-admin-settings.php:1100
+#: admin/class-admin-settings.php:1098
 msgid "Texto Legal (Declaración Responsable)"
 msgstr ""
 
-#: admin/class-admin-settings.php:1101
+#: admin/class-admin-settings.php:1099
 msgid "Este texto se mostrará junto a un checkbox obligatorio al final del formulario de voluntariado."
 msgstr ""
 
-#: admin/class-admin-settings.php:1104
+#: admin/class-admin-settings.php:1100
+msgid "Texto legal de la Declaración Responsable"
+msgstr ""
+
+#: admin/class-admin-settings.php:1103
 msgid "Campos Personalizados"
 msgstr ""
 
-#: admin/class-admin-settings.php:1105
+#: admin/class-admin-settings.php:1104
 msgid "Estos campos se solicitarán en el formulario de registro de voluntarios. Los campos base (Nombre, DNI, Email, Teléfono) ya están incluidos y no necesitan añadirse aquí."
 msgstr ""
 
-#: admin/class-admin-settings.php:1114
+#: admin/class-admin-settings.php:1113
 msgid "Añadir Nuevo Campo"
 msgstr ""
 
-#: admin/class-admin-settings.php:1115
+#: admin/class-admin-settings.php:1114
 msgid "Para añadir un campo, guarda primero los cambios actuales."
 msgstr ""
 
-#: admin/class-admin-settings.php:1117
+#: admin/class-admin-settings.php:1116
 msgid "ID del Campo (solo minúsculas y guiones, ej: alergias):"
 msgstr ""
 
-#: admin/class-admin-settings.php:1118
+#: admin/class-admin-settings.php:1117
 msgid "id-del-campo"
 msgstr ""
 
-#: admin/class-admin-settings.php:1138
+#: admin/class-admin-settings.php:1137
 msgid "Escribe un ID único para el campo"
 msgstr ""
 
-#: admin/class-admin-settings.php:1170
+#: admin/class-admin-settings.php:1169
 msgid "Guardar Campos y Textos"
 msgstr ""
 
@@ -2537,8 +2571,8 @@ msgid "No tienes permisos suficientes para exportar la lista de miembros."
 msgstr ""
 
 #: admin/class-csv-exporter.php:139
-#: includes/Rest_API.php:1454
-#: includes/Rest_API.php:1468
+#: includes/Rest_API.php:1482
+#: includes/Rest_API.php:1496
 msgid "Acceso Denegado"
 msgstr ""
 
@@ -2550,43 +2584,43 @@ msgstr ""
 msgid "Convoca Members requires Convoca Core to be active. Please activate Convoca Core first."
 msgstr ""
 
-#: convoca-members.php:380
+#: convoca-members.php:376
 msgid "ID de miembro no válido."
 msgstr ""
 
-#: convoca-members.php:386
+#: convoca-members.php:382
 msgid "No tienes permisos para ver la tarjeta de este miembro."
 msgstr ""
 
-#: convoca-members.php:435
+#: convoca-members.php:431
 msgid "Escanea el código QR de tu tarjeta de socio para verificar tu membresía."
 msgstr ""
 
-#: convoca-members.php:442
+#: convoca-members.php:438
 msgid "Tarjeta no válida"
 msgstr ""
 
-#: convoca-members.php:443
+#: convoca-members.php:439
 msgid "El código de verificación no coincide."
 msgstr ""
 
-#: convoca-members.php:450
+#: convoca-members.php:446
 msgid "Socio no encontrado."
 msgstr ""
 
-#: convoca-members.php:457
+#: convoca-members.php:453
 msgid "Membresía no activa"
 msgstr ""
 
-#: convoca-members.php:458
+#: convoca-members.php:454
 msgid "El socio no tiene una membresía activa en este momento."
 msgstr ""
 
-#: convoca-members.php:472
+#: convoca-members.php:468
 msgid "Socio Activo"
 msgstr ""
 
-#: convoca-members.php:475
+#: convoca-members.php:471
 msgid "Verificado por Convoca"
 msgstr ""
 
@@ -2614,81 +2648,121 @@ msgstr ""
 msgid "No hay solicitudes pendientes."
 msgstr ""
 
-#: includes/Admin_Voluntariado.php:176
+#: includes/Admin_Voluntariado.php:199
 msgid "Voluntarios Activos"
 msgstr ""
 
-#: includes/Admin_Voluntariado.php:180
+#: includes/Admin_Voluntariado.php:201
+msgid "Todos los voluntarios activos están ya en el tablero del circuito, en «Voluntariado en activo»."
+msgstr ""
+
+#. translators: %d: number of active volunteers in the circuit table.
+#: includes/Admin_Voluntariado.php:211
+#, php-format
+msgid "%d voluntario en activo está en «Voluntariado en activo», en el tablero del circuito."
+msgid_plural "%d voluntarios en activo están en «Voluntariado en activo», en el tablero del circuito."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Admin_Voluntariado.php:219
 msgid "Ficha"
 msgstr ""
 
-#: includes/Admin_Voluntariado.php:195
+#: includes/Admin_Voluntariado.php:234
 msgid "¿Revocar los permisos de voluntario? Sus turnos futuros quedarán liberados."
 msgstr ""
 
-#: includes/Admin_Voluntariado.php:195
+#: includes/Admin_Voluntariado.php:234
 msgid "Revocar Permisos"
 msgstr ""
 
-#: includes/Admin_Voluntariado.php:201
+#: includes/Admin_Voluntariado.php:240
 msgid "No hay voluntarios activos registrados."
 msgstr ""
 
-#: includes/Admin_Voluntariado.php:221
+#: includes/Admin_Voluntariado.php:260
 msgid "El circuito del voluntariado"
 msgstr ""
 
-#: includes/Admin_Voluntariado.php:222
+#: includes/Admin_Voluntariado.php:261
 msgid "En qué punto está cada persona: solicitud, entrevista inicial, voluntariado en activo y desvinculación. Lo que queda pendiente sale marcado con ⚠."
 msgstr ""
 
-#: includes/Admin_Voluntariado.php:233
-msgid "Nadie en este paso."
+#. translators: %s: list of stages with nobody in them.
+#: includes/Admin_Voluntariado.php:289
+#, php-format
+msgid "Nadie en este paso: %s."
 msgstr ""
 
-#: includes/Admin_Voluntariado.php:243
+#: includes/Admin_Voluntariado.php:311
 msgid "monitor"
 msgstr ""
 
 #. translators: 1: date, 2: reason
-#: includes/Admin_Voluntariado.php:270
+#: includes/Admin_Voluntariado.php:337
 #, php-format
 msgid "%1$s · %2$s"
 msgstr ""
 
-#: includes/Admin_Voluntariado.php:291
+#. translators: %s: name of the volunteer.
+#: includes/Admin_Voluntariado.php:356
+#, php-format
+msgid "Fecha de la entrevista de %s"
+msgstr ""
+
+#. translators: %s: name of the volunteer.
+#: includes/Admin_Voluntariado.php:357
+#, php-format
+msgid "Hora de la entrevista de %s"
+msgstr ""
+
+#. translators: %s: name of the volunteer.
+#: includes/Admin_Voluntariado.php:358
 msgid "Citar entrevista"
 msgstr ""
 
-#: includes/Admin_Voluntariado.php:293
+#: includes/Admin_Voluntariado.php:360
 msgid "Entrevista hecha"
 msgstr ""
 
-#: includes/Admin_Voluntariado.php:294
+#: includes/Admin_Voluntariado.php:361
 msgid "Entrevista hecha + monitor"
 msgstr ""
 
-#: includes/Admin_Voluntariado.php:299
+#: includes/Admin_Voluntariado.php:366
 msgid "⚠ Confirmar la baja que pide"
 msgstr ""
 
-#: includes/Admin_Voluntariado.php:310
+#. translators: %s: name of the volunteer.
+#: includes/Admin_Voluntariado.php:373
+#, php-format
+msgid "Causa de la baja de %s"
+msgstr ""
+
+#: includes/Admin_Voluntariado.php:377
 msgid "Motivo (opcional)"
 msgstr ""
 
-#: includes/Admin_Voluntariado.php:311
+#. translators: %s: name of the volunteer.
+#: includes/Admin_Voluntariado.php:377
+#, php-format
+msgid "Motivo de la baja de %s (opcional)"
+msgstr ""
+
+#. translators: %s: name of the volunteer.
+#: includes/Admin_Voluntariado.php:378
 msgid "Desvincular"
 msgstr ""
 
-#: includes/Admin_Voluntariado.php:461
+#: includes/Admin_Voluntariado.php:528
 msgid "¡Solicitud de voluntariado aprobada!"
 msgstr ""
 
-#: includes/Admin_Voluntariado.php:462
+#: includes/Admin_Voluntariado.php:529
 msgid "Hola, ya puedes acceder y gestionar turnos en el centro social. Adjunto a este correo encontrarás tu Acuerdo de Incorporación si procede."
 msgstr ""
 
-#: includes/Admin_Voluntariado.php:480
+#: includes/Admin_Voluntariado.php:547
 msgid "No puedes revocarte tus propios permisos."
 msgstr ""
 
@@ -2747,20 +2821,24 @@ msgstr ""
 msgid "Página de verificación de certificados de voluntariado."
 msgstr ""
 
-#: includes/Certificate_Generator.php:73
+#: includes/Certificate_Generator.php:91
 msgid "Error en la generación del Certificado:"
 msgstr ""
 
-#: includes/Certificate_Generator.php:150
+#: includes/Certificate_Generator.php:104
+msgid "El certificado de voluntariado requiere una licencia PRO."
+msgstr ""
+
+#: includes/Certificate_Generator.php:172
 msgid "El componente de firma/PDF no está disponible."
 msgstr ""
 
-#: includes/Certificate_Generator.php:169
+#: includes/Certificate_Generator.php:191
 msgid "No se pudo leer el archivo temporal generado."
 msgstr ""
 
 #. translators: %d: número de años.
-#: includes/Certificate_Generator.php:303
+#: includes/Certificate_Generator.php:325
 #: includes/PDF_Card.php:116
 #, php-format
 msgid "%d año"
@@ -2768,7 +2846,11 @@ msgid_plural "%d años"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Certificate_Generator.php:418
+#: includes/Certificate_Generator.php:434
+msgid "El certificado de voluntariado es una funcionalidad PRO: activa tu licencia para descargarlo."
+msgstr ""
+
+#: includes/Certificate_Generator.php:448
 #: includes/Rest/Certificados.php:70
 msgid "Aún no has completado las horas mínimas requeridas para generar el certificado."
 msgstr ""
@@ -2823,81 +2905,81 @@ msgstr ""
 msgid "Confirmar la baja que ha pedido"
 msgstr ""
 
-#: includes/Circuito_Voluntariado.php:531
+#: includes/Circuito_Voluntariado.php:542
 msgid "entrevista marcada como hecha"
 msgstr ""
 
-#: includes/Circuito_Voluntariado.php:531
+#: includes/Circuito_Voluntariado.php:542
 msgid "cuestionario contestado"
 msgstr ""
 
-#: includes/Circuito_Voluntariado.php:554
+#: includes/Circuito_Voluntariado.php:579
 msgid "condición de monitor"
 msgstr ""
 
-#: includes/Circuito_Voluntariado.php:590
+#: includes/Circuito_Voluntariado.php:619
 msgid "acuerdo aceptado"
 msgstr ""
 
-#: includes/Circuito_Voluntariado.php:912
+#: includes/Circuito_Voluntariado.php:945
 msgid "Tu voluntariado"
 msgstr ""
 
 #. translators: %s: current step
-#: includes/Circuito_Voluntariado.php:915
+#: includes/Circuito_Voluntariado.php:948
 #, php-format
 msgid "Estás en: %s"
 msgstr ""
 
 #. translators: %s: interview date and time
-#: includes/Circuito_Voluntariado.php:929
+#: includes/Circuito_Voluntariado.php:962
 #, php-format
 msgid "Tu entrevista: %s"
 msgstr ""
 
-#: includes/Circuito_Voluntariado.php:941
+#: includes/Circuito_Voluntariado.php:974
 msgid "Enviar mis respuestas"
 msgstr ""
 
-#: includes/Circuito_Voluntariado.php:947
+#: includes/Circuito_Voluntariado.php:980
 msgid "Te falta aceptar el acuerdo de voluntariado. Al aceptarlo se genera tu acuerdo firmado, con su fecha, y queda guardado."
 msgstr ""
 
-#: includes/Circuito_Voluntariado.php:948
+#: includes/Circuito_Voluntariado.php:981
 msgid "Acepto el acuerdo de voluntariado"
 msgstr ""
 
-#: includes/Circuito_Voluntariado.php:953
+#: includes/Circuito_Voluntariado.php:986
 msgid "Has pedido desvincularte: la junta lo confirma en cuanto lo vea."
 msgstr ""
 
-#: includes/Circuito_Voluntariado.php:955
+#: includes/Circuito_Voluntariado.php:988
 msgid "Quiero desvincularme"
 msgstr ""
 
-#: includes/Circuito_Voluntariado.php:957
+#: includes/Circuito_Voluntariado.php:990
 msgid "¿Nos cuentas por qué? (opcional)"
 msgstr ""
 
-#: includes/Circuito_Voluntariado.php:959
+#: includes/Circuito_Voluntariado.php:992
 msgid "Tus horas quedan registradas y podrás descargar tu certificado igual."
 msgstr ""
 
-#: includes/Circuito_Voluntariado.php:960
+#: includes/Circuito_Voluntariado.php:993
 msgid "Pedir la desvinculación"
 msgstr ""
 
 #. translators: 1: date, 2: reason for leaving
-#: includes/Circuito_Voluntariado.php:968
+#: includes/Circuito_Voluntariado.php:1001
 #, php-format
 msgid "Tu etapa como voluntario se cerró el %1$s (%2$s)."
 msgstr ""
 
-#: includes/Circuito_Voluntariado.php:972
+#: includes/Circuito_Voluntariado.php:1005
 msgid "Tus horas quedan registradas y tu certificado se puede seguir descargando y validando."
 msgstr ""
 
-#: includes/Circuito_Voluntariado.php:976
+#: includes/Circuito_Voluntariado.php:1009
 msgid "Además, eres monitor de actividades: puedes acreditar horas de otras personas."
 msgstr ""
 
@@ -3240,11 +3322,11 @@ msgstr ""
 msgid "Seguimiento de horas de voluntariado."
 msgstr ""
 
-#: includes/Cron_Manager.php:615
+#: includes/Cron_Manager.php:652
 msgid "Resumen semanal"
 msgstr ""
 
-#: includes/Cron_Manager.php:761
+#: includes/Cron_Manager.php:798
 msgid "Resumen Semanal"
 msgstr ""
 
@@ -3433,7 +3515,7 @@ msgid "<p>Como tienes activada la renovación automática, hemos generado el car
 msgstr ""
 
 #: includes/Email_Manager.php:341
-#: public/class-mi-area.php:630
+#: public/class-mi-area.php:645
 msgid "Próxima renovación"
 msgstr ""
 
@@ -3760,36 +3842,36 @@ msgstr ""
 msgid "Limpieza de río, Plantación de árboles"
 msgstr ""
 
-#: includes/Estados.php:72
+#: includes/Estados.php:118
 msgid "Pendiente documentación"
 msgstr ""
 
-#: includes/Estados.php:73
+#: includes/Estados.php:119
 msgid "Pendiente pago"
 msgstr ""
 
-#: includes/Estados.php:75
+#: includes/Estados.php:121
 msgid "Suspendido"
 msgstr ""
 
-#: includes/Estados.php:76
+#: includes/Estados.php:122
 msgid "Baja solicitada"
 msgstr ""
 
-#: includes/Estados.php:77
+#: includes/Estados.php:123
 msgid "Baja"
 msgstr ""
 
-#: includes/Estados.php:113
+#: includes/Estados.php:164
 msgid "Ya hay un cambio de estado en proceso para este miembro."
 msgstr ""
 
-#: includes/Estados.php:122
+#: includes/Estados.php:173
 msgid "Estado no válido."
 msgstr ""
 
 #. translators: %1$s: current state, %2$s: target state
-#: includes/Estados.php:141
+#: includes/Estados.php:253
 #, php-format
 msgid "Transición no permitida: %1$s → %2$s"
 msgstr ""
@@ -4012,7 +4094,7 @@ msgid "Este enlace no es válido o ha caducado."
 msgstr ""
 
 #: includes/Member_Auth.php:55
-#: includes/Rest_API.php:550
+#: includes/Rest_API.php:558
 msgid "Usuario y contraseña son obligatorios."
 msgstr ""
 
@@ -4102,69 +4184,69 @@ msgstr ""
 msgid "Acuerdo Voluntariado - "
 msgstr ""
 
-#: includes/Process_Member.php:121
+#: includes/Process_Member.php:152
 msgid "El correo pertenece a una cuenta de gestión o ya vinculada a otra ficha. Enlazar a mano tras comprobar la identidad."
 msgstr ""
 
-#: includes/Process_Member.php:290
+#: includes/Process_Member.php:321
 msgid "No se ha podido procesar la solicitud. Vuelve a intentarlo desde el formulario."
 msgstr ""
 
-#: includes/Process_Member.php:338
+#: includes/Process_Member.php:369
 #: public/class-form-voluntariado.php:153
 msgid "El DNI/NIE es obligatorio."
 msgstr ""
 
-#: includes/Process_Member.php:340
+#: includes/Process_Member.php:371
 #: public/class-form-voluntariado.php:192
 msgid "El DNI/NIE no es válido."
 msgstr ""
 
-#: includes/Process_Member.php:366
-#: includes/Process_Member.php:377
+#: includes/Process_Member.php:397
+#: includes/Process_Member.php:408
 msgid "El plan seleccionado no es válido."
 msgstr ""
 
-#: includes/Process_Member.php:370
+#: includes/Process_Member.php:401
 msgid "El plan seleccionado no está disponible en este momento."
 msgstr ""
 
-#: includes/Process_Member.php:403
+#: includes/Process_Member.php:434
 msgid "Hay otra alta en curso para estos datos. Inténtalo de nuevo en unos segundos."
 msgstr ""
 
-#: includes/Process_Member.php:474
+#: includes/Process_Member.php:505
 msgid "Ya existe un miembro registrado con este DNI o email."
 msgstr ""
 
-#: includes/Process_Member.php:489
+#: includes/Process_Member.php:520
 msgid "Error al crear el registro en la base de datos."
 msgstr ""
 
-#: includes/Process_Member.php:563
+#: includes/Process_Member.php:594
 msgid "Error inesperado al crear el registro."
 msgstr ""
 
-#: includes/Process_Member.php:609
-#: includes/Process_Member.php:802
+#: includes/Process_Member.php:640
+#: includes/Process_Member.php:833
 msgid "No se ha podido contactar con la pasarela. Tu registro está guardado pero el pago está pendiente."
 msgstr ""
 
-#: includes/Process_Member.php:675
+#: includes/Process_Member.php:706
 msgid "No se pudo reactivar tu ficha. Contacta con coordinación."
 msgstr ""
 
-#: includes/Process_Member.php:757
+#: includes/Process_Member.php:788
 msgid "Error inesperado al reactivar el registro."
 msgstr ""
 
 #. translators: 1: correo bloqueado, 2: correo de contacto.
-#: includes/Process_Member.php:881
+#: includes/Process_Member.php:912
 #, php-format
 msgid "Hemos recibido varios registros seguidos con el correo %1$s. Espera unos minutos y vuelve a intentarlo. Si no eras tú, escríbenos a %2$s."
 msgstr ""
 
-#: includes/Process_Member.php:882
+#: includes/Process_Member.php:913
 msgid "tu correo"
 msgstr ""
 
@@ -4181,10 +4263,10 @@ msgid "api.mailgun.net (US) o api.eu.mailgun.net (EU)."
 msgstr ""
 
 #: includes/Rest/Certificados.php:56
-#: includes/Rest_API.php:743
-#: includes/Rest_API.php:1505
-#: includes/Rest_API.php:1594
-#: includes/Rest_API.php:1766
+#: includes/Rest_API.php:751
+#: includes/Rest_API.php:1533
+#: includes/Rest_API.php:1622
+#: includes/Rest_API.php:1794
 msgid "Miembro no encontrado."
 msgstr ""
 
@@ -4204,142 +4286,146 @@ msgstr ""
 msgid "Solicitud registrada. La junta la revisará y borrará tus datos personales; recibirás aviso cuando esté."
 msgstr ""
 
-#: includes/Rest_API.php:449
+#: includes/Rest_API.php:457
 msgid "La petición no indica de dónde viene."
 msgstr ""
 
-#: includes/Rest_API.php:460
+#: includes/Rest_API.php:468
 msgid "La petición viene de otro sitio."
 msgstr ""
 
-#: includes/Rest_API.php:485
+#: includes/Rest_API.php:493
 msgid "Tu cuenta no está activa. Contacta con coordinación si crees que es un error."
 msgstr ""
 
-#: includes/Rest_API.php:525
+#: includes/Rest_API.php:533
 msgid "Tu membresía está dada de baja. Vuelve a darte de alta desde el formulario para reincorporarte."
 msgstr ""
 
-#: includes/Rest_API.php:532
+#: includes/Rest_API.php:540
 msgid "Tu cuenta no puede renovar en este estado. Contacta con coordinación."
 msgstr ""
 
-#: includes/Rest_API.php:681
+#: includes/Rest_API.php:689
 msgid "No hemos podido identificarte como socio."
 msgstr ""
 
-#: includes/Rest_API.php:691
+#: includes/Rest_API.php:699
 msgid "Todavía no has llegado a las horas de tu plan, así que este año te toca cuota. En cuanto las tengas, la renovación te sale sin pago."
 msgstr ""
 
-#: includes/Rest_API.php:702
+#: includes/Rest_API.php:710
 msgid "¡Hecho! Tu membresía se ha renovado sin pago con tus horas de voluntariado."
 msgstr ""
 
-#: includes/Rest_API.php:818
+#: includes/Rest_API.php:826
 msgid "Actividad desconocida"
 msgstr ""
 
-#: includes/Rest_API.php:932
-#: includes/Rest_API.php:939
+#: includes/Rest_API.php:940
+#: includes/Rest_API.php:947
 #: public/class-mi-area.php:490
 msgid "Mis turnos"
 msgstr ""
 
-#: includes/Rest_API.php:933
+#: includes/Rest_API.php:941
 msgid "Los turnos no están disponibles en este momento."
 msgstr ""
 
-#: includes/Rest_API.php:946
+#: includes/Rest_API.php:954
 msgid "Cuadrante del centro"
 msgstr ""
 
-#: includes/Rest_API.php:952
+#: includes/Rest_API.php:960
 msgid "Tu calendario"
 msgstr ""
 
-#: includes/Rest_API.php:1071
+#: includes/Rest_API.php:1079
 msgid "Demasiadas peticiones."
 msgstr ""
 
-#: includes/Rest_API.php:1331
+#: includes/Rest_API.php:1337
 msgid "¡Gracias! Ya has enviado el cuestionario."
 msgstr ""
 
-#: includes/Rest_API.php:1334
+#: includes/Rest_API.php:1338
 msgid "Te falta contestar alguna pregunta: el cuestionario está en blanco."
 msgstr ""
 
-#: includes/Rest_API.php:1340
+#: includes/Rest_API.php:1346
 msgid "Acuerdo aceptado: queda guardado con su fecha."
 msgstr ""
 
-#: includes/Rest_API.php:1345
+#: includes/Rest_API.php:1354
 msgid "Hemos avisado a la junta para confirmar tu desvinculación."
 msgstr ""
 
-#: includes/Rest_API.php:1376
+#: includes/Rest_API.php:1378
+msgid "Esa acción no está disponible en el estado actual de tu voluntariado."
+msgstr ""
+
+#: includes/Rest_API.php:1404
 msgid "No se pudo registrar la solicitud de baja. Inténtalo de nuevo."
 msgstr ""
 
-#: includes/Rest_API.php:1450
-#: includes/Rest_API.php:1460
+#: includes/Rest_API.php:1478
+#: includes/Rest_API.php:1488
 msgid "Error"
 msgstr ""
 
-#: includes/Rest_API.php:1454
+#: includes/Rest_API.php:1482
 msgid "No tienes permiso para ver este documento."
 msgstr ""
 
-#: includes/Rest_API.php:1460
+#: includes/Rest_API.php:1488
 msgid "El archivo físico no existe en el servidor."
 msgstr ""
 
-#: includes/Rest_API.php:1468
+#: includes/Rest_API.php:1496
 msgid "Archivo no válido."
 msgstr ""
 
-#: includes/Rest_API.php:1512
+#: includes/Rest_API.php:1540
 msgid "No se encontró el plan de la membresía."
 msgstr ""
 
-#: includes/Rest_API.php:1518
+#: includes/Rest_API.php:1546
 msgid "Este plan no requiere pago."
 msgstr ""
 
-#: includes/Rest_API.php:1522
+#: includes/Rest_API.php:1550
 msgid "La pasarela de pago no está disponible."
 msgstr ""
 
-#: includes/Rest_API.php:1630
+#: includes/Rest_API.php:1658
 msgid "El cumpleaños ya está establecido y no puede modificarse."
 msgstr ""
 
-#: includes/Rest_API.php:1643
+#: includes/Rest_API.php:1671
 msgid "Fecha de cumpleaños no válida."
 msgstr ""
 
-#: includes/Rest_API.php:1664
+#: includes/Rest_API.php:1692
 msgid "Email no válido."
 msgstr ""
 
-#: includes/Rest_API.php:1688
+#: includes/Rest_API.php:1716
 msgid "Ese email ya está en uso por otro socio."
 msgstr ""
 
-#: includes/Rest_API.php:1732
+#: includes/Rest_API.php:1760
 msgid "Token de confirmación no válido."
 msgstr ""
 
-#: includes/Rest_API.php:1735
+#: includes/Rest_API.php:1763
 msgid "El enlace de confirmación ha caducado. Solicítalo de nuevo."
 msgstr ""
 
-#: includes/Rest_API.php:1739
+#: includes/Rest_API.php:1767
 msgid "Ese correo ya pertenece a otra cuenta."
 msgstr ""
 
-#: includes/Rest_API.php:1772
+#: includes/Rest_API.php:1800
 msgid "Guarda primero tu número de teléfono en el perfil."
 msgstr ""
 
@@ -4479,31 +4565,35 @@ msgstr ""
 msgid "Guardian/a de la naturaleza"
 msgstr ""
 
-#: includes/Voluntariado_Gamification.php:278
+#: includes/Voluntariado_Gamification.php:294
 msgid "Top voluntarios"
 msgstr ""
 
-#: includes/Voluntariado_Gamification.php:286
+#: includes/Voluntariado_Gamification.php:302
 msgid "Entra en tu cuenta para ver el ranking de voluntariado."
 msgstr ""
 
-#: includes/Voluntariado_Gamification.php:304
+#: includes/Voluntariado_Gamification.php:320
 msgid "Todavía no hay horas aprobadas que contar."
 msgstr ""
 
 #. translators: %s: horas aprobadas.
-#: includes/Voluntariado_Gamification.php:314
+#: includes/Voluntariado_Gamification.php:330
 #, php-format
 msgid "%s h"
 msgstr ""
 
 #. translators: %s: fecha de inicio del periodo.
-#: includes/Voluntariado_Gamification.php:330
+#: includes/Voluntariado_Gamification.php:346
 #, php-format
 msgid "Horas aprobadas desde el %s."
 msgstr ""
 
-#: includes/Voluntariado_Gamification.php:537
+#: includes/Voluntariado_Gamification.php:554
+msgid "La gamificación requiere una licencia PRO."
+msgstr ""
+
+#: includes/Voluntariado_Gamification.php:560
 msgid "No autorizado."
 msgstr ""
 
@@ -4802,37 +4892,37 @@ msgstr ""
 msgid "Notificaciones"
 msgstr ""
 
-#: public/class-mi-area.php:587
+#: public/class-mi-area.php:619
 msgid "Inicia sesión para ver tu perfil."
 msgstr ""
 
-#: public/class-mi-area.php:589
+#: public/class-mi-area.php:621
 msgid "Iniciar sesión"
 msgstr ""
 
-#: public/class-mi-area.php:624
+#: public/class-mi-area.php:639
 msgid "Tu condición de socio/a"
 msgstr ""
 
 #. translators: %s: site name.
-#: public/class-mi-area.php:640
+#: public/class-mi-area.php:655
 #, php-format
 msgid "Aún no eres socio/a de %s."
 msgstr ""
 
-#: public/class-mi-area.php:642
+#: public/class-mi-area.php:657
 msgid "Hacerse socio/a"
 msgstr ""
 
-#: public/class-mi-area.php:666
+#: public/class-mi-area.php:681
 msgid "Tus inscripciones activas"
 msgstr ""
 
-#: public/class-mi-area.php:685
+#: public/class-mi-area.php:700
 msgid "Ver actividad"
 msgstr ""
 
-#: public/class-mi-area.php:690
+#: public/class-mi-area.php:705
 msgid "No tienes inscripciones activas en este momento."
 msgstr ""
 
@@ -5202,6 +5292,7 @@ msgid "Código Ético"
 msgstr ""
 
 #: templates/form-alta.php:415
+#: templates/form-voluntariado.php:330
 msgid "Programa de Voluntariado"
 msgstr ""
 
@@ -5224,7 +5315,7 @@ msgid "He leído y acepto la %s y el tratamiento de mis datos personales conform
 msgstr ""
 
 #: templates/form-alta.php:441
-#: templates/form-voluntariado.php:297
+#: templates/form-voluntariado.php:299
 msgid "Política de Privacidad"
 msgstr ""
 
@@ -5299,7 +5390,7 @@ msgid "Tu alta se ha registrado correctamente. Hemos enviado un email de confirm
 msgstr ""
 
 #: templates/form-alta.php:577
-#: templates/form-voluntariado.php:333
+#: templates/form-voluntariado.php:353
 msgid "← Volver al inicio"
 msgstr ""
 
@@ -5388,35 +5479,33 @@ msgid "✅ Compromisos y consentimiento"
 msgstr ""
 
 #. translators: %s es el enlace a la política de privacidad.
-#: templates/form-voluntariado.php:293
+#: templates/form-voluntariado.php:295
 #, php-format
 msgid "He leído y acepto la %s y el tratamiento de mis datos personales conforme al RGPD. *"
 msgstr ""
 
-#: templates/form-voluntariado.php:319
+#. translators: %s: enlace al Programa de Voluntariado.
+#: templates/form-voluntariado.php:329
+#, php-format
+msgid "La Declaración Responsable recoge los compromisos del voluntariado: cumplir el %s, cuidar de las personas y del entorno y usar los datos solo para la actividad."
+msgstr ""
+
+#: templates/form-voluntariado.php:339
 msgid "He leído y acepto la Declaración Responsable. *"
 msgstr ""
 
-#: templates/form-voluntariado.php:322
+#: templates/form-voluntariado.php:342
 msgid "Enviar solicitud de voluntariado 🌱"
 msgstr ""
 
-#: templates/form-voluntariado.php:329
+#: templates/form-voluntariado.php:349
 msgid "¡Gracias por querer ser voluntario/a!"
 msgstr ""
 
-#: templates/form-voluntariado.php:330
+#: templates/form-voluntariado.php:350
 msgid "Tu solicitud se ha registrado correctamente. Hemos enviado un email de confirmación a tu correo."
 msgstr ""
 
-#: templates/form-voluntariado.php:331
+#: templates/form-voluntariado.php:351
 msgid "¿Tienes dudas? Escríbenos a"
-msgstr ""
-
-#: admin/class-admin-dashboard.php
-msgid "socios pendientes de pago"
-msgstr ""
-
-#: admin/class-admin-dashboard.php
-msgid "socios pendientes de documentación"
 msgstr ""
