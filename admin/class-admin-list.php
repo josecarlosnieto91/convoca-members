@@ -225,12 +225,31 @@ class Admin_List extends \WP_List_Table {
 		$get_data      = wp_unslash( $_GET );
 		$estado_filter = sanitize_text_field( $get_data['estado_filter'] ?? '' );
 		if ( $estado_filter ) {
-			$mq_filtros[] = array(
-				array(
-					'key'   => '_convoca_estado_miembro',
-					'value' => $estado_filter,
-				),
-			);
+			// El estado legado `pendiente` cuenta como `pendiente_documentacion` en la barra y en el
+			// widget (members#232); el filtro tiene que encontrarlo igual.
+			$valores = array( $estado_filter );
+			foreach ( Estados::ESTADOS_LEGADOS as $legado => $vigente ) {
+				if ( $vigente === $estado_filter ) {
+					$valores[] = $legado;
+				}
+			}
+			if ( count( $valores ) > 1 ) {
+				$clausula = array( 'relation' => 'OR' );
+				foreach ( $valores as $valor ) {
+					$clausula[] = array(
+						'key'   => '_convoca_estado_miembro',
+						'value' => $valor,
+					);
+				}
+				$mq_filtros[] = $clausula;
+			} else {
+				$mq_filtros[] = array(
+					array(
+						'key'   => '_convoca_estado_miembro',
+						'value' => $estado_filter,
+					),
+				);
+			}
 		}
 
 		// Filter by tipo.

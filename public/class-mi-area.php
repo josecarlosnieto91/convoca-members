@@ -164,7 +164,7 @@ class Mi_Area {
 			<h2><?php esc_html_e( 'Renovación de membresía', 'convoca-members' ); ?></h2>
 			<p><strong><?php esc_html_e( 'Socio/a:', 'convoca-members' ); ?></strong> <?php echo esc_html( isset( $miembro->post_title ) ? (string) $miembro->post_title : '' ); ?></p>
 			<p><strong><?php esc_html_e( 'Plan:', 'convoca-members' ); ?></strong> <?php echo esc_html( CPT_Miembro::etiqueta_plan( (string) $plan_key ) ); ?></p>
-			<p><strong><?php esc_html_e( 'Estado:', 'convoca-members' ); ?></strong> <span class="badge state-<?php echo esc_attr( $estado ); ?>"><?php echo esc_html( ucfirst( $estado ) ); ?></span></p>
+			<p><strong><?php esc_html_e( 'Estado:', 'convoca-members' ); ?></strong> <span class="badge state-<?php echo esc_attr( Estados::normalizar( (string) $estado ) ); ?>"><?php echo esc_html( Estados::etiqueta( (string) $estado ) ); ?></span></p>
 			<?php if ( $renovacion ) : ?>
 				<p><strong><?php esc_html_e( 'Próxima renovación:', 'convoca-members' ); ?></strong> <?php echo esc_html( $renovacion ); ?></p>
 			<?php endif; ?>
@@ -638,8 +638,8 @@ class Mi_Area {
 				</div>',
 				__( 'Tu condición de socio/a', 'convoca-members' ),
 				__( 'Estado', 'convoca-members' ),
-				esc_attr( $estado ),
-				esc_html( ucfirst( $estado ) ),
+				esc_attr( Estados::normalizar( (string) $estado ) ),
+				esc_html( Estados::etiqueta( (string) $estado ) ),
 				__( 'Plan', 'convoca-members' ),
 				esc_html( CPT_Miembro::etiqueta_plan( (string) $plan ) ),
 				__( 'Próxima renovación', 'convoca-members' ),

@@ -89,4 +89,40 @@ final class CabecerasJerarquiaTest extends TestCase {
 		$this->assertStringContainsString( '<h2>', $html );
 		$this->assertDoesNotMatchRegularExpression( '/<main[^>]*role="tabpanel"/', $html );
 	}
+
+	/**
+	 * `/mi-perfil/` enseña la etiqueta del estado, no el valor crudo «Pendiente_pago».
+	 *
+	 * El estado se guarda como `pendiente_pago` y la ficha salía con `ucfirst()`, que deja el
+	 * guion bajo a la vista (observación de la re-prueba 08 sobre members#233/#238).
+	 */
+	public function test_mi_perfil_usa_la_etiqueta_del_estado(): void {
+		$GLOBALS['_wp_stores'] = array(
+			'options'    => array(),
+			'post_meta'  => array(),
+			'transients' => array( 'convoca_member_session_testigo' => array( 'id' => 55, 'last_renewal' => time() ) ),
+			'user_meta'  => array(),
+			'posts'      => array(),
+		);
+		$post                                  = new \WP_Post();
+		$post->ID                              = 55;
+		$post->post_type                       = 'miembro';
+		$post->post_status                     = 'publish';
+		$post->post_title                      = 'Ada Lovelace';
+		$GLOBALS['_wp_stores']['posts'][55]    = $post;
+		$GLOBALS['_wp_stores']['post_meta'][55] = array(
+			'_convoca_estado_miembro' => 'pendiente_pago',
+			'_convoca_plan'           => 'bronze',
+		);
+		$GLOBALS['_test_caps']                 = array();
+		$_COOKIE['convoca_member_session']     = 'testigo';
+		try {
+			$html = ( new Mi_Area() )->render_perfil();
+		} finally {
+			unset( $_COOKIE['convoca_member_session'] );
+		}
+
+		$this->assertStringContainsString( 'Pendiente pago', $html, 'la etiqueta legible del estado' );
+		$this->assertStringNotContainsString( 'Pendiente_pago', $html, 'el valor crudo no se enseña' );
+	}
 }

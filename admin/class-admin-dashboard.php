@@ -77,7 +77,7 @@ class Admin_Dashboard {
 		// Alerts section.
 		if ( ! empty( $alerts ) ) {
 			echo '<div class="conv-dash-alerts">';
-			echo '<h4>' . esc_html__( '⚡ Requiere atención', 'convoca-members' ) . '</h4>';
+			echo '<h3>' . esc_html__( '⚡ Requiere atención', 'convoca-members' ) . '</h3>';
 			echo '<ul>';
 			foreach ( $alerts as $alert ) {
 				printf(
@@ -97,7 +97,7 @@ class Admin_Dashboard {
 		// Recent events.
 		if ( ! empty( $recent ) ) {
 			echo '<div class="conv-dash-recent">';
-			echo '<h4>' . esc_html__( '📋 Actividad reciente', 'convoca-members' ) . '</h4>';
+			echo '<h3>' . esc_html__( '📋 Actividad reciente', 'convoca-members' ) . '</h3>';
 			echo '<table class="conv-dash-table">';
 			foreach ( $recent as $event ) {
 				printf(
@@ -434,7 +434,7 @@ class Admin_Dashboard {
         .conv-dash-stat__label { display: block; font-size: 11px; color: #50575e; margin-top: 2px; }
 
         .conv-dash-alerts { margin-bottom: 15px; }
-        .conv-dash-alerts h4 { margin: 0 0 8px; font-size: 14px; }
+        .conv-dash-alerts h3 { margin: 0 0 8px; font-size: 14px; }
         .conv-dash-alerts ul { margin: 0; padding: 0; list-style: none; }
         .conv-dash-alerts li {
             padding: 8px 12px;
@@ -462,7 +462,7 @@ class Admin_Dashboard {
         }
 
         .conv-dash-recent { margin-bottom: 15px; }
-        .conv-dash-recent h4 { margin: 0 0 8px; font-size: 14px; }
+        .conv-dash-recent h3 { margin: 0 0 8px; font-size: 14px; }
         .conv-dash-table { width: 100%; border-collapse: collapse; font-size: 12px; }
         .conv-dash-table tr { border-bottom: 1px solid #f0f0f0; }
         .conv-dash-table td { padding: 5px 0; }

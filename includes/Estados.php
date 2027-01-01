@@ -124,6 +124,11 @@ class Estados {
 		);
 	}
 
+	public static function etiqueta( string $estado ): string {
+		$estado = self::normalizar( $estado );
+		return self::labels()[ $estado ] ?? $estado;
+	}
+
 	/** Badge CSS classes (matching theme). */
 	public const BADGE_CLASSES = array(
 		'pendiente_documentacion' => 'convoca-badge convoca-badge--pending',
