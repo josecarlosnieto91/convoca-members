@@ -176,11 +176,15 @@ class Admin_Voluntariado {
 		// La misma persona no se pinta dos veces (members#234): quien ya está en el tablero del
 		// circuito no se repite en esta tabla. Solo quedan aquí los usuarios con rol de voluntario
 		// que aún no tienen ficha en el circuito.
-		$en_circuito = array();
+		$en_circuito      = array();
+		$activos_circuito = 0;
 		foreach ( \Convoca\Members\Circuito_Voluntariado::personas() as $persona ) {
 			$email = strtolower( trim( (string) $persona['email'] ) );
 			if ( '' !== $email ) {
 				$en_circuito[ $email ] = true;
+			}
+			if ( \Convoca\Members\Circuito_Voluntariado::ESTADO_ACTIVO === $persona['estado'] ) {
+				++$activos_circuito;
 			}
 		}
 		$sueltos = array();
@@ -195,6 +199,20 @@ class Admin_Voluntariado {
 		echo '<h2 class="title">' . esc_html__( 'Voluntarios Activos', 'convoca-members' ) . '</h2>';
 		if ( ! empty( $active_users ) && empty( $sueltos ) ) {
 			echo '<p>' . esc_html__( 'Todos los voluntarios activos están ya en el tablero del circuito, en «Voluntariado en activo».', 'convoca-members' ) . '</p>';
+		} elseif ( empty( $sueltos ) && $activos_circuito > 0 ) {
+			// Hay voluntariado en activo en el circuito pero sin cuenta de WordPress vinculada con
+			// el rol: decir «No hay voluntarios activos registrados» se contradecía con la tabla de
+			// arriba (members#234). Se dice lo que pasa de verdad.
+			printf(
+				'<p>%s</p>',
+				esc_html(
+					sprintf(
+						/* translators: %d: number of active volunteers in the circuit table. */
+						_n( '%d voluntario en activo está en «Voluntariado en activo», en el tablero del circuito.', '%d voluntarios en activo están en «Voluntariado en activo», en el tablero del circuito.', $activos_circuito, 'convoca-members' ),
+						$activos_circuito
+					)
+				)
+			);
 		} elseif ( ! empty( $sueltos ) ) {
 			echo '<div class="convoca-tabla-scroll">';
 			echo '<table class="wp-list-table widefat fixed striped table-view-list users">';

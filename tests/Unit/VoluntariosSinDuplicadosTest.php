@@ -113,4 +113,49 @@ final class VoluntariosSinDuplicadosTest extends TestCase {
 			$this->assertStringContainsString( esc_html( $etiqueta ), $html, 'ninguna etapa desaparece de la pantalla' );
 		}
 	}
+
+	/**
+	 * «Voluntarios Activos» no puede decir que no hay nadie mientras el circuito lista activos.
+	 *
+	 * En el censo los 20 voluntarios están en fichas del circuito sin cuenta de WordPress vinculada
+	 * con el rol: `$active_users` vacío hacía caer en «No hay voluntarios activos registrados» con
+	 * la tabla de 20 activos justo encima (members#234).
+	 */
+	public function test_los_activos_del_circuito_no_se_contradicen(): void {
+		$this->ficha(
+			55,
+			array(
+				Roles_Miembro::META_VOLUNTARIO     => '1',
+				Circuito_Voluntariado::META_ESTADO => Circuito_Voluntariado::ESTADO_ACTIVO,
+				'_convoca_email'                   => 'ada@example.test',
+			),
+			'Ada Lovelace'
+		);
+
+		$html = $this->html( static fn() => Admin_Voluntariado::render_management() );
+
+		$this->assertStringNotContainsString( 'No hay voluntarios activos registrados', $html, 'hay 1 activo en el circuito' );
+		$this->assertStringContainsString( '1 voluntario en activo está en «Voluntariado en activo»', $html );
+	}
+
+	/**
+	 * La pantalla de Voluntarios no imprime el listado de socios filtrado por voluntario.
+	 *
+	 * Ese listado (`Admin_List` con `_convoca_es_voluntario=1`) repetía los mismos 20 nombres que el
+	 * circuito justo encima; en esta pantalla solo se pinta la gestión del voluntariado (members#234).
+	 */
+	public function test_la_pantalla_de_voluntarios_no_pinta_el_listado_de_socios(): void {
+		$pagina = (string) file_get_contents( dirname( __DIR__, 2 ) . '/admin/class-admin-page.php' );
+
+		$this->assertMatchesRegularExpression(
+			'/if \( ! \$is_voluntarios \) \{\s*\$list = new Admin_List\(\);/',
+			$pagina,
+			'en Voluntarios no se prepara el listado de socios'
+		);
+		$this->assertMatchesRegularExpression(
+			'/Admin_Voluntariado::render_management\(\);[\s\S]{0,120}<\?php else : \?>[\s\S]{0,600}\$list->display\(\);/',
+			$pagina,
+			'la gestión del voluntariado y el listado van en ramas excluyentes'
+		);
+	}
 }

@@ -201,9 +201,16 @@ class Admin_Page extends \Convoca\Core\Admin\Pantalla_Admin {
 			echo '<div class="notice notice-error is-dismissible"><p>' . esc_html__( 'Error al procesar la acción. Inténtalo de nuevo.', 'convoca-members' ) . '</p></div>';
 		}
 
-		$list = new Admin_List();
-		$list->prepare_items();
 		$is_voluntarios = ! empty( $_GET['voluntarios'] ) || ( isset( $_GET['page'] ) && $_GET['page'] === 'conv-members-voluntarios' );
+		// La pantalla de Voluntarios ya pinta el circuito con todas las personas voluntarias
+		// (`Circuito_Voluntariado::personas()`); el listado de socios del pie filtra por
+		// `_convoca_es_voluntario=1` y repetía a las mismas 20 personas (members#234). En esa
+		// pantalla no se imprime el listado filtrado.
+		$list = null;
+		if ( ! $is_voluntarios ) {
+			$list = new Admin_List();
+			$list->prepare_items();
+		}
 		?>
 		<div class="wrap conv-members-page">
 			<h1 class="wp-heading-inline">
@@ -220,44 +227,43 @@ class Admin_Page extends \Convoca\Core\Admin\Pantalla_Admin {
 
 			<?php if ( $is_voluntarios ) : ?>
 				<?php
-				// Gestión de voluntariado (solicitudes + activos) en la misma página
-				// que el listado: antes eran dos entradas de menú distintas.
+				// Gestión de voluntariado (solicitudes, circuito y activos) en la misma página. Aquí
+				// no se pinta además el listado de socios filtrado: repetía a los mismos voluntarios.
 				Admin_Voluntariado::render_management();
 				?>
-				<hr style="margin:32px 0;">
+			<?php else : ?>
+				<!-- Stats bar -->
+				<?php $this->render_stats_bar(); ?>
+
+				<!-- Filters -->
+				<form method="get">
+					<input type="hidden" name="page" value="conv-members">
+					<?php wp_nonce_field( 'bulk-members', '_convoca_nonce', true, false ); ?>
+					<?php $list->search_box( __( 'Buscar', 'convoca-members' ), 'conv-search' ); ?>
+					<?php $list->display(); ?>
+				</form>
+
+				<!-- CSV / PDF export -->
+				<p style="margin-top:1rem">
+					<button type="button" id="conv-csv-export-btn"
+						class="convoca-btn convoca-btn-outline">📥
+						<?php esc_html_e( 'Exportar CSV', 'convoca-members' ); ?>
+					</button>
+					<?php if ( \Convoca\Core\License_Manager::has_pro( 'pdf_memories' ) && current_user_can( 'convoca_export_members' ) ) : ?>
+					<a href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=convoca_export_members_pdf' ), 'convoca_export_members_pdf' ) ); ?>"
+						class="convoca-btn convoca-btn-outline" style="margin-left:5px;">📄
+						<?php esc_html_e( 'Exportar PDF', 'convoca-members' ); ?>
+					</a>
+					<?php else : ?>
+					<a href="<?php echo esc_url( admin_url( 'admin.php?page=convoca-license' ) ); ?>"
+						class="convoca-btn convoca-btn-outline convoca-btn--pro" style="margin-left:5px;" title="<?php esc_attr_e( 'Disponible en PRO', 'convoca-members' ); ?>">🔒
+						<?php esc_html_e( 'Exportar PDF (PRO)', 'convoca-members' ); ?>
+					</a>
+					<?php endif; ?>
+				</p>
+
+				<?php $this->render_csv_modal(); ?>
 			<?php endif; ?>
-
-			<!-- Stats bar -->
-			<?php $this->render_stats_bar(); ?>
-
-			<!-- Filters -->
-			<form method="get">
-				<input type="hidden" name="page" value="conv-members">
-				<?php wp_nonce_field( 'bulk-members', '_convoca_nonce', true, false ); ?>
-				<?php $list->search_box( __( 'Buscar', 'convoca-members' ), 'conv-search' ); ?>
-				<?php $list->display(); ?>
-			</form>
-
-			<!-- CSV / PDF export -->
-			<p style="margin-top:1rem">
-				<button type="button" id="conv-csv-export-btn"
-					class="convoca-btn convoca-btn-outline">📥
-					<?php esc_html_e( 'Exportar CSV', 'convoca-members' ); ?>
-				</button>
-				<?php if ( \Convoca\Core\License_Manager::has_pro( 'pdf_memories' ) && current_user_can( 'convoca_export_members' ) ) : ?>
-				<a href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=convoca_export_members_pdf' ), 'convoca_export_members_pdf' ) ); ?>"
-					class="convoca-btn convoca-btn-outline" style="margin-left:5px;">📄
-					<?php esc_html_e( 'Exportar PDF', 'convoca-members' ); ?>
-				</a>
-				<?php else : ?>
-				<a href="<?php echo esc_url( admin_url( 'admin.php?page=convoca-license' ) ); ?>"
-					class="convoca-btn convoca-btn-outline" style="margin-left:5px;opacity:0.6;" title="<?php esc_attr_e( 'Disponible en PRO', 'convoca-members' ); ?>">🔒
-					<?php esc_html_e( 'Exportar PDF (PRO)', 'convoca-members' ); ?>
-				</a>
-				<?php endif; ?>
-			</p>
-
-			<?php $this->render_csv_modal(); ?>
 		</div>
 		<?php
 	}
