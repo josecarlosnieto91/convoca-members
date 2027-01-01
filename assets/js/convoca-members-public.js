@@ -119,6 +119,30 @@
       input.addEventListener('input', function () {
         const field = input.closest('.convoca-field');
         if (field) conv.clearFieldError(field);
+        input.removeAttribute('aria-invalid');
+        ocultarBannerSiLimpio();
+      });
+    });
+
+    // Los obligatorios que no son críticos (#conv-direccion, #conv-municipio) también se marcan
+    // al pulsar «Siguiente» y se quedaban con `.has-error` y «Este campo es obligatorio.» aunque
+    // se rellenasen: solo los críticos tenían listener (members#236). Con esto, al completarlos
+    // se limpia su aviso y, cuando no queda ninguno marcado, el banner desaparece.
+    const conAvisoCritico = Array.from(conv.$$(criticalSelectors, form));
+    Array.from(form.querySelectorAll('input[required], textarea[required]')).forEach(function (input) {
+      if (conAvisoCritico.includes(input)) return;
+      input.addEventListener('input', function () {
+        if (!input.value.trim()) return;
+        const field = input.closest('.convoca-field');
+        if (field) conv.clearFieldError(field);
+        input.removeAttribute('aria-invalid');
+        ocultarBannerSiLimpio();
+      });
+      input.addEventListener('blur', function () {
+        if (!input.value.trim()) return;
+        const field = input.closest('.convoca-field');
+        if (field) conv.clearFieldError(field);
+        input.removeAttribute('aria-invalid');
         ocultarBannerSiLimpio();
       });
     });

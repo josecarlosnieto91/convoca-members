@@ -32,7 +32,26 @@ final class ValidacionTelefonoBlurTest extends TestCase {
 		$js = $this->js();
 
 		$this->assertStringContainsString( 'function ocultarBannerSiLimpio', $js );
-		$this->assertMatchesRegularExpression( '/form\\.querySelector\\(\'\\.has-error/', $js );
+		$this->assertMatchesRegularExpression( '/form\.querySelector\(\'\.has-error/', $js );
 		$this->assertStringContainsString( 'conv.hideAlert(alert)', $js );
+	}
+
+	/**
+	 * Los obligatorios no críticos (#conv-direccion, #conv-municipio) se marcan al pulsar
+	 * «Siguiente» y tienen que limpiar su aviso al rellenarse (members#236).
+	 *
+	 * Antes solo los `criticalSelectors` tenían listener `input`/`blur`: esos dos campos se
+	 * quedaban con `.has-error`, el mensaje «Este campo es obligatorio.» y el banner visible.
+	 */
+	public function test_los_campos_no_criticos_limpian_su_error_al_rellenarse(): void {
+		$js = $this->js();
+
+		$this->assertStringContainsString( "form.querySelectorAll('input[required], textarea[required]')", $js );
+		$this->assertStringContainsString( 'conAvisoCritico', $js );
+		$this->assertMatchesRegularExpression(
+			'/conAvisoCritico[\s\S]{0,900}conv\.clearFieldError\(field\);[\s\S]{0,200}removeAttribute\(\'aria-invalid\'\);[\s\S]{0,120}ocultarBannerSiLimpio\(\);/',
+			$js,
+			'los campos obligatorios no críticos tienen que limpiar el error y el aria-invalid al teclear'
+		);
 	}
 }
