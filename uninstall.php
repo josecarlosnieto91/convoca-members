@@ -38,6 +38,10 @@ if (
 // Delete options.
 delete_option( 'convoca_members_settings' );
 delete_option( 'convoca_email_templates' );
+// Email_Manager escribe estas dos con constantes de clase (members#224): quedaban al desinstalar
+// Members en solitario, y el contrato de opciones no las veía porque solo leía literales.
+delete_option( 'convoca_email_templates_locale' );
+delete_option( 'convoca_email_templates_version' );
 delete_option( 'convoca_members_db_version' );
 delete_option( 'convoca_members_diagnostic_cache' );
 delete_option( 'convoca_members_list_version' );

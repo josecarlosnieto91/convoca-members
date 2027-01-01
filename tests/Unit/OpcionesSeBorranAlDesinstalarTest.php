@@ -9,6 +9,9 @@
  * Las claves se **leen del código**, no se escriben aquí: una lista escrita a mano se queda vieja en cuanto
  * alguien añade una opción, que es exactamente cómo apareció este defecto.
  *
+ * Las claves que se escriben con constantes de clase (`update_option( self::TEMPLATES_LOCALE_OPTION, … )`)
+ * también se resuelven (members#224): el escáner solo miraba literales y no veía las dos de Email_Manager.
+ *
  * Excepciones: solo las que se documentan aquí con su motivo, y ninguna debería hacer falta.
  *
  * @package Convoca\Members\Tests
@@ -25,7 +28,6 @@ class OpcionesSeBorranAlDesinstalarTest extends TestCase {
 		// Ajenas: son ajustes de OTROS plugins de la familia. Que las borre su propio
 		// uninstall.php; borrarlas desde aquí significaría perder los ajustes de un plugin que
 		// sigue instalado.
-		'convoca_members_plans'         => 'ajuste de convoca-members',
 		'convoca_gateway_settings'      => 'ajuste de convoca-gateway',
 		'convoca_shifts_hora_apertura'  => 'ajuste de convoca-shifts',
 		'convoca_shifts_hora_cierre'    => 'ajuste de convoca-shifts',
@@ -33,6 +35,22 @@ class OpcionesSeBorranAlDesinstalarTest extends TestCase {
 
 	private function raiz(): string {
 		return dirname( __DIR__, 2 );
+	}
+
+	/** Constantes de cadena de un fichero: NOMBRE => valor (solo claves convoca_*). */
+	private function constantesDelFichero( string $txt ): array {
+		$mapa = array();
+		if ( preg_match_all( '/\bconst\s+([A-Z][A-Z0-9_]*)\s*=\s*\'((?:convoca_)[a-z0-9_]+)\'/i', $txt, $m, PREG_SET_ORDER ) ) {
+			foreach ( $m as $par ) {
+				$mapa[ $par[1] ] = $par[2];
+			}
+		}
+		if ( preg_match_all( '/\bdefine\s*\(\s*\'([A-Z][A-Z0-9_]*)\'\s*,\s*\'((?:convoca_)[a-z0-9_]+)\'\s*\)/i', $txt, $m, PREG_SET_ORDER ) ) {
+			foreach ( $m as $par ) {
+				$mapa[ $par[1] ] = $par[2];
+			}
+		}
+		return $mapa;
 	}
 
 	/** Las opciones que el plugin crea, leídas de su código. */
@@ -47,9 +65,10 @@ class OpcionesSeBorranAlDesinstalarTest extends TestCase {
 			if ( false !== strpos( $ruta, '/vendor/' ) || false !== strpos( $ruta, '/node_modules/' ) || false !== strpos( $ruta, '/tests/' ) ) {
 				continue;
 			}
-			$txt = (string) file_get_contents( $ruta );
+			$txt        = (string) file_get_contents( $ruta );
+			$constantes = $this->constantesDelFichero( $txt );
 
-			// update_option() y add_option(): el primer literal es la clave.
+			// update_option() y add_option(): el primer argumento es la clave.
 			// register_setting( 'grupo', 'opcion' ): el primero es el GRUPO, no una opción. Contarlos
 			// como opciones —que es lo que hacía la primera versión de este escáner— dejaba la prueba
 			// vigilando lo que no debía y no viendo lo que sí (issue #10).
@@ -63,6 +82,23 @@ class OpcionesSeBorranAlDesinstalarTest extends TestCase {
 						if ( 0 === strpos( $clave, 'convoca_' ) ) {
 							$claves[ $clave ] = true;
 						}
+					}
+				}
+			}
+
+			// Y las que se escriben con constante: `update_option( self::X, … )`,
+			// `update_option( Clase::X, … )` o el segundo argumento de `register_setting( 'grupo', self::X )`.
+			if ( preg_match_all( '/(?:update_option|add_option)\s*\(\s*(?:self::|static::)?([A-Z][A-Z0-9_]*)\s*,/', $txt, $m ) ) {
+				foreach ( $m[1] as $nombre ) {
+					if ( isset( $constantes[ $nombre ] ) ) {
+						$claves[ $constantes[ $nombre ] ] = true;
+					}
+				}
+			}
+			if ( preg_match_all( '/register_setting\s*\(\s*\'[a-z0-9_]+\'\s*,\s*(?:self::|static::)?([A-Z][A-Z0-9_]*)\s*[,)]/', $txt, $m ) ) {
+				foreach ( $m[1] as $nombre ) {
+					if ( isset( $constantes[ $nombre ] ) ) {
+						$claves[ $constantes[ $nombre ] ] = true;
 					}
 				}
 			}
