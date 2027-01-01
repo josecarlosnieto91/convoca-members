@@ -459,7 +459,7 @@ class Mi_Area {
 		?>
 		<header class="conv-panel-header">
 			<div>
-				<h1><?php /* translators: %s es el nombre de la persona socia. */ printf( esc_html__( '¡Hola, %s!', 'convoca-members' ), '<span>' . esc_html( (string) $post->post_title ) . '</span>' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- el nombre va escapado y el span es literal. ?></h1>
+				<h2><?php /* translators: %s es el nombre de la persona socia. */ printf( esc_html__( '¡Hola, %s!', 'convoca-members' ), '<span>' . esc_html( (string) $post->post_title ) . '</span>' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- el nombre va escapado y el span es literal. ?></h2>
 				<p class="subtitle"><?php esc_html_e( 'Bienvenido a tu panel de socio de Convoca.', 'convoca-members' ); ?></p>
 				<?php $this->render_condiciones( $member_id ); ?>
 			</div>
@@ -566,8 +566,11 @@ class Mi_Area {
 				<?php $this->render_navegacion_panel(); ?>
 
 				<!-- Content -->
-				<main class="conv-panel-content card-glass" id="conv-main-content" role="tabpanel" aria-labelledby="conv-tab-profile">
-					<div class="conv-spinner"></div>
+				<?php // `role="tabpanel"` va en el div, no en `<main>`: axe lo marca como aria-allowed-role (members#239). ?>
+				<main class="conv-panel-content card-glass">
+					<div id="conv-main-content" role="tabpanel" aria-labelledby="conv-tab-profile">
+						<div class="conv-spinner"></div>
+					</div>
 				</main>
 			</div>
 		</div>

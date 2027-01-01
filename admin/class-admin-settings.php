@@ -595,7 +595,7 @@ class Admin_Settings {
 					value="<?php echo esc_attr( $settings['iban'] ?? '' ); ?>" placeholder="ES00 0000 0000 0000 0000 0000">
 			</div>
 
-			<h3><?php esc_html_e( 'Proveedor de email (verificación y avisos)', 'convoca-members' ); ?></h3>
+			<h2><?php esc_html_e( 'Proveedor de email (verificación y avisos)', 'convoca-members' ); ?></h2>
 			<p class="convoca-small"><?php esc_html_e( 'El proveedor de email envía los correos de confirmación de email y las notificaciones a socios.', 'convoca-members' ); ?></p>
 
 			<div class="convoca-field">
@@ -689,7 +689,7 @@ class Admin_Settings {
 				<small class="convoca-small"><?php esc_html_e( 'Edad mínima permitida para el alta de socios (0 para desactivar).', 'convoca-members' ); ?></small>
 			</div>
 
-			<h3 style="margin-top:32px;"><?php esc_html_e( 'Ciclo de vida de la membresía', 'convoca-members' ); ?></h3>
+			<h2 style="margin-top:32px;"><?php esc_html_e( 'Ciclo de vida de la membresía', 'convoca-members' ); ?></h2>
 			<p class="convoca-small"><?php esc_html_e( 'Tras la fecha de renovación, el socio pierde beneficios (solo puede renovar) y, si no renueva, se da de baja automáticamente al agotar el periodo de gracia.', 'convoca-members' ); ?></p>
 
 			<div class="convoca-field">
@@ -720,7 +720,7 @@ class Admin_Settings {
 				<small class="convoca-small"><?php esc_html_e( 'Separación mínima entre intentos de cargo automático. Por defecto: 5 días.', 'convoca-members' ); ?></small>
 			</div>
 
-			<h3 style="margin-top:32px;"><?php esc_html_e( 'Tema de los documentos', 'convoca-members' ); ?></h3>
+			<h2 style="margin-top:32px;"><?php esc_html_e( 'Tema de los documentos', 'convoca-members' ); ?></h2>
 			<p class="convoca-small"><?php esc_html_e( 'Estilo por defecto de carnets de socio, certificados de voluntariado y emails transaccionales.', 'convoca-members' ); ?></p>
 			<div class="convoca-field">
 				<label style="display:inline-flex;align-items:center;gap:8px;margin-right:20px;cursor:pointer;">
@@ -825,7 +825,7 @@ class Admin_Settings {
 
 			<div class="conv-add-plan-wrapper"
 				style="margin-top: 20px; padding: 20px; border: 2px dashed #ccc; text-align: center;">
-				<h3><?php esc_html_e( 'Añadir Nuevo Plan', 'convoca-members' ); ?></h3>
+				<h2><?php esc_html_e( 'Añadir Nuevo Plan', 'convoca-members' ); ?></h2>
 				<p><?php esc_html_e( 'Para añadir un plan, guarda primero los cambios actuales.', 'convoca-members' ); ?></p>
 				<div style="text-align: left; max_width: 600px; margin: 0 auto; display: inline-block;">
 					<label for="new_plan_key"><?php esc_html_e( 'ID del Plan (ej: <code>socio-colaborador</code>):', 'convoca-members' ); ?> </label>

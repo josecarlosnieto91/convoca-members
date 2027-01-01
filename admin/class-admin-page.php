@@ -353,27 +353,27 @@ class Admin_Page extends \Convoca\Core\Admin\Pantalla_Admin {
 		$tipo_miembro = \Convoca\Members\Roles_Miembro::etiqueta_tipo_miembro( (int) $post_id );
 		?>
 		<div class="wrap conv-members-page">
-			<h1>
+			<p>
 				<a href="<?php echo esc_url( admin_url( 'admin.php?page=conv-members' ) ); ?>">← <?php esc_html_e( 'Listado', 'convoca-members' ); ?></a>
-				&nbsp;
+			</p>
+			<h1>
 				<?php echo esc_html( $post->post_title ); ?>
 				<?php echo wp_kses_post( Estados::badge_html( $estado ) ); ?>
-				&nbsp;
-				<?php
-				// El carnet digital va en el plan gratuito —es uno de sus ganchos y así lo anuncia la web— así
-				// que se sirve sin licencia. Estaba detrás de `pdf_memories`, que es la clave de las memorias
-				// PDF: la puerta equivocada (issue core#17).
-				?>
-				<a href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=convoca_pdf_card&member_id=' . $post_id ), 'convoca_pdf_card_' . $post_id ) ); ?>"
-					class="convoca-btn convoca-btn-outline" target="_blank">🪪 <?php esc_html_e( 'Ver Tarjeta', 'convoca-members' ); ?></a>
-				<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . Admin_Member_Editor::SLUG . '&id=' . $post_id ) ); ?>"
-					class="convoca-btn convoca-btn-primary"><?php esc_html_e( '✏️ Editar', 'convoca-members' ); ?></a>
 			</h1>
+			<?php
+			// El carnet digital va en el plan gratuito —es uno de sus ganchos y así lo anuncia la web— así
+			// que se sirve sin licencia. Estaba detrás de `pdf_memories`, que es la clave de las memorias
+			// PDF: la puerta equivocada (issue core#17).
+			?>
+			<a href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=convoca_pdf_card&member_id=' . $post_id ), 'convoca_pdf_card_' . $post_id ) ); ?>"
+				class="page-title-action" target="_blank">🪪 <?php esc_html_e( 'Ver Tarjeta', 'convoca-members' ); ?></a>
+			<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . Admin_Member_Editor::SLUG . '&id=' . $post_id ) ); ?>"
+				class="page-title-action"><?php esc_html_e( '✏️ Editar', 'convoca-members' ); ?></a>
 			<hr class="wp-header-end">
 
 			<div class="conv-detail-grid">
 				<div class="conv-detail-card">
-					<h3><?php esc_html_e( 'Datos personales', 'convoca-members' ); ?></h3>
+					<h2><?php esc_html_e( 'Datos personales', 'convoca-members' ); ?></h2>
 					<table class="widefat striped">
 						<tr>
 							<th><?php esc_html_e( 'Email', 'convoca-members' ); ?></th>
@@ -452,7 +452,7 @@ class Admin_Page extends \Convoca\Core\Admin\Pantalla_Admin {
 				</div>
 
 				<div class="conv-detail-card">
-					<h3><?php esc_html_e( 'Cambiar estado', 'convoca-members' ); ?></h3>
+					<h2><?php esc_html_e( 'Cambiar estado', 'convoca-members' ); ?></h2>
 					<?php if ( $estado_desconocido ) : ?>
 						<p class="description">
 							<?php
@@ -479,7 +479,7 @@ class Admin_Page extends \Convoca\Core\Admin\Pantalla_Admin {
 						<button type="submit" class="button button-primary" style="margin-top:.5rem"><?php esc_html_e( 'Cambiar estado', 'convoca-members' ); ?></button>
 					</form>
 
-					<h3 style="margin-top:1.5rem"><?php esc_html_e( 'Historial', 'convoca-members' ); ?></h3>
+					<h2 style="margin-top:1.5rem"><?php esc_html_e( 'Historial', 'convoca-members' ); ?></h2>
 					<?php if ( empty( $history ) ) : ?>
 						<p><?php esc_html_e( 'Sin historial todavía.', 'convoca-members' ); ?></p>
 					<?php else : ?>
@@ -517,7 +517,7 @@ class Admin_Page extends \Convoca\Core\Admin\Pantalla_Admin {
 
 			<!-- Logs Section -->
 			<div class="conv-detail-card" style="margin-top: 2rem;">
-				<h3><?php esc_html_e( 'Registros de actividad', 'convoca-members' ); ?></h3>
+				<h2><?php esc_html_e( 'Registros de actividad', 'convoca-members' ); ?></h2>
 				<?php
 				global $wpdb;
 				$table_logs = $wpdb->prefix . 'convoca_logs';

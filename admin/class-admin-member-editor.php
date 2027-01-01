@@ -139,7 +139,7 @@ class Admin_Member_Editor {
 						<p class="description"><?php esc_html_e( 'Se imprime en el carnet digital recortada a un cuadrado de 300 px. Cuadrada queda mejor (por ejemplo 600×600) y con la cara de frente.', 'convoca-members' ); ?></p>
 					</div>
 
-					<h3 style="grid-column:1/-1;margin-top:1rem;padding-bottom:.5rem;border-bottom:1px solid var(--convoca-border,#ccc);"><?php esc_html_e( 'Estado y Plan', 'convoca-members' ); ?></h3>
+					<h2 style="grid-column:1/-1;margin-top:1rem;padding-bottom:.5rem;border-bottom:1px solid var(--convoca-border,#ccc);"><?php esc_html_e( 'Estado y Plan', 'convoca-members' ); ?></h2>
 
 					<div class="convoca-field">
 						<label for="convoca_estado_miembro"><?php esc_html_e( 'Estado', 'convoca-members' ); ?></label>
@@ -204,7 +204,7 @@ class Admin_Member_Editor {
 						</div>
 					</div>
 
-					<h3 style="grid-column:1/-1;margin-top:1rem;padding-bottom:.5rem;border-bottom:1px solid var(--convoca-border,#ccc);"><?php esc_html_e( 'Datos Personales', 'convoca-members' ); ?></h3>
+					<h2 style="grid-column:1/-1;margin-top:1rem;padding-bottom:.5rem;border-bottom:1px solid var(--convoca-border,#ccc);"><?php esc_html_e( 'Datos Personales', 'convoca-members' ); ?></h2>
 
 					<div class="convoca-field">
 						<label for="conv_email"><?php esc_html_e( 'Email', 'convoca-members' ); ?></label>
@@ -226,7 +226,7 @@ class Admin_Member_Editor {
 						<input type="date" id="convoca_fecha_nacimiento" name="convoca_fecha_nacimiento" value="<?php echo esc_attr( $m( 'fecha_nacimiento' ) ); ?>">
 					</div>
 
-					<h3 style="grid-column:1/-1;margin-top:1rem;padding-bottom:.5rem;border-bottom:1px solid var(--convoca-border,#ccc);"><?php esc_html_e( 'Dirección', 'convoca-members' ); ?></h3>
+					<h2 style="grid-column:1/-1;margin-top:1rem;padding-bottom:.5rem;border-bottom:1px solid var(--convoca-border,#ccc);"><?php esc_html_e( 'Dirección', 'convoca-members' ); ?></h2>
 
 					<div class="convoca-field">
 						<label for="convoca_direccion"><?php esc_html_e( 'Dirección', 'convoca-members' ); ?></label>
@@ -238,7 +238,7 @@ class Admin_Member_Editor {
 						<input type="text" id="convoca_municipio" name="convoca_municipio" value="<?php echo esc_attr( $m( 'municipio' ) ); ?>">
 					</div>
 
-					<h3 style="grid-column:1/-1;margin-top:1rem;padding-bottom:.5rem;border-bottom:1px solid var(--convoca-border,#ccc);"><?php esc_html_e( 'Voluntariado', 'convoca-members' ); ?></h3>
+					<h2 style="grid-column:1/-1;margin-top:1rem;padding-bottom:.5rem;border-bottom:1px solid var(--convoca-border,#ccc);"><?php esc_html_e( 'Voluntariado', 'convoca-members' ); ?></h2>
 
 					<div class="convoca-field" style="grid-column:1/-1;">
 						<div class="convoca-check-group">
@@ -272,7 +272,7 @@ class Admin_Member_Editor {
 						<textarea id="convoca_motivacion" name="convoca_motivacion" rows="3"><?php echo esc_textarea( $m( 'motivacion' ) ); ?></textarea>
 					</div>
 
-					<h3 style="grid-column:1/-1;margin-top:1rem;padding-bottom:.5rem;border-bottom:1px solid var(--convoca-border,#ccc);"><?php esc_html_e( 'Notas Internas', 'convoca-members' ); ?></h3>
+					<h2 style="grid-column:1/-1;margin-top:1rem;padding-bottom:.5rem;border-bottom:1px solid var(--convoca-border,#ccc);"><?php esc_html_e( 'Notas Internas', 'convoca-members' ); ?></h2>
 
 					<div class="convoca-field" style="grid-column:1/-1;">
 						<label for="convoca_observaciones"><?php esc_html_e( 'Observaciones', 'convoca-members' ); ?></label>

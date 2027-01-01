@@ -18,6 +18,7 @@
 - **#236** — Alta de socio: «600 000 001» se marca en rojo como inválido al salir del campo aunque el paso avanza
 - **#237** — Voluntariado: la Declaración Responsable obligatoria no tiene texto ni enlace y la validación no marca aria-invalid ni mueve el foco
 - **#238** — Dos puertas de acceso: con la sesión de WordPress abierta, /mi-area/ sigue pidiendo credenciales y /mi-perfil/ manda a wp-login.php
+- **#239** — Jerarquía de encabezados en admin y Mi área: botones dentro del h1, saltos h1→h3 y dos h1
 
 ## [2.16.61] — 2026-12-22
 
